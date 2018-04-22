@@ -13,4 +13,5 @@ So execute this to remove them form untracked changes.
 
 ### overwrite
 To have a local ignore-list (not shared with project)
+
 `.git/info/exclude`
