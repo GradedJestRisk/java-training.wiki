@@ -1,8 +1,9 @@
 ## gitignore
 
 ### ### take effect
-If changed .gitignore after files has been warned about (ie, during checkout)
-This won't delete files locally.
+If changed .gitignore after files has been warned about (ie, during checkout), tThis won't delete files locally.
+
+So execute this to remove them form untracked changes.
 
 `git rm -r --cached .`
 
