@@ -1,6 +1,6 @@
 ## gitignore
 
-### ### take effect
+### take effect
 If changed .gitignore after files has been warned about (ie, during checkout), tThis won't delete files locally.
 
 So execute this to remove them form untracked changes.
