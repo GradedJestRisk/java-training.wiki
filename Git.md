@@ -1,3 +1,12 @@
+## cleanup
+
+Remove remote branches
+`git fetch -p`
+
+Remove local branches not on remote
+`git remote prune origin`
+
+
 ## gitignore
 
 ### take effect
