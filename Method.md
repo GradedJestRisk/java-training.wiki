@@ -13,7 +13,7 @@ Talk
 
 # Joel
 
-[The Joel Test] (https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/):
+[The Joel Test](https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/):
 * Do you use source control?
 * Can you make a build in one step?
 * Do you make daily builds?
