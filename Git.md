@@ -1,3 +1,7 @@
+## clone
+Clone in specific folder
+`git clone git@github.com:whatever folder-name`
+
 ## cleanup
 
 Remove remote branches
