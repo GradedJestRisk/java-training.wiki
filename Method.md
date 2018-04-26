@@ -1,6 +1,6 @@
 # TDD
 ## Blog post
-[Mastering Programming](https://www.facebook.com/notes/kent-beck/mastering-programming/1184427814923414/)
+[Kent Beck - Mastering Programming](https://www.facebook.com/notes/kent-beck/mastering-programming/1184427814923414/)
 
 # DDD
 Books
