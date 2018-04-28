@@ -18,7 +18,7 @@ Show tail/head: <code>tail</code> <code>head</code>
 
 = Terminal =
 
-Default config file is ~/.bashrc
+Default config file is <code> ~/.bashrc </code>
 
 = Filesystem =
 
@@ -34,7 +34,7 @@ Step 1: Get UUID
 
 Input <code>sudo blkid /dev/sda1</code>
 
-Output <code>/dev/md127: LABEL="data" UUID="13f99b52-7b87-4005-a5d2-a6a47f400303" TYPE="ext4"</code>
+Output <code>/dev/md127: LABEL="data" UUID="13f99b52-(..)-a6a47f400303" TYPE="ext4"</code>
 
 Step 2: Mount
 
