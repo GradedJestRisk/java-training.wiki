@@ -8,6 +8,8 @@ Welcome to the java-training wiki!
 
 = MediaWiki =
 
+[https://en.wikipedia.org/wiki/Help:Cheatsheet CheatSheet]
+
 {|
 ! Need !! Syntax
 |-
