@@ -25,6 +25,7 @@ Default config file is <code> ~/.bashrc </code>
 
 == Basics ==
 {|
+|+ Variable
 ! Need !! Syntax !! Output !!
 |-
 | Declare variable (optional) || <code> def VARNAME </code> || 
@@ -43,7 +44,7 @@ Default config file is <code> ~/.bashrc </code>
 
 == File descriptors ==
 {|
-
+|+ Description
 ! Name !! Number!!
 |-
 | 0 || stdin ||
@@ -54,7 +55,8 @@ Default config file is <code> ~/.bashrc </code>
 |}
 
 {|
-! Name !! Number!!
+|+ Use
+! Need !! Syntax!!
 |-
 | Redirect and append stdout to file FILENAME || <code> 1>>filename </code>
 |-
@@ -62,7 +64,6 @@ Default config file is <code> ~/.bashrc </code>
 |-
 | Redirects stderr to stdout. || <code> 2>&1 </code>
 |}
-
 
 
 = Filesystem =
