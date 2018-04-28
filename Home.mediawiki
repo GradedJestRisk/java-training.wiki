@@ -13,8 +13,7 @@ Welcome to the java-training wiki!
 |Syntax
 |-
 |TOC 
-|<code> __TOOC__</code>
-|-
+|__TOOC__
 |}
 
 
