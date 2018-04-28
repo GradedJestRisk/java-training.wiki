@@ -16,9 +16,22 @@ Show all: <code>more</code>
 
 Show tail/head: <code>tail</code> <code>head</code>
 
-= Terminal =
-
+= Scripting =
+Using bash..
 Default config file is <code> ~/.bashrc </code>
+
+
+{|
+! Need !! Syntax !! Output !!
+|-
+| Declare variable (optional) || <code> def VARNAME </code> || 
+|- 
+| Assign variable || <code> VARNAME = Foo  </code> || 
+|-
+| Use variable ||  <code> printf "VARNAME is $VARNAME  </code> || <code> VARNAME is Foo  </code>
+|}
+
+
 
 = Filesystem =
 
