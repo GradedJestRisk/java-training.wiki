@@ -10,8 +10,8 @@ Welcome to the java-training wiki!
 
 {|
 ! Need !! Syntax
-|- TOC || __TOOC__
-|- a   || b
+|- a || b
+|- c || d
 |}
 
 
