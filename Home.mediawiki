@@ -13,10 +13,8 @@ Welcome to the java-training wiki!
 |Syntax
 |-
 |TOC 
-|<code>__TOC__</code>
+|<code> "__TOC__"</code>
 |-
-|Butter
-|Ice cream 
 |}
 
 
