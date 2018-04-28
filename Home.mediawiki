@@ -10,10 +10,9 @@ Welcome to the java-training wiki!
 
 {|
 ! Need !! Syntax
-|- a 
-| b
-|- c 
-| d
+| a || b
+|- 
+| c || d
 |}
 
 
