@@ -21,7 +21,7 @@ Using bash..
 
 Default config file is <code> ~/.bashrc </code>
 
-[[http://www.tldp.org/LDP/abs/html/ Bash advanced Guide]]
+[[http://www.tldp.org/LDP/abs/html/ | Bash advanced Guide]]
 
 == Basics ==
 {|
