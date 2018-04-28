@@ -10,9 +10,10 @@ Welcome to the java-training wiki!
 
 {|
 ! Need !! Syntax
-| a || b
+|-
+| Table of contents || __TOOC__
 |- 
-| c || d
+| a || d
 |}
 
 
