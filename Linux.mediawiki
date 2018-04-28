@@ -2,11 +2,11 @@
 
 == Startup ==
 
-All mount element in /etc/fstab are mounted on startup (except those with noauto option).
+All mount element in <code>/etc/fstab</code> are mounted on startup (except those with noauto option).
 
 == Logon ==
 
-All commands in <code>~/.bash_profile</code> are executed at logon (in Ubuntu, use ’~/.profile`)
+All commands in <code>~/.bash_profile</code> are executed at logon (in Ubuntu, use <code>’~/.profile`</code>)
 
 = Files =
 
