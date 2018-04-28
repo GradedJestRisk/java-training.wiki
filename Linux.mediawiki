@@ -1,0 +1,47 @@
+= General =
+
+== Startup ==
+
+All mount element in /etc/fstab are mounted on startup (except those with noauto option).
+
+== Logon ==
+
+All commands in <code>~/.bash_profile</code> are executed at logon (in Ubuntu, use ’~/.profile`)
+
+= Files =
+
+== Show file ==
+
+Show all: <code>more</code>
+
+Show tail/head: <code>tail</code> <code>head</code>
+
+= Terminal =
+
+Default config file is ~/.bashrc
+
+= Filesystem =
+
+== Mount ==
+
+View mount points
+
+<code># df</code> or <code># mount</code>
+
+Mount
+
+Step 1: Get UUID
+
+Input <code>sudo blkid /dev/sda1</code>
+
+Output <code>/dev/sda1: UUID=&quot;727cac18-044b-4504-87f1-a5aefa774bda&quot; TYPE=&quot;ext3&quot;</code>
+
+Step 2: Mount
+
+<code># sudo mount --uuid DEVICE_UUID -t TYPE -o OPTIONS DESTINATION_DIR</code>
+
+Unmount
+
+Grateful <code># sudo umount DESTINATION_DIR -l</code>
+
+Forceful <code># sudo umount -f DESTINATION_DIR</code>
