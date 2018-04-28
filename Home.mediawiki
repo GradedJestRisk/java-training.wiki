@@ -11,7 +11,7 @@ Welcome to the java-training wiki!
 {|
 ! Need !! Syntax
 |-
-| Table of contents || TOC
+| Table of contents || __TC__
 |- 
 | a || d
 |}
