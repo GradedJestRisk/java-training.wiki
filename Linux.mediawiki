@@ -34,7 +34,7 @@ Step 1: Get UUID
 
 Input <code>sudo blkid /dev/sda1</code>
 
-Output <code>/dev/sda1: UUID= TYPE=&quot;ext3&quot;</code>
+Output <code>/dev/md127: LABEL="data" UUID="13f99b52-7b87-4005-a5d2-a6a47f400303" TYPE="ext4"</code>
 
 Step 2: Mount
 
