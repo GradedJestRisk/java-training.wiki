@@ -1,0 +1,22 @@
+Welcome to the java-training wiki!
+
+= Markdown =
+
+[https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet Cheatsheet]
+
+[http://pandoc.org/try/ Convert to MediaWiki]
+
+= MediaWiki =
+
+{|
+|Need
+|Syntax
+|-
+|TOC 
+|<code>__TOC__</code>
+|-
+|Butter
+|Ice cream 
+|}
+
+
