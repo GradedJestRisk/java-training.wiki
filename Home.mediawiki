@@ -9,11 +9,9 @@ Welcome to the java-training wiki!
 = MediaWiki =
 
 {|
-|Need
-|Syntax
-|-
-|TOC 
-|__TOOC__
+! Need !! Syntax
+|- TOC || __TOOC__
+|- a   || b
 |}
 
 
