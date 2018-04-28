@@ -18,9 +18,12 @@ Show tail/head: <code>tail</code> <code>head</code>
 
 = Scripting =
 Using bash..
+
 Default config file is <code> ~/.bashrc </code>
 
+[[http://www.tldp.org/LDP/abs/html/ Bash advanced Guide]]
 
+== Basics ==
 {|
 ! Need !! Syntax !! Output !!
 |-
@@ -29,6 +32,35 @@ Default config file is <code> ~/.bashrc </code>
 | Assign variable || <code> VARNAME = Foo  </code> || 
 |-
 | Use variable ||  <code> printf "VARNAME is $VARNAME  </code> || <code> VARNAME is Foo  </code>
+|}
+
+== Control flow ==
+{|
+! Need !! Syntax 
+|-
+| Test || <code> if CONDITION THEN ACTION ELSE ACTION FI </code> || 
+|}
+
+== File descriptors ==
+{|
+
+! Name !! Number!!
+|-
+| 0 || stdin ||
+|- 
+| 0 || stdout ||
+|-
+| 0 || stderr ||
+|}
+
+{|
+! Name !! Number!!
+|-
+| Redirect and append stdout to file FILENAME || <code> 1>>filename </code>
+|-
+| Redirect both stdout and stderr to file FILENAME || <code> &>FILENAME </code>
+|-
+| Redirects stderr to stdout. || <code> 2>&1 </code>
 |}
 
 
