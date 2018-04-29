@@ -16,8 +16,6 @@ To format the prompt, use ASCII escape sequence <br/>
 |+ Use escape 
 ! Open !! Body !! Close !!
 |-
-| Declare variable (optional) || <code> def VARNAME </code> || 
-|- 
 |  <code> \[ </code>  || <code> ESCAPE_SEQUENCE </code> || <code> \] </code>   ||
 |}
 
@@ -41,6 +39,15 @@ Always add <code> \[\e[0m\] </code> at end of PS1
 
 To get local-function feedback
 <code> PS1='$(FUNCTION_NAME) :'</code> 
+
+To dynamically return color-code
+<code> 
+set_bash_prompt(){
+    PS1="[\w] $(red_git_branch) \$ "
+}
+PROMPT_COMMAND=set_bash_prompt
+</code>
+
 
 == Logon ==
 
