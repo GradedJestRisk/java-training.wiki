@@ -1,7 +1,6 @@
 = General =
 
 == Bookmarks==
-Load in tab
-<code> about:config </code>
-
+Load in tab <br/>
+<code> about:config </code> <br/>
 <code> browser.tabs.loadBookmarksInTabs </code>
