@@ -63,8 +63,8 @@ For files you don't want to be handled in git:
 * IDE files.
 
 === shared (.gitignore) ===
-You can use the <code>.gitignore</code> file, and include this file in GitHub.
-If .gitignore has been modified, after files has been warned about, they won't disappear. <br/>
+You can use the <code>.gitignore</code> file, and include this file in GitHub. <br/>
+However, if .gitignore has been modified after files appeared in untracked changed, these files won't disappear. <br/>
 Execute this to remove them form untracked changes. <br/>
 <pre>
 git rm -r --cached .
