@@ -30,7 +30,7 @@ Default config file is <code> ~/.bashrc </code>
 |-
 | Declare variable (optional) || <code> def VARNAME </code> || 
 |- 
-| Assign variable || <code> VARNAME = Foo  </code> || 
+| Assign variable || <code> VARNAME=Foo  </code> || 
 |-
 | Use variable ||  <code> printf "VARNAME is $VARNAME  </code> || <code> VARNAME is Foo  </code>
 |}
@@ -49,9 +49,9 @@ Default config file is <code> ~/.bashrc </code>
 |-
 | 0 || stdin ||
 |- 
-| 0 || stdout ||
+| 1 || stdout ||
 |-
-| 0 || stderr ||
+| 2 || stderr ||
 |}
 
 {|
@@ -63,6 +63,17 @@ Default config file is <code> ~/.bashrc </code>
 | Redirect both stdout and stderr to file FILENAME || <code> &>FILENAME </code>
 |-
 | Redirects stderr to stdout. || <code> 2>&1 </code>
+|}
+
+{|
+|+ Function
+! Need !! Syntax!!
+|-
+| Declare || <code> FUNCTION_NAME { (..) } </code>
+|-
+| Access parameter || <code> if [[ $1 = "foo" ]]</code>
+|-
+| Call with parameter || <code> $bar = FUNCTION_NAME $foo </code>
 |}
 
 
