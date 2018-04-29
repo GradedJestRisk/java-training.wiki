@@ -14,13 +14,17 @@ RTFM : <code> man COMMAND_NAME </code> <br>
 | Delete folder || <code> rmdir FOLDER_NAME </code> || 
 |-
 | Delete folder and contained files || <code> rm -rf HEAD_FOLDER_NAME </code> || 
+|-
+| Find file by name || <code> find STARTING_PATH -name FILTER </code> || 
+
 |}
 
 == Startup ==
 All mount element in <code>/etc/fstab</code> are mounted on startup (except those with noauto option).
 
 == Terminal ==
-Get default terminal(*) <code> sudo update-alternatives --config x-terminal-emulator </code> </br>
+Get default terminal (look for *) <br/>
+<code> sudo update-alternatives --config x-terminal-emulator </code> <br/>
 Default config file is <code> ~/.bashrc </code>, loaded at terminal start </br>
 
 === Command prompt===
