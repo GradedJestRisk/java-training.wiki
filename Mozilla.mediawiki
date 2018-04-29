@@ -3,4 +3,5 @@
 == Bookmarks==
 Load in tab
 <code> about:config </code>
+
 <code> browser.tabs.loadBookmarksInTabs </code>
