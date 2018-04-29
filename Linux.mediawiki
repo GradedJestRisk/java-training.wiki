@@ -20,7 +20,8 @@ RTFM : <code> man COMMAND_NAME </code> <br>
 All mount element in <code>/etc/fstab</code> are mounted on startup (except those with noauto option).
 
 == Terminal ==
-Default config file is <code> ~/.bashrc </code>, loaded at terminal start
+Get default terminal(*) <code> sudo update-alternatives --config x-terminal-emulator </code> </br>
+Default config file is <code> ~/.bashrc </code>, loaded at terminal start </br>
 
 === Command prompt===
 Alter PS1 variable in  <code> .bashrc  </code> <br/>
