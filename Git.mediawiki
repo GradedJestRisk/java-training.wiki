@@ -1,7 +1,6 @@
 __TOC__
 = Install Windows =
-
-https://www.pluralsight.com/guides/software-engineering-best-practices/using-git-and-github-on-windows
+[https://www.pluralsight.com/guides/software-engineering-best-practices/using-git-and-github-on-windows Guide]
 
 == Install ==
 
@@ -10,53 +9,69 @@ GitBash
 == Set up ==
 
 === User profile ===
-
-git config –global user.name “Firstname Lastname” git config –global user.email “your_email@example.com”
+<pre>
+git config –global user.name “Firstname Lastname” 
+git config –global user.email “your_email@example.com”
+</pre>
 
 === Generate RSA and add to GitHub ===
+</pre>
+ssh-keygen -t rsa -C “your_email@example.com” 
+Got: &quot; The key fingerprint is: SHA256:(..) your_email@example.com&quot;
+</pre>
 
-ssh-keygen -t rsa -C “your_email@example.com” Got: &quot; The key fingerprint is: SHA256:(..) your_email@example.com&quot;
-
+</pre>
 vi ~/.ssh/id_rsa.pub Got: “ssh-rsa (..) your_email@example.com”
-
-GitHub: User - Settings / SSH and GPG Keys - New SSH key. Title : Desktop/Laptop + Work/Home Key : Enter “ssh-rsa (..) your_email@example.com” Click Enter a title to identify this computer and in the field Key paste all the contents of the file id_rsa.pub.
+</pre>
+GitHub: User - Settings / SSH and GPG Keys - New SSH key. 
+Title : Desktop/Laptop + Work/Home 
+Key : Enter <code> ssh-rsa (..) your_email@example.com </code> 
+Click <br/> 
+Enter a title to identify this computer  <br/> 
+In the field Key paste all the contents of the file id_rsa.pub. <br/> 
 
 === Set proxy ===
 
-Get proxy using in Chrome “chrome://net-internals/#proxy” git config –global http.proxy http://<PROXY>:<PROXY-PORT>
+Get proxy using in Chrome 
+<pre> 
+chrome://net-internals/#proxy
+git config –global http.proxy http://<PROXY>:<PROXY-PORT> 
+</pre>
 
 === Clone ===
-
-git clone https://github.com/GradedJestRisk/java-training.git
+<code> git clone https://github.com/GradedJestRisk/java-training.git </code>
 
 = Common =
 
 == clone ==
 
-Clone in specific folder <code>git clone git@github.com:whatever folder-name</code>
+Clone in specific folder <br>
+<code>git clone git@github.com:whatever FOLDER_NAME</code>
 
 == cleanup ==
 
-Remove remote branches <code>git fetch -p</code>
+Remove remote branches  <br/>
+<code>git fetch -p</code> <br/>
 
-Remove local branches not on remote <code>git remote prune origin</code>
+Remove local branches not on remote  <br/>
+<code>git remote prune origin</code> <br/>
 
-== gitignore ==
+== Exclude files ==
+For files you don't want to be handled in git:
+* binary files;
+* temporary files;
+* IDE files.
 
-=== take effect ===
+=== shared (.gitignore) ===
+You can use the <code>.gitignore</code> file, and include this file in GitHub.
+If .gitignore has been modified, after files has been warned about, they won't disappear. <br/>
+Execute this to remove them form untracked changes. <br/>
+<pre>
+git rm -r --cached .
+git add .
+git commit -m "fixed untracked files"
+</pre>
 
-If changed .gitignore after files has been warned about (ie, during checkout), tThis won’t delete files locally.
-
-So execute this to remove them form untracked changes.
-
-<code>git rm -r --cached .</code>
-
-<code>git add .</code>
-
-<code>git commit -m &quot;fixed untracked files&quot;</code>
-
-=== overwrite ===
-
-To have a local ignore-list (not shared with project)
-
+=== local (exclude) ===
+To deaTo have a local ignore-listnot shared with project) <br/>
 <code>.git/info/exclude</code>
