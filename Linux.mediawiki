@@ -41,12 +41,12 @@ To get local-function feedback
 <code> PS1='$(FUNCTION_NAME) :'</code> 
 
 To dynamically return color-code
-<code> 
+<pre> 
 set_bash_prompt(){
-    PS1="[\w] $(red_git_branch) \$ "
+    PS1="[\w] $(COLORCODING_FUNCTION_NAME) \$ "
 }
 PROMPT_COMMAND=set_bash_prompt
-</code>
+</pre>
 
 
 == Logon ==
