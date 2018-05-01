@@ -1,3 +1,43 @@
 =Class=
+<pre>
+package object.construction;
+
+class Book {
+  private String author;
+  private String title;
+}
+</pre>
+==Construction==
+
+===Constructors===
+<pre>
+public Book(String title){
+    this.title = title;
+}
+</pre>
+
+If one constructor is declared: 
+* with at least one argument;
+* then any call without argument become invalid.
+
+===Chaining===
+To call another constructor, do this on the first line.
+<pre>
+
+  Book() {
+    title = DEFAULT_TITLE;
+    author = DEFAULT_AUTHOR;
+  }
+
+  Book(String title) {
+    this.title = title;
+  }
+
+  Book(String title, String author) {
+    this(title);
+    this.author = author;
+  }
+
+</pre>
 =Heritage=
 =Interface=
