@@ -33,22 +33,26 @@ Compile
 
 = JVM =
 == Execute ==
+=== Without package ===
 <br/>
 Execute:
 * a class named CLASS_NAME;
 * stored in CLASS_NAME.class;
 * located in current folder;
 * starting by Main procedure <br/>
+<br/>
 <code>java -classpath . CLASS_NAME</code><br/>
+<br/>
 Example HelloWorld: <code>java -classpath . HelloWorld</code>
 <br/>
-When using packages <br/>
+=== With package ===
 Execute a class:
 * CLASS_NAME;
 * from package PACKAGE_NAME
-* starting by Main procedure 
+* starting by Main procedure <br/>
 <br/>
 <code>java -classpath . PACKAGE_NAME.CLASS_NAME</code> <br/>
+<br/>
 Example HelloWorld: <code>java -classpath . one.two.three.HelloWorld</code> <br/>
 
 == Pass values==
