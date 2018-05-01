@@ -4,3 +4,16 @@
 = IDEA =
 [http://hadihariri.com/2014/01/06/intellij-idea-minimal-survival-guide/#intellij-idea-projects Survival guide]
 
+= Language =
+
+== JVM ==
+Execute a class CLASS_NAME, starting by Main procedure <br/>
+<code>java CLASS_NAME</code><br/>
+
+Execute a class CLASS_NAME from package PACKAGE_NAME, starting by Main procedure <br/>
+<code>java PACKAGE_NAME.CLASS_NAME</code><br/>
+
+
+== Control flow ==
+
+== OO ==
