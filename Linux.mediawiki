@@ -132,16 +132,34 @@ Using bash..
 [https://google.github.io/styleguide/shell.xml Google Bash coding conventions]
 [http://www.tldp.org/LDP/abs/html/ Bash advanced Guide]
 
+== Source ==
+<pre>
+constants
+functions
+main_function
+</pre>
+
 == Basics ==
 {|
 |+ Variable
 ! Need !! Syntax !! Output !!
 |-
-| Declare variable (optional) || <code> def VARNAME </code> || 
+| Declare variable (optional) || <code> def variable_name </code> || 
 |- 
-| Assign variable || <code> VARNAME=Foo  </code> || 
+| Assign variable || <code> variable_name=Foo  </code> || 
 |-
-| Use variable ||  <code> printf "VARNAME is $VARNAME  </code> || <code> VARNAME is Foo  </code>
+| Use variable ||  <code> printf "variable_name is $variable_name  </code> || <code> variable_name is Foo  </code>
+|}
+
+== Strings ==
+
+{|
+|+ Strings
+! Need !! Syntax !! Output !!
+|-
+| Check if string is null || <code> [[ -z "${variable_name}" ]] </code> || 
+|-
+| Check if string is not null || <code> [[ -n "${variable_name}" ]] </code> || 
 |}
 
 == Control flow ==
@@ -186,11 +204,11 @@ fi </pre> ||
 |+ Function
 ! Need !! Syntax!!
 |-
-| Declare || <code> FUNCTION_NAME { (..) } </code>
+| Declare || <code> function function_name() { (..) } </code>
 |-
 | Access parameter || <code> if [[ $1 = "foo" ]]</code>
 |-
-| Call with parameter || <code> $bar = FUNCTION_NAME $foo </code>
+| Call with parameter || <code> $bar = function_name $foo </code>
 |}
 
 
