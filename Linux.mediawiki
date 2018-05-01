@@ -27,6 +27,16 @@ Get default terminal (look for *) <br/>
 <code> sudo update-alternatives --config x-terminal-emulator </code> <br/>
 Default config file is <code> ~/.bashrc </code>, loaded at terminal start </br>
 
+===Aliases===
+Add alias <br/>
+<code>alias ALIAS_NAME='COMMAND'</code><br/>
+
+List aliases <br/>
+<code>alias</code><br/>
+
+Remove alias <br/>
+<code>unalias ALIAS_NAME</code><br/>
+
 === Command prompt===
 Alter PS1 variable in  <code> .bashrc  </code> <br/>
 <code> PS1='\u \w $ '</code> => <code>USER_NAME WORKING_DIRECTORY $ </code>
