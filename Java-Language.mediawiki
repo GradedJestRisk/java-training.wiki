@@ -46,10 +46,9 @@ Execute:
 Example HelloWorld: <code>java -classpath . HelloWorld</code>
 <br/>
 === With package ===
-Execute a class:
-* CLASS_NAME;
-* from package PACKAGE_NAME
-* starting by Main procedure <br/>
+Execute :
+* package name is PACKAGE_NAME 
+* current folder contains package root folder <br/>
 <br/>
 <code>java -classpath . PACKAGE_NAME.CLASS_NAME</code> <br/>
 <br/>
