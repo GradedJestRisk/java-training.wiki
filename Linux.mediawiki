@@ -93,6 +93,34 @@ All commands in <code>~/.bash_profile</code> are executed at logon (in Ubuntu, u
 
 = Files =
 
+== Filesystem ==
+
+{|
+|+ Special
+! Need !! Syntax 
+|-
+| Root || <code> / </code> || 
+|-
+| Current || <code> . </code> || 
+|-
+| Parent || <code> .. </code> || 
+|-
+| Home || <code> ~ </code> || 
+|-
+|}
+
+{|
+|+ Wide-used
+! Find !! Place
+|-
+| User data || <code> /home/USER_NAME </code> || 
+|-
+| User mounts || <code> /media/USER_NAME </code> || 
+|-
+| Temporary data || <code> /tmp </code> || 
+|-
+|}
+
 == Show file ==
 
 Show all: <code>more</code>
