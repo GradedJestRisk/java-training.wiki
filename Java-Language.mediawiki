@@ -1,6 +1,30 @@
+= JDK =
+==HelloWorld==
+<pre>
+public class HelloWorld {
+
+  public static void main(String[] args) {
+    System.out.println("Hello World");
+  }
+
+}
+</pre>
+<br/>
+
+== Compile ==
+Compile 
+* a class CLASS_NAME
+* stored in CLASS_NAME.java
+* located in current folder
+<code>javac ./CLASS_NAME.java</code>
+
 = JVM =
-Execute a class CLASS_NAME, starting by Main procedure <br/>
-<code>java CLASS_NAME</code><br/>
+Execute 
+* a class CLASS_NAME
+* stored in CLASS_NAME.class
+* located in current folder
+* starting by Main procedure <br/>
+<code>java -classpath . CLASS_NAME</code><br/>
 
 Execute a class CLASS_NAME from package PACKAGE_NAME, starting by Main procedure <br/>
 <code>java PACKAGE_NAME.CLASS_NAME</code><br/>
