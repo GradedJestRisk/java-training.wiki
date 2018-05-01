@@ -148,7 +148,14 @@ Using bash..
 {|
 ! Need !! Syntax 
 |-
-| Test || <code> if CONDITION THEN ACTION ELSE ACTION FI </code> || 
+| Test || 
+<pre> 
+if [ CONDITION ] then
+ ACTION 
+ELSE 
+ ACTION 
+FI 
+</pre> || 
 |}
 
 == File descriptors ==
