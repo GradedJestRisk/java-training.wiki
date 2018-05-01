@@ -54,6 +54,17 @@ Execute :
 <br/>
 Example HelloWorld: <code>java -classpath . one.two.three.HelloWorld</code> <br/>
 
+=== From Java archive file (jar) ===
+Execute :
+* a class;
+* stored in ARCHIVE_NAME.jar;
+* located in current folder;
+* starting by entry point (chosen at jar generation time) <br/>
+<br/>
+<code>java -jar ./ARCHIVE_NAME.jar</code> <br/>
+<br/>
+Example HelloWorld: <code>java -jar HelloWorld.jar</code> <br/>
+
 == Pass values==
 <code>-DPARAMETER_NAME=PARAMETER_VALUE</code><br/>
 Example with encoding: <code>-Dfile.encoding=UTF-8</code><br/>
