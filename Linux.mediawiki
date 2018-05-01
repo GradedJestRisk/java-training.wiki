@@ -152,10 +152,9 @@ Using bash..
 <pre> 
 if [ CONDITION ] then
    ACTION 
-ELSE 
+else 
    ACTION 
-FI 
-</pre> || 
+fi </pre> || 
 |}
 
 == File descriptors ==
