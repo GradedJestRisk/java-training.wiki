@@ -11,6 +11,19 @@ public class HelloWorld {
 </pre>
 <br/>
 
+In package. <br/>
+<pre>
+package one.two.three;
+public class HelloWorld {
+
+  public static void main(String[] args) {
+    System.out.println("Hello World");
+  }
+
+}
+</pre>
+<br/>
+
 == Compile ==
 Compile 
 * a class CLASS_NAME
@@ -19,15 +32,22 @@ Compile
 <code>javac ./CLASS_NAME.java</code>
 
 = JVM =
-Execute 
-* a class CLASS_NAME
-* stored in CLASS_NAME.class
-* located in current folder
+== Execute ==
+* a class named CLASS_NAME;
+* stored in CLASS_NAME.class;
+* located in current folder;
 * starting by Main procedure <br/>
 <code>java -classpath . CLASS_NAME</code><br/>
 
+When using packages <br/>
 Execute a class CLASS_NAME from package PACKAGE_NAME, starting by Main procedure <br/>
-<code>java PACKAGE_NAME.CLASS_NAME</code><br/>
+<code>java -classpath . PACKAGE_NAME.CLASS_NAME</code> <br/>
+Example HelloWorld:  <br/>
+<code>java -classpath . one.two.three.HelloWorld</code> <br/>
+
+== Pass values==
+<code>-DPARAMETER_NAME=PARAMETER_VALUE</code><br/>
+Example with encoding: <code>-Dfile.encoding=UTF-8</code><br/>
 
 == Control flow ==
 
