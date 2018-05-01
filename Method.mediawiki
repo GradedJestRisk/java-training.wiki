@@ -2,8 +2,9 @@ __TOC__
 = TDD =
 
 == Blog post ==
-
 [https://www.facebook.com/notes/kent-beck/mastering-programming/1184427814923414/ Kent Beck - Mastering Programming]
+== Interviews==
+[https://medium.com/meatball-io/kent-beck-captured-from-hack-summit-2016-1cba4ff1d84 Kent Beck at hack.summit() 2016]
 
 = DDD =
 
