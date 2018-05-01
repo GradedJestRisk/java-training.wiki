@@ -56,7 +56,7 @@ Example HelloWorld: <code>java -classpath . one.two.three.HelloWorld</code> <br/
 
 === From Java archive file (jar) ===
 Execute :
-* a class;
+* a class (belonging or not to a package);
 * stored in ARCHIVE_NAME.jar;
 * located in current folder;
 * starting by entry point (chosen at jar generation time) <br/>
