@@ -151,9 +151,9 @@ Using bash..
 | Test || 
 <pre> 
 if [ CONDITION ] then
- ACTION 
+&#9;ACTION 
 ELSE 
- ACTION 
+&#9;ACTION 
 FI 
 </pre> || 
 |}
