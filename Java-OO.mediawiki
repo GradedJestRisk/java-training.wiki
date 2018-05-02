@@ -7,11 +7,13 @@ class Book {
   private String title;
 }
 </pre>
+
 ==Construction==
 Order is: <br/>
 * field(s) initializer(s)
 * initialization block(s)
 * constructor(s)
+
 ===Constructors===
 <pre>
 public Book(String title){
@@ -24,7 +26,7 @@ If one constructor is declared:
 * then any call without argument become invalid.
 
 ===Chaining===
-To call another constructor, do this on the first line.
+To call another constructor, do this <b> on the first line. </b>
 <pre>
 
   Book() {
@@ -47,5 +49,16 @@ Key points
 * a <code>final</code> class cannot be inherited of
 * a <code>final</code> method cannot be overriden
 * an class is <code>abstract</code> if at least one method is not implemented.
+
+==Construction==
+To make explicit call to parent constructor <code>super(argumentList)</code>
+<br>
+Key points
+* if no heir constructor is defined, the parent one will be (implicitly) called;
+* if heir constructor is defined, but do make explicit call to parent constructor <code>super()</code>, the parent constructor will (nevertheless) be (implicitly) called. <br/>
+<br>
+So, the parent constructor will be called anyway:
+* it's good practice to write the <code>super()</code> on heir constructor first line to prove it is deliberate;
+* if you want to call a parent constructor with arguments, <code>super(argumentList)</code> should be on the <b>first line</b> of heir constructor.
 
 =Interface=
