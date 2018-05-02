@@ -1,0 +1,5 @@
+=General=
+
+Conditions for tests to be found:
+* test class ends by <code>Test</code>
+* test method is <code>package-private()</code>
