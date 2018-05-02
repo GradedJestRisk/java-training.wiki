@@ -51,8 +51,8 @@ Key points
 * an class is <code>abstract</code> if at least one method is not implemented.
 
 ==Construction==
-To make explicit call to parent constructor <code>super(argumentList)</code>
-<br>
+To make explicit call to parent constructor <code>super(argumentList)</code><br/>
+<br/>
 Key points
 * if no heir constructor is defined, the parent one will be (implicitly) called;
 * if heir constructor is defined, but do make explicit call to parent constructor <code>super()</code>, the parent constructor will (nevertheless) be (implicitly) called. <br/>
