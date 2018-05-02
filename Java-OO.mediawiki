@@ -43,4 +43,9 @@ To call another constructor, do this on the first line.
 
 </pre>
 =Heritage=
+Key points
+* a <code>final</code> class cannot be inherited of
+* a <code>final</code> method cannot be overriden
+* an class is <code>abstract</code> if at least one method is not implemented.
+
 =Interface=
