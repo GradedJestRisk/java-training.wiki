@@ -8,7 +8,10 @@ class Book {
 }
 </pre>
 ==Construction==
-
+Order is: <br/>
+* field(s) initializer(s)
+* initialization block(s)
+* constructor(s)
 ===Constructors===
 <pre>
 public Book(String title){
