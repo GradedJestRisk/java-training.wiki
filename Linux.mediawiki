@@ -90,6 +90,9 @@ set_bash_prompt(){
 PROMPT_COMMAND=set_bash_prompt
 </pre>
 
+== Processes ==
+Identify the binary location of a command <br/>
+<code>which COMMAND_NAME</code> <br/>
 
 == Logon ==
 
