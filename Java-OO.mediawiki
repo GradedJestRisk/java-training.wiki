@@ -65,17 +65,19 @@ So, the parent constructor will be called anyway:
 ==Parent call==
 Parent method can be called ONLY (encapsulation) from heir <code>super.methodName(argumentList)</code><br/>
 
-=Abstraction=
-==Abstract (instantiation)==
+= Abstraction =
+== Abstract (instantiation) ==
 Key points:
-* a class is <code>abstract</code> if at least one method is not implemented;
-* a method is <code>abstract</code> if it doesn't have any implementation;
-You can't:
-* instantiate an abstract class.
+* any class can be <code>abstract</code>, regardless of its methods;
+* if you don't want to provide implementation for a method, you declare it code>abstract</code>.
 <br/>
- ==Final (implementation)==
 You can't:
-* inherit of a  <code>final</code> class;
+* instantiate an abstract class (that's the goal);
+* declare an <code>abstract</code> method in a non-abstract class.
+<br/>
+ == Final (implementation) ==
+You can't:
+* inherit of a <code>final</code> class;
 * override a <code>final</code> method.
 
 =Interface=
