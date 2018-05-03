@@ -44,11 +44,12 @@ To call another constructor, do this <b> on the first line. </b>
   }
 
 </pre>
-=Heritage=
-Key points
-* a <code>final</code> class cannot be inherited of
-* a <code>final</code> method cannot be overriden
-* an class is <code>abstract</code> if at least one method is not implemented.
+
+=Inheritance=
+Glossary:
+*parent (base/super class);
+*heir (derived/sub/extended/child class).
+Syntax is <code>class HeirClass extends class ParentClass</code>
 
 ==Construction==
 To make explicit call to parent constructor <code>super(argumentList)</code><br/>
@@ -60,5 +61,21 @@ Key points
 So, the parent constructor will be called anyway:
 * it's good practice to write the <code>super()</code> on heir constructor first line to prove it is deliberate;
 * if you want to call a parent constructor with arguments, <code>super(argumentList)</code> should be on the <b>first line</b> of heir constructor.
+
+==Parent call==
+Parent method can be called ONLY (encapsulation) from heir <code>super.methodName(argumentList)</code><br/>
+
+=Abstraction=
+==Abstract (instantiation)==
+Key points:
+* a class is <code>abstract</code> if at least one method is not implemented;
+* a method is <code>abstract</code> if it doesn't have any implementation;
+You can't:
+* instantiate an abstract class.
+<br/>
+ ==Final (implementation)==
+You can't:
+* inherit of a  <code>final</code> class;
+* override a <code>final</code> method.
 
 =Interface=
