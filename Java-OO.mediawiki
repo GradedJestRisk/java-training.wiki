@@ -81,3 +81,5 @@ You can't:
 * override a <code>final</code> method.
 
 =Interface=
+
+[https://octoperf.com/blog/2016/10/27/impl-classes-are-evil/ Use interface]
