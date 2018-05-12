@@ -1,0 +1,1 @@
+[https://maven.apache.org/developers/conventions/code.html Generic POM]
