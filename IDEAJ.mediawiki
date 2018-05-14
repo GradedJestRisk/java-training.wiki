@@ -1,0 +1,61 @@
+
+=Structure=
+
+==Module==
+Module contains
+* class
+* test
+* deployment descriptors
+* ressources
++/-  module Java
+
+Has it own SDk (here JDK)
+.iml = module root folder
+In VCS
+
+==Project==
+Can contains 1..N modules
+.idea at root: all details non module specific
+In VCS
+{|
+! Content !! File name
+|-
+| ? || misc.xml
+|- 
+| ? || modules.xml
+|- 
+| User preferences (NOT in VCS)|| workspace.iml
+|-
+|}
+
+= Open =
+
+{|
+! Goal!! Menu
+|-
+| Import eclispe || Import
+|- 
+| Open raw (no IDEAJ support) || Open
+|- 
+| Open || left column
+|-
+|}
+
+= View=
+
+{|
+! Goal!! Menu
+|-
+| Raw || Project
+|- 
+| Package-based || Package
+|- 
+| Only tests || Test
+|- 
+| Syntax problems.. || Problems
+|}
+
+==Artifact==
+
+
+
