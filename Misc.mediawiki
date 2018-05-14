@@ -1,3 +1,10 @@
 To be sorted:
 * [https://validator.w3.org/feed/ RSS validator]
 * [https://pmd.github.io/pmd-5.6.1/pmd-java/rules/index.html#  Static code analyzer]
+
+=RSS=
+Apps:
+*Nextcloud News,
+*FreshRSS 
+*TinyTinyRSS 
+*wallabag
