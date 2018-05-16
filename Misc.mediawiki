@@ -8,3 +8,10 @@ Apps:
 *FreshRSS 
 *TinyTinyRSS 
 *wallabag
+
+Static analysis 
+SonarQube => CheckStyle + FindBugs + PMD
+coverahe:  JaCoCo, JUnit, Cobertura, Clover.
+
+=Maven =
+path\to\IntelliJ IDEA 2016.3.1\plugins\maven\lib\maven3\bin\maven.cmd
