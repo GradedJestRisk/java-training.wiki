@@ -57,5 +57,6 @@ In VCS
 
 ==Artifact==
 
-
+Inspections: correct mistakes / local improvement / optimization
+Intentions: enhance / alternate methods
 
