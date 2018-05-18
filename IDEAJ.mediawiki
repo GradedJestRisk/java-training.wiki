@@ -1,6 +1,8 @@
 
 =Structure=
 
+Use project format "idea; directory based"; NOT .ipr (file-based)
+
 ==Module==
 Module contains
 * class
