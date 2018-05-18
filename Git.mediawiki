@@ -2,8 +2,9 @@ __TOC__
 = Install Windows =
 [https://www.pluralsight.com/guides/software-engineering-best-practices/using-git-and-github-on-windows Guide]
 
+Get existing settings file: <br>
+<pre>git config --list --show-origin</pre> 
 == Install ==
-
 GitBash
 
 == Set up ==
