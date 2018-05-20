@@ -101,6 +101,7 @@ All commands in <code>~/.bash_profile</code> are executed at logon (in Ubuntu, u
 = Files =
 
 == Filesystem ==
+[http://www.pathname.com/fhs/ Reference]
 
 {|
 |+ Special
