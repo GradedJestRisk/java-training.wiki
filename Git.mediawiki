@@ -67,7 +67,16 @@ For files you don't want to be handled in git:
 * IDE files.
 
 === shared (.gitignore) ===
-You can use the <code>.gitignore</code> file, and include this file in GitHub. <br/>
+Create a <code>.gitignore</code> file, at root of the repo, and commit it. <br/>
+Example for all java compiled classes <code>*.class</code><br/>
+<pre>
+*.class
+</pre>
+In you want to exclude some file under a specific folder, that may be anywhere in your repo, prefix this folder with a <code>**/</code><br/>
+<pre>
+**/.idea/workspace.xml
+</pre>
+
 However, if .gitignore has been modified after files appeared in untracked changed, these files won't disappear. <br/>
 Execute this to remove them form untracked changes. <br/>
 <pre>
