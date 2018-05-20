@@ -125,6 +125,8 @@ All commands in <code>~/.bash_profile</code> are executed at logon (in Ubuntu, u
 |-
 | User mounts || <code> /media/USER_NAME </code> || 
 |-
+| Non-standard application || <code> /usr/local/bin </code> || 
+|-
 | Temporary data || <code> /tmp </code> || 
 |-
 |}
