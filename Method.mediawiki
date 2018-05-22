@@ -1,4 +1,7 @@
 __TOC__
+=Agile=
+[https://ronjeffries.com/articles/018-01ff/abandon-1/ Ron Jeffries - Abandon Agile]
+
 = TDD =
 
 == Blog post ==
