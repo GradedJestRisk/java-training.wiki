@@ -18,3 +18,7 @@ Perspective
 
 
 *Templates
+
+=Setup=
+Add package explorer view
+add build when save
