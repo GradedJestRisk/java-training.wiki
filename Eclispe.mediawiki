@@ -1,6 +1,0 @@
-=Glossary=
-*Workspace = set of related projects
-*Workbench
-*Perspective
-*Views
-*Templates

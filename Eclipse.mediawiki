@@ -1,0 +1,20 @@
+=Glossary=
+
+*Workspace = set of related projects
+*Workbench
+
+Views
+= unique content area that accomplishes a given task
+*package explorer
+*console
+*outline
+
+Perspective
+= layout of collection views
+*develop
+*debugging 
+*browsing
+*VCS
+
+
+*Templates
