@@ -3,11 +3,17 @@
 *Workspace = set of related projects
 *Workbench
 
-Views
+=Views=
 = unique content area that accomplishes a given task
 *package explorer
 *console
 *outline
+==Package explorer==
+
+==Local history==
+
+==Navigator view==
+
 
 Perspective
 = layout of collection views
@@ -17,8 +23,15 @@ Perspective
 *VCS
 
 
+
+
 *Templates
 
 =Setup=
 Add package explorer view
 add build when save
+enable linking in project explorer
+set local history size
+=Shortcut=
+nav navigator view
+lh local history
