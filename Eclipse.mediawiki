@@ -23,15 +23,20 @@ Perspective
 *VCS
 
 
-
-
+=Working set=
+Collection of file, packages, projects..
+Especially useful for searching
 *Templates
+=Editor=
+Code analysis = (static before compile) Inspector
+TODO: add pane to glossary
 
 =Setup=
 Add package explorer view
 add build when save
 enable linking in project explorer
 set local history size
+close editors automatically
 =Shortcut=
 nav navigator view
 lh local history
