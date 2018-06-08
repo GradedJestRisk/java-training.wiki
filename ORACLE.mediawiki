@@ -1,0 +1,10 @@
+= General =
+Server 
+Instance
+Schema
+User
+
+
+= Rights =
+Give debug rights 
+<code> grant DEBUG CONNECT SESSION to <USERNAME> </code>
