@@ -1,13 +1,11 @@
-# Tools
-## Copy/paste
-Ditto
-textify
-## Taskbar
-7+
+= Tools=
+Copy/paste: Ditto & textify
+Taskbar: 7+
 
-# Outlook 365
+= Outlook 365 =
 Search for content and send-to
 `Content:foo AND To:GradedJestRisk`
+
 =Quick access=
 ==Remove OneDrive==
 Set Pinned to 0 in
