@@ -88,3 +88,13 @@ git commit -m "fixed untracked files"
 === local (exclude) ===
 To deal with specific issues (ie: some use Windows,some others Linux), you can use a local file <code>exclude</code> that will filter objects before the shared <code>.gitignore</code> applies. <br>
 It is stored in <code>.git/info/exclude</code>
+
+==Misc==
+Get remote: <code>.git/config</code>
+<pre>
+(..)
+[remote "origin"]
+	url = https://github.com/g0t4/jenkins2-course-spring-boot.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+(..)
+</pre>
