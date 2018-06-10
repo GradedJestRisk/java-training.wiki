@@ -1,4 +1,3 @@
-TOC
 =General=
 Home (linux, windows): ~/.m2
 Version: <code> mvn -v </code>
