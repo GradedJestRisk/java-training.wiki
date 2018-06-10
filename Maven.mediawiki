@@ -1,7 +1,7 @@
 =General=
 Home:
--linux: ~/m2
--windows: ~/m2
+- linux: ~/.m2
+- windows: ~/.m2
 
 Version: <code> mvn -v </code>
 
