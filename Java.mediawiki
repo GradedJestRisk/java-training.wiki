@@ -3,3 +3,7 @@
 
 = IDEA =
 [http://hadihariri.com/2014/01/06/intellij-idea-minimal-survival-guide/#intellij-idea-projects Survival guide]
+
+=Misc=
+Select JDK to run on Linux
+<code> sudo update-alternatives --config java </code>
