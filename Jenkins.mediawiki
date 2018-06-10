@@ -1,2 +1,4 @@
 =Home=
-Linux: ~/jenkins
+Home: ~/jenkins
+Workspace: workspace/<PROJECT_NAME>
+Project definition: jobs/<PROJECT_NAME>/config.xml
