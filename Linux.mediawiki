@@ -260,3 +260,24 @@ Unmount
 Grateful <code># sudo umount DESTINATION_DIR -l</code>
 
 Forceful <code># sudo umount -f DESTINATION_DIR</code>
+
+= Install =
+
+== snaps ==
+
+{|
+|+ Commands
+! Goal !! Command !!
+|-
+| look for eclipse || snap find eclipse || 
+|-
+| install eclipse || snap install eclipse || 
+|-
+| run eclipse || eclipse || 
+|-
+| display all snaps || snap list || 
+|-
+| switch to eclipse beta channel || snap refresh eclipse --beta || 
+
+
+|}
