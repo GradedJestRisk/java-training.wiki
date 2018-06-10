@@ -16,7 +16,6 @@ RTFM : <code> man COMMAND_NAME </code> <br>
 | Delete folder and contained files || <code> rm -rf HEAD_FOLDER_NAME </code> || 
 |-
 | Find file by name || <code> find STARTING_PATH -name FILTER </code> || 
-
 |}
 
 == Startup ==
