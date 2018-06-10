@@ -1,7 +1,36 @@
 =General=
 Home (linux, windows): ~/.m2
-
 Version: <code> mvn -v </code>
+
+=Structure=
+<pre>
+.
+├── pom.xml
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── sample
+│   │   │       └── atmosphere
+│   │   │           ├── ChatService.java
+│   │   │           ├── Message.java
+│   │   │  (..)
+│   │   └── resources
+│   │       ├── application.properties
+│   └── test
+│       └── java
+│           └── sample
+│               └── atmosphere
+│                   └── SampleAtmosphereApplicationTests.java
+└── target
+    ├── classes
+    │   ├── application.properties
+    │   ├── sample
+    │   │   └── atmosphere
+    │   │       ├── ChatService.class
+    │   │       ├── Message.class
+    │   │  (..)
+
+</pre>
 
 =POM=
 [https://maven.apache.org/developers/conventions/code.html Generic POM]
