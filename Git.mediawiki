@@ -24,9 +24,10 @@ Got: &quot; The key fingerprint is: SHA256:(..) your_email@example.com&quot;
 </pre>
 vi ~/.ssh/id_rsa.pub Got: “ssh-rsa (..) your_email@example.com”
 </pre>
-GitHub: User - Settings / SSH and GPG Keys - New SSH key. 
-Title : Desktop/Laptop + Work/Home 
-Key : Enter <code> ssh-rsa (..) your_email@example.com </code> 
+
+GitHub: User - Settings / SSH and GPG Keys - New SSH key.  <br/>
+Title : Desktop/Laptop + Work/Home  <br/>
+Key : Enter <code> ssh-rsa (..) your_email@example.com </code>  <br/>
 Click <br/> 
 Enter a title to identify this computer  <br/> 
 In the field Key paste all the contents of the file id_rsa.pub. <br/> 
