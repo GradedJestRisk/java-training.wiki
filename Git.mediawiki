@@ -15,6 +15,27 @@ git config -–global user.name “Firstname Lastname”
 git config -–global user.email “your_email@example.com”
 </pre>
 
+=== Proxy ===
+
+Get proxy using in Chrome (may give you a .pac file instead of name...)
+<pre> 
+chrome://net-internals/#proxy
+</pre>
+
+Set proxy in Git
+<pre> 
+git config –global http.proxy http://<PROXY>:<PROXY-PORT> 
+</pre>
+
+=== Authentication ===
+
+==== HTTP ====
+</pre>
+# Save credentials for one month
+git config --global credential.helper 'cache --timeout=2592000'
+</pre>
+
+====RSA====
 === Generate RSA and add to GitHub ===
 </pre>
 ssh-keygen -t rsa -C “your_email@example.com” 
@@ -33,17 +54,6 @@ Click <br/>
 Enter a title to identify this computer  <br/> 
 In the field Key paste all the contents of the file id_rsa.pub. <br/> 
 
-=== Set proxy ===
-
-Get proxy using in Chrome (may give you a .pac file instead of name...)
-<pre> 
-chrome://net-internals/#proxy
-</pre>
-
-Set proxy in Git
-<pre> 
-git config –global http.proxy http://<PROXY>:<PROXY-PORT> 
-</pre>
 
 === Clone ===
 <code> git clone https://github.com/GradedJestRisk/java-training.git </code>
