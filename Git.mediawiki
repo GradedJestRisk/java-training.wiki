@@ -1,21 +1,19 @@
 __TOC__
-= Install Windows =
+
+= Install =
 [https://www.pluralsight.com/guides/software-engineering-best-practices/using-git-and-github-on-windows Guide]
 
-Get existing settings file: <br>
-<pre>git config --list --show-origin</pre> 
-== Install ==
-GitBash
+== Client ==
+Linux: Git
+Windows: GitBash
 
-== Set up ==
-
-=== User profile ===
+== User profile ==
 <pre>
 git config -–global user.name “Firstname Lastname” 
 git config -–global user.email “your_email@example.com”
 </pre>
 
-=== Proxy ===
+== Proxy ==
 
 Get proxy using in Chrome (may give you a .pac file instead of name...)
 <pre> 
@@ -27,16 +25,16 @@ Set proxy in Git
 git config –global http.proxy http://<PROXY>:<PROXY-PORT> 
 </pre>
 
-=== Authentication ===
+== Authentication ==
 
-==== HTTP ====
+=== HTTP ===
 </pre>
 # Save credentials for one month
 git config --global credential.helper 'cache --timeout=2592000'
 </pre>
 
-====RSA====
-=== Generate RSA and add to GitHub ===
+===RSA===
+==== Generate RSA ====
 </pre>
 ssh-keygen -t rsa -C “your_email@example.com” 
 
@@ -47,13 +45,16 @@ Got: The key fingerprint is: SHA256:(..) your_email@example.com&quot;
 vi ~/.ssh/id_rsa.pub Got: “ssh-rsa (..) your_email@example.com”
 </pre>
 
+==== Add it to server ====
+
+Server is GitHub
+
 GitHub: User - Settings / SSH and GPG Keys - New SSH key.  <br/>
 Title : Desktop/Laptop + Work/Home  <br/>
 Key : Enter <code> ssh-rsa (..) your_email@example.com </code>  <br/>
 Click <br/> 
 Enter a title to identify this computer  <br/> 
 In the field Key paste all the contents of the file id_rsa.pub. <br/> 
-
 
 === Clone ===
 <code> git clone https://github.com/GradedJestRisk/java-training.git </code>
@@ -110,3 +111,7 @@ Get remote: <code>.git/config</code>
 	fetch = +refs/heads/*:refs/remotes/origin/*
 (..)
 </pre>
+
+Get existing settings file: <br>
+<pre>git config --list --show-origin</pre> 
+
