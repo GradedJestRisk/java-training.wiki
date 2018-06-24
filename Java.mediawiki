@@ -7,3 +7,5 @@
 =Misc=
 Select JDK to run on Linux
 <code> sudo update-alternatives --config java </code>
+
+https://www.mkyong.com/logging/log4j-log4j-properties-examples/
