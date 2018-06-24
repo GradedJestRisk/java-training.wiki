@@ -95,3 +95,6 @@ Set :
 nav navigator view
 lh local history
 svt show tasks
+
+=TDD=
+https://www.codeaffine.com/2012/11/26/working-efficiently-with-junit-in-eclipse-2/
