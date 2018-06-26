@@ -102,7 +102,7 @@ git commit -m "fixed untracked files"
 To deal with specific issues (ie: some use Windows,some others Linux), you can use a local file <code>exclude</code> that will filter objects before the shared <code>.gitignore</code> applies. <br>
 It is stored in <code>.git/info/exclude</code>
 
-==Misc==
+=Misc=
 Get remote: <code>.git/config</code>
 <pre>
 (..)
@@ -112,6 +112,23 @@ Get remote: <code>.git/config</code>
 (..)
 </pre>
 
+Show config values <br>
+<pre>git config --list --show-origin</pre> 
+
 Get existing settings file: <br>
 <pre>git config --list --show-origin</pre> 
+
+Set config on repository (not global)
+Command-line
+<pre>
+git config user.name “Joe Bloggs”
+git config user.email “jbloggs@alternativedomain.com”
+</pre> 
+Config file (.git/config)
+<pre>
+[user]
+        name  = "Joe Bloggs”
+        email = “jbloggs@alternativedomain.com”
+</pre> 
+
 
