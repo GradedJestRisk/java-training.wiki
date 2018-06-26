@@ -1,0 +1,14 @@
+=DDL=
+=DML=
+==Joins==
+These are equivalent, but ON doesn't work if:
+* column names are not the same in the two tables;
+* you want to use the joining column.
+
+<pre>
+select e.ename, d.dname
+from emp e join dept d using (deptno);
+
+select e.ename, d.dname
+from emp e join dept d on d.deptno = e.deptno;
+</pre>
