@@ -1,6 +1,19 @@
 =History=
 [https://en.wikipedia.org/wiki/Java_version_history Versions]
 
+{|
+! Version !! Date !! Content !!
+|-
+| 1 || 1996|| first stable  || 
+|-
+| 2 || 1998|| collection || 
+|-
+| 5 || 2004 || annotation, generic, for on collection || 
+|-
+| 8 || 2014 || lambda || 
+|-
+|}
+
 = JDK =
 ==HelloWorld==
 <pre>
