@@ -1,7 +1,15 @@
 JDT Java Development Tools
+
+=Settings=
+Storage <code> <eclipse_home>/eclipse/configuration/.settings/ </code>
+
 =Workspace=
-set of related projects
-*Workbench ?
+=Set of related projects
+Setting are saved in <code><workspace>/.metadata/.plugins/org.eclipse.core.runtime/.settings </code>
+Reset preferences: remove .metadata
+
+=Workbench=
+?
 
 =Views=
 = unique content area that accomplishes a given task
@@ -95,6 +103,11 @@ Set :
 nav navigator view
 lh local history
 svt show tasks
+
+=Tomcat=
+[http://tomcat.apache.org/whichversion.html Choose right version]
+
+
 
 =TDD=
 https://www.codeaffine.com/2012/11/26/working-efficiently-with-junit-in-eclipse-2/
