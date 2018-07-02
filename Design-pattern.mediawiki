@@ -1,0 +1,7 @@
+=Strategy=
+Program to an interface 
+= program to a supertype
+= the declared type of the variable should be a supertype, usually an abstract class or in interface, so that the objects assigned to those variables can be of any concrete implementation of the supertype, which means the class creating them doesn't have to know about the actual object type.
+
+
+Exploit polymorphism by programming to a supertype, so that the actual runtime object isn't locked into the code.
