@@ -9,8 +9,9 @@ User
 Give debug rights 
 <code> grant DEBUG CONNECT SESSION to <USERNAME> </code>
 
-= Advanced keywords=
-
+=PLSQL=
+== Advanced keywords==
+===MERGE===
 <pre>
 MERGE INTO TARGET t
   USING SOURCE s
@@ -32,25 +33,15 @@ MERGE INTO TARGET t
     WHERE t.status <> 'CANCEL'
 </pre>
 
-Can use multiple sources 
-<pre>
-MERGE INTO TARGET t
-  USING 
-    SOURCE1 s1,
-    SOURCE2 s2
-    ON (s1.id = t.id AND s2.id = t.id)
-  WHEN MATCHED THEN
-    UPDATE SET t.status = s1.status
-</pre>
-
 Using queries as source
 <pre>
 MERGE INTO TARGET t
-  USING 
-    WITH 
-       s1 AS (SELECT * FROM source WHERE status = 'DONE'),
-       s2 AS (SELECT * FROM source WHERE status = 'CANCEL' AND date < SYSDATE),
-    ON (s1.id = t.id AND s2.id = t.id)
+  USING (
+       SELECT * FROM source WHERE status = 'DONE'
+       UNION ALL  
+       SELECT * FROM source WHERE status <> 'CANCEL' AND cancel_date < SYSDATE
+    ) s
+    ON (s.id = t.id )
   WHEN MATCHED THEN
-    UPDATE SET t.status = s1.status
+    UPDATE SET t.status = s.status
 </pre>
