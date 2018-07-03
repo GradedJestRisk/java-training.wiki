@@ -53,6 +53,18 @@ So we don't need to redefine the same subquery multiple times. Instead we just u
 
 If the contents of the WITH clause is sufficiently complex, Oracle may decide to resolve the result of the subquery into a global temporary table. This can make multiple references to the subquery more efficient
 
+Can use multiple subqueries using renaming
+<pre>
+WITH 
+   src_done  AS (SELECT id FROM source WHERE status = 'DONE'),
+   src_valid AS (SELECT id FROM source WHERE status <> 'CANCEL' AND cancel_date < SYSDATE)
+SELECT
+(...)
+FROM data
+WHERE data.id IN (src_done.id, src_valid.id) 
+</pre>
+
+
 ==Joins==
 These are equivalent, but ON doesn't work if:
 * column names are not the same in the two tables;
