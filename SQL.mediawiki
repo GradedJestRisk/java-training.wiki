@@ -3,6 +3,7 @@
 =DML=
 
 ==WITH==
+[https://oracle-base.com/articles/misc/with-clause Source]
 
 Difference with subqueries:
 * readibility;
