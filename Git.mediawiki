@@ -67,6 +67,11 @@ Clone in specific folder <br>
 == commit ==
 [https://chris.beams.io/posts/git-commit/ Write a comment]
 
+== compare == 
+
+View all modifications on a single file
+<code>git log --follow -- <FILE_NAME></code>
+
 == cleanup ==
 
 Remove remote branches  <br/>
