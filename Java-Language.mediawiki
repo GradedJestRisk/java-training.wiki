@@ -17,8 +17,7 @@
 = JDK =
 ==HelloWorld==
 
-Filename MUST be class name, because  the class should be 
-HelloWorld.java
+HelloWorld.java <br/>
 <pre>
 public class HelloWorld {
 
@@ -29,6 +28,10 @@ public class HelloWorld {
 }
 </pre>
 <br/>
+More on that:
+* as is, class doesn't have to be public, because main, being static, doesn't require an HelloWorld instance to be launched
+* when class is public, filename MUST be class name. Otherwise, you'll get a compilation error;
+* in main signature, you cannot change anything but the arguments list name "args".
 
 In package. <br/>
 <pre>
@@ -49,9 +52,8 @@ Compile
 * stored in CLASS_NAME.java
 * located in current folder
 <pre>
-export JAVA_HOME=<PATH_TO_HAVA_HOME>
 javac ./CLASS_NAME.java
-</code>
+</pre>
 
 = JVM =
 == Execute ==
