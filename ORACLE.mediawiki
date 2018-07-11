@@ -21,7 +21,7 @@ SQL> DELETE FROM (SELECT grp.*
   6                                   AND grp.id4 = my_data.id4);
 </pre>
 
-If join conditions are awkward to check, or you get the following error message
+If table has no primary key or join conditions, then you'll get the following error message:
 <pre>
 SQL Error: ORA-01752: cannot delete from view without exactly one key-preserved table
 01752. 00000 -  "cannot delete from view without exactly one key-preserved table"
