@@ -1,16 +1,16 @@
 =Scripting=
 
 Set environnement variable 
-<br/<code> SET <VARIABLE_NAME>=<VARIABLE_VALUE> </code> 
-<br/ >eg: <code> set JAVA_HOME="C:\Program Files\Java\jdk-10.0.1" </code> 
+<br/> <code> SET <VARIABLE_NAME>=<VARIABLE_VALUE> </code> 
+<br/> eg: <code> set JAVA_HOME="C:\Program Files\Java\jdk-10.0.1" </code> 
 
 Use a variable in setting: 
-<br/<code> SET <VARIABLE_NAME>=%<ANOTHER_VARIABLE_NAME> </code>
-<br/eg: <code> set PATH=%JAVA_HOME%\bin;%PATH% </code> 
+<br/> <code> SET <VARIABLE_NAME>=%<ANOTHER_VARIABLE_NAME> </code>
+<br/> eg: <code> set PATH=%JAVA_HOME%\bin;%PATH% </code> 
 
 Display environnement variable 
-<br/<code> SET <VARIABLE_NAME> </code>
-<br/eg:
+<br/><code> SET <VARIABLE_NAME> </code>
+<br/>eg:
 <pre>
 SET JAVA_HOME
 JAVA_HOME="C:\Program Files\Java\jdk-10.0.1"
