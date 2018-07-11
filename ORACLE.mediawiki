@@ -46,7 +46,13 @@ delete from grp where rowid in
     )
 </pre>
 ==UPDATE==
-
+=SQLPLUS=
+Enable terminal output
+<pre>
+SET SERVEROUTPUT ON;
+SET FEED OFF; 
+SET TERMOUT ON;
+</pre>
 
 =PLSQL=
 == Advanced keywords==
