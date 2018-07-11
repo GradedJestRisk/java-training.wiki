@@ -16,6 +16,9 @@
 
 = JDK =
 ==HelloWorld==
+
+Filename MUST be class name, because  the class should be 
+HelloWorld.java
 <pre>
 public class HelloWorld {
 
@@ -45,7 +48,10 @@ Compile
 * a class CLASS_NAME
 * stored in CLASS_NAME.java
 * located in current folder
-<code>javac ./CLASS_NAME.java</code>
+<pre>
+export JAVA_HOME=<PATH_TO_HAVA_HOME>
+javac ./CLASS_NAME.java
+</code>
 
 = JVM =
 == Execute ==
