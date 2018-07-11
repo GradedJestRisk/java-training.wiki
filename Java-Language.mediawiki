@@ -47,6 +47,11 @@ public class HelloWorld {
 <br/>
 
 == Compile ==
+Ensure PATH and JAVA_HOME have been set up correctly: 
+<pre>
+javac -version
+javac 10.0.1
+</pre>
 Compile 
 * a class CLASS_NAME
 * stored in CLASS_NAME.java
@@ -56,9 +61,19 @@ javac ./CLASS_NAME.java
 </pre>
 
 = JVM =
+
 == Execute ==
+
 === Without package ===
-<br/>
+Ensure PATH and JAVA_HOME have been set up correctly.
+<pre>
+java -version
+Java version "10.0.1" 2018-04-17
+Java(TM) SE Runtime Environment 18.3 (build 10.0.1+10)
+Java HotSpot(TM) 64-Bit Server VM 18.3 (build 10.0.1+10, mixed mode)
+</pre>
+
+
 Execute:
 * a class named CLASS_NAME;
 * stored in CLASS_NAME.class;
