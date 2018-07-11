@@ -95,8 +95,8 @@ Identify the binary location of a command <br/>
 
 == Logon ==
 
-All commands in <code>~/.bash_profile</code> are executed at logon (in Ubuntu, use <code>’~/.profile`</code>)
-
+All commands in <code>~/.bash_profile</code> are executed at logon (in Ubuntu, use <code>’~/.profile`</code>) <br/>
+To get the full list, use <code> echo exit | strace bash -li |& less | grep '^open' </code> <br/>
 = Files =
 
 == Filesystem ==
