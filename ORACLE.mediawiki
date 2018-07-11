@@ -21,7 +21,17 @@ SQL> DELETE FROM (SELECT grp.*
   6                                   AND grp.id4 = my_data.id4);
 </pre>
 
-If join conditions are awkward to check, use ROWID
+If join conditions are awkward to check, or you get the following error message
+<pre>
+SQL Error: ORA-01752: cannot delete from view without exactly one key-preserved table
+01752. 00000 -  "cannot delete from view without exactly one key-preserved table"
+*Cause:    The deleted table had
+           - no key-preserved tables,
+           - more than one key-preserved table, or
+           - the key-preserved table was an unmerged view.
+*Action:   Redefine the view or delete it from the underlying base table
+</pre>
+Use the following syntax based on ROWID
 <pre>
 delete from grp where rowid in
     (
