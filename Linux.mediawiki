@@ -181,7 +181,9 @@ if [ CONDITION ] then
    ACTION 
 else 
    ACTION 
-fi </pre> || 
+fi </pre>  
+|-
+| Infinite loop || while true; do foo; sleep 2; done
 |}
 
 == File descriptors ==
