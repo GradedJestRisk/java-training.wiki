@@ -90,3 +90,7 @@ MERGE INTO TARGET t
   WHEN MATCHED THEN
     UPDATE SET t.status = s.status
 </pre>
+
+=Transaction=
+Show pending (uncomitted) transactions
+<code> SELECT * FROM V$TRANSACTION WHERE STATUS='ACTIVE'; </code>
