@@ -10,6 +10,8 @@ Give debug rights
 <code> grant DEBUG CONNECT SESSION to <USERNAME> </code>
 
 =Vendor specific SQL=
+
+
 ==DELETE==
 To delete related rows (works using other JOIN types, eg. LEFT OUTER)
 <pre>
@@ -64,6 +66,11 @@ AUTOCOMMIT
 COMMITONEXIT = COMMIT when exiting
 
 =PLSQL=
+
+Recompile: ALTER PACKAGE <PACKAGE_NAME> COMPILE;
+
+
+
 == Advanced keywords==
 ===MERGE===
 <pre>
