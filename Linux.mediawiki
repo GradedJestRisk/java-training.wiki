@@ -279,6 +279,14 @@ Forceful <code># sudo umount -f DESTINATION_DIR</code>
 | display all snaps || snap list || 
 |-
 | switch to eclipse beta channel || snap refresh eclipse --beta || 
-
-
 |}
+
+
+= Resource management =
+
+==load average==
+Show load average for 1, 5, 15 minutes.
+<pre>
+uptime
+11:00:02 up 104 days, 23:08,  7 users,  load average: 1.01, 1.05, 0.66
+</pre>
