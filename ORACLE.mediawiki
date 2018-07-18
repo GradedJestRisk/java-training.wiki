@@ -48,30 +48,7 @@ delete from grp where rowid in
     )
 </pre>
 ==UPDATE==
-=SQLPLUS=
 
-Set value of a parameter: SET <PARAMETER>=<VALUE>
-Show value of a parameter: SHOW <PARAMETER>
-
-Enable terminal output
-<pre>
-SET SERVEROUTPUT ON;
-SET FEED OFF; 
-SET TERMOUT ON;
-</pre>
-
-==Transaction==
-
-AUTOCOMMIT
-COMMITONEXIT = COMMIT when exiting
-
-=PLSQL=
-
-Recompile: ALTER PACKAGE <PACKAGE_NAME> COMPILE;
-
-
-
-== Advanced keywords==
 ===MERGE===
 <pre>
 MERGE INTO TARGET t
@@ -106,6 +83,31 @@ MERGE INTO TARGET t
   WHEN MATCHED THEN
     UPDATE SET t.status = s.status
 </pre>
+
+=SQLPLUS=
+
+Set value of a parameter: SET <PARAMETER>=<VALUE>
+Show value of a parameter: SHOW <PARAMETER>
+
+Enable terminal output
+<pre>
+SET SERVEROUTPUT ON;
+SET FEED OFF; 
+SET TERMOUT ON;
+</pre>
+
+==Transaction==
+
+AUTOCOMMIT
+COMMITONEXIT = COMMIT when exiting
+
+=PLSQL=
+
+Recompile: ALTER PACKAGE <PACKAGE_NAME> COMPILE;
+
+
+
+== Advanced keywords==
 
 =Transaction=
 Show pending (uncomitted) transactions
