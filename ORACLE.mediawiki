@@ -49,7 +49,8 @@ delete from grp where rowid in
 </pre>
 ==UPDATE==
 
-===MERGE===
+==MERGE==
+MERGE = UPSERT = UPDATE OR INSERT
 <pre>
 MERGE INTO TARGET t
   USING SOURCE s
