@@ -85,6 +85,11 @@ MERGE INTO TARGET t
     UPDATE SET t.status = s.status
 </pre>
 
+==COMMIT==
+Too much COMMIT = More I/O = Slower
+Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
+[https://asktom.oracle.com/pls/asktom/f?p=100:11:0::::P11_QUESTION_ID:4951966319022 COMMIT rate]
+
 =SQLPLUS=
 
 ==Connection==
