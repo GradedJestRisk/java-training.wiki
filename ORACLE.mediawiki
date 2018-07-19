@@ -87,6 +87,16 @@ MERGE INTO TARGET t
 
 =SQLPLUS=
 
+= Connection=
+
+Connect to a schema: CONNECT <USER>/<PASSWORD>
+Connect to an OS-based user: CONNECT /
+Connect as SYSTEM, with SYSDBA privileges, while logged as root: 
+<pre>
+sqlplus / AS sysdba 
++ identify as SYSTEM
+</pre>
+
 Set value of a parameter: SET <PARAMETER>=<VALUE>
 Show value of a parameter: SHOW <PARAMETER>
 
