@@ -87,7 +87,7 @@ MERGE INTO TARGET t
 
 =SQLPLUS=
 
-= Connection=
+==Connection==
 
 Connect to a schema: CONNECT <USER>/<PASSWORD>
 Connect to an OS-based user: CONNECT /
@@ -108,15 +108,15 @@ SET TERMOUT ON;
 </pre>
 
 ==Transaction==
+AUTOCOMMIT => COMMIT at each statement (set to OFF)
+COMMITONEXIT => COMMIT when exiting (set to OFF)
 
-AUTOCOMMIT
-COMMITONEXIT = COMMIT when exiting
+==Procedure handling==
+Recompile all: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG);
+Recompile specification: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) SPECIFICATION ;
+Recompile body: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) BODY;
 
 =PLSQL=
-
-Recompile: ALTER PACKAGE <PACKAGE_NAME> COMPILE;
-
-
 
 == Advanced keywords==
 
