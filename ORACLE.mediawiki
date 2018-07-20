@@ -10,7 +10,10 @@ Give debug rights
 <code> grant DEBUG CONNECT SESSION to <USERNAME> </code>
 
 =Vendor specific SQL=
-
+==Limit fetches==
+===ROWNUM===
+Use in conjunction with EXISTS (ROWNUM=1) in a subquery
+===ROW_NUMBER===
 
 ==DELETE==
 To delete related rows (works using other JOIN types, eg. LEFT OUTER)
