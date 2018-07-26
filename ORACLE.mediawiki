@@ -95,6 +95,12 @@ Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
 
 =SQLPLUS=
 
+==HelloWorld==
+
+<pre>
+
+
+</pre>
 ==Connection==
 
 Connect to a schema: CONNECT <USER>/<PASSWORD>
