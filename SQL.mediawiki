@@ -11,6 +11,8 @@ Difference with subqueries:
 * readibility;
 * performance.
 
+Also, avoid switching to procedural (than can imply performance loss) because of query complexity without it.
+
 Example
 
 For each employee:
