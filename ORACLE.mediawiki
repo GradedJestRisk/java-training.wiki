@@ -54,6 +54,7 @@ delete from grp where rowid in
 
 ==MERGE==
 MERGE = UPSERT = UPDATE OR INSERT
+= more than an hundred times quicker than using CURSOR and check for actions to be completed
 <pre>
 MERGE INTO TARGET t
   USING SOURCE s
