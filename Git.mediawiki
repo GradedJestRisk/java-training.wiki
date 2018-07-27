@@ -1,5 +1,8 @@
 __TOC__
 
+=Manual=
+<code> git <CMD> --help</code>
+
 = Install =
 [https://www.pluralsight.com/guides/software-engineering-best-practices/using-git-and-github-on-windows Guide]
 
@@ -67,6 +70,9 @@ Clone in specific folder <br>
 == commit ==
 [https://chris.beams.io/posts/git-commit/ Write a comment]
 
+==add==
+Add modified,deleted <code>git add --all </code>
+Add all (new, modified,deleted) <code>git add --all </code>
 == compare == 
 
 View all modifications on a single file
