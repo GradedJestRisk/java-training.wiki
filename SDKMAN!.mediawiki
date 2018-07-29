@@ -1,0 +1,10 @@
+Config file is <code> ~/.sdkman/etc/config  </code>
+Help <code> sdk help  </code>
+Install latest <code> sdk install <SDK> <code>
+Install version <code> sdk install <SDK> <VER> <code>
+List all versions <code> sdk list <SDK> <code>
+Use temporarily a version <code> sdk use <SDK> <VER> <code>
+Use version <code> sdk default <SDK> <VER> <code>
+Show version used <code> sdk current <code>
+Check for upgrade <code> sdk upgrade <code>
+Remove  <code> sdk remove <SDK> <code>
