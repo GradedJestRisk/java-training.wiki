@@ -1,4 +1,4 @@
-Config file is <code> ~/.sdkman/etc/config  </code>
+Config file is <code> ~/.sdkman/etc/config  </code></br>
 Help <code> sdk help  </code>
 Install latest <code> sdk install <SDK> <code>
 Install version <code> sdk install <SDK> <VER> <code>
