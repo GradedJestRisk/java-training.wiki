@@ -1,1 +1,4 @@
+=General=
+Local repo: <code> ~/.gradle/caches/modules-2 </code>
+=Goals=
 Build <code>gradle build  </code>
