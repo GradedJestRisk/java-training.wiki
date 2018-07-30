@@ -1,6 +1,6 @@
 =General=
-Local repo: <code> ~/.gradle/caches/modules-2 </code>
-Properties <code> ~/.gradle/gradle.properties</code>
+Local repo: <code> ~/.gradle/caches/modules-2 </code><br/>
+Properties <code> ~/.gradle/gradle.properties </code><br/>
 =Goals=
 Build <code>gradle build  </code>
 =Properties=
