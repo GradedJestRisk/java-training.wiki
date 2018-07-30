@@ -1,4 +1,7 @@
 =General=
 Local repo: <code> ~/.gradle/caches/modules-2 </code>
+Properties <code> ~/.gradle/gradle.properties</code>
 =Goals=
 Build <code>gradle build  </code>
+=Properties=
+Enable proxy <code> systemProp.http.proxyHost=[PROXY SERVER] systemProp.http.proxyPort=[PROXY PORT] </code><br/>
