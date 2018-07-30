@@ -1,6 +1,17 @@
 =General=
 Local repo: <code> ~/.gradle/caches/modules-2 </code><br/>
 Properties <code> ~/.gradle/gradle.properties </code><br/>
+Structure
+<pre>
+├── build.gradle
+├── settings.gradle
+├── gradle
+│   └── wrapper
+│       ├── gradle-wrapper.jar
+│       └── gradle-wrapper.properties
+├── gradlew
+└── gradlew.bat
+</pre>
 =Goals=
 Build <code>gradle build  </code>
 =Properties=
