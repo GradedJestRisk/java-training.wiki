@@ -15,7 +15,11 @@ Structure
 =Goals=
 Build <code> gradle build  </code>
 =Properties=
-Enable proxy <code> systemProp.http.proxyHost=[PROXY SERVER] systemProp.http.proxyPort=[PROXY PORT] </code><br/>
+Enable proxy 
+<pre> 
+systemProp.http.proxyHost=[PROXY SERVER] 
+systemProp.http.proxyPort=[PROXY PORT]
+</pre>
 =Wrapper=
 [https://docs.gradle.org/current/userguide/gradle_wrapper.html Source]
 Handful
