@@ -99,7 +99,41 @@ Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
 ==HelloWorld==
 
 <pre>
+/* Display results page by page */
+SET NEWPAGE 0
 
+/* Query parameter */
+/* 0: Display ALL results of a query */
+SET PAGESIZE 0
+/* OFF: Supress sending column header of a query to the output */ */
+SET HEADING OFF
+/* OFF: Supress sending number of records affected to the output */
+SET FEED OFF
+
+/* Command parameter */
+/* OFF: Supress sending command to the output */
+SET ECHO OFF
+/* OFF: Supress sending output of @commands to the output */ 
+SET TERM OFF
+/* OFF: Suppress sending output of DBMS_OUTPUT.PUT_LINE command to the output */
+SET SERVEROUTPUT ON
+      
+DECLARE
+    -- 
+   sentence VARCHAR2(30) := 'Hello, world!';
+   --
+BEGIN
+   --
+   dbms_output.put_line(sentence);
+   --   
+EXCEPTION
+   WHEN OTHERS THEN
+      RAISE;
+   --
+END;
+/
+
+EXIT
 
 </pre>
 ==Connection==
