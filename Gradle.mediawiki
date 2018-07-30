@@ -13,6 +13,21 @@ Structure
 └── gradlew.bat
 </pre>
 =Goals=
-Build <code>gradle build  </code>
+Build <code> gradle build  </code>
 =Properties=
 Enable proxy <code> systemProp.http.proxyHost=[PROXY SERVER] systemProp.http.proxyPort=[PROXY PORT] </code><br/>
+=Wrapper=
+[https://docs.gradle.org/current/userguide/gradle_wrapper.html Source]
+Handful
+* install (running wrapper task) <code> gradle wrapper </code> 
+* build <code> gradlew build </code> 
+* upgrade <code> gradlew wrapper --gradle-version <VERSION> </code> 
+* get current version <code> gradlew -v </code> 
+
+Specify to use wrapper in <code> build.gradle </code>
+<pre>
+task wrapper(type: Wrapper) {
+    gradleVersion = '1.12'
+}
+</pre>
+
