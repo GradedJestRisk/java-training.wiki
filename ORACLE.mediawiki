@@ -15,6 +15,10 @@ Give debug rights
 Use in conjunction with EXISTS (ROWNUM=1) in a subquery
 ===ROW_NUMBER===
 
+==INSERT==
+APPEND hint make INSERT facter, because it doesn't look for free space.
+[https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:1211797200346279484 Beware of constraints !]
+
 ==DELETE==
 To delete related rows (works using other JOIN types, eg. LEFT OUTER)
 <pre>
