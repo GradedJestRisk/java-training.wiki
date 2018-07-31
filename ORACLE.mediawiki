@@ -178,13 +178,6 @@ Recompile body: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) BODY;
 
 =PLSQL=
 ==Collections==
-===FORALL===
-Optimize performance for SQL actions based on collections (to database).
-<pre>
-FORALL i IN collec_source.FIRST..collect_source.LAST
-INSERT INTO table_target VALUES collec_source(i);
-</pre>
-
 ===BULK COLLECT===
 Optimize performance for SQL actions based on collections (from database).
 <pre>
@@ -197,6 +190,14 @@ LOOP
      EXIT WHEN curs_source%NOTFOUND;
 END LOOP; 
 </pre>
+
+===FORALL===
+Optimize performance for SQL actions based on collections (to database).
+<pre>
+FORALL i IN collec_source.FIRST..collect_source.LAST
+INSERT INTO table_target VALUES collec_source(i);
+</pre>
+
 == Advanced keywords==
 
 =Transaction=
