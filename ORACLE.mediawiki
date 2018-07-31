@@ -177,7 +177,26 @@ Recompile specification: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) SPECIFICAT
 Recompile body: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) BODY;
 
 =PLSQL=
+==Collections==
+===FORALL===
+Optimize performance for SQL actions based on collections (to database).
+<pre>
+FORALL i IN collec_source.FIRST..collect_source.LAST
+INSERT INTO table_target VALUES collec_source(i);
+</pre>
 
+===BULK COLLECT===
+Optimize performance for SQL actions based on collections (from database).
+<pre>
+OPEN curs_source;
+LOOP
+    FETCH curs_source BULK COLLECT INTO collec_staging LIMIT block_size;
+    FOR i IN collec_staging.FIRST..collec_staging.LAST LOOP
+       NULL;
+     END LOOP ;
+     EXIT WHEN curs_source%NOTFOUND;
+END LOOP; 
+</pre>
 == Advanced keywords==
 
 =Transaction=
