@@ -1,3 +1,4 @@
+SDK installer for Linux
 =General=
 Config file is <code> ~/.sdkman/etc/config  </code><br/>
 Help <code> sdk help  </code><br/>
