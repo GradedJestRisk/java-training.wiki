@@ -9,4 +9,5 @@ Use proxy:
 * before <code> "%JAVA_EXE%" ('..) org.springframework.boot.loader.JarLauncher (..) </code>
 <br/>
 Add:
+<br/>
 <code> set "JAVA_OPTS=-Dhttp.proxyHost=proxy.company -Dhttp.proxyPort=80 -Dhttp.nonProxyHosts=127.0.0.1^|localhost^|10.*  -Dhttps.proxyHost=proxy.company -Dhttps.proxyPort=80 -Dhttps.nonProxyHosts=127.0.0.1^|localhost^|10.*" </code>
