@@ -1,7 +1,7 @@
 =Boot=
 ==CLI==
 Handful
-* start spring CLI <code> spring shell</ccode>
+* start spring CLI <code> spring shell</code>
 * create Web and JPA application (using Maven) in <FOLDER>: <code> init -dweb,jpa <FOLDER> </code> 
 <br/>
 Use proxy: add in spring.bat, before <code> "%JAVA_EXE%" ('..) org.springframework.boot.loader.JarLauncher (..) </code>
