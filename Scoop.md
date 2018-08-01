@@ -1,6 +1,8 @@
 SDK installer for Windows
 
-Handful
+Packages installed in <code><HOME>\scoop\apps\<APP></code>
+
+Handful:
 * check if <APP> available and get bucketsping : <code> scoop search <APP> </code>
 * add bucket (if not already added): <code> scoop bucket add extras <.code>
 * install <APP> : <code> scoop install <APP> </code>
