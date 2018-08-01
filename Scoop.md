@@ -8,3 +8,4 @@ Handful:
 * install <APP> : <code> scoop install <APP> </code>
 * update <APP>: <code> scoop update <APP> </code>
 * update Scoop : <code> scoop update </code>
+* uninstall <APP> : <code> scoop uninstall <APP> </code>
