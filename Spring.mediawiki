@@ -1,4 +1,7 @@
 =Boot=
+==Install==
+Quicker and safer way: ask gradle to do it
+
 ==CLI==
 Handful
 * start spring CLI <code> spring shell</code>
@@ -11,3 +14,6 @@ Use proxy:
 Add:
 <br/>
 <code> set "JAVA_OPTS=-Dhttp.proxyHost=proxy.company -Dhttp.proxyPort=80 -Dhttp.nonProxyHosts=127.0.0.1^|localhost^|10.*  -Dhttps.proxyHost=proxy.company -Dhttps.proxyPort=80 -Dhttps.nonProxyHosts=127.0.0.1^|localhost^|10.*" </code>
+
+==Run==
+<code> gradlew build (bootRun?) </code>
