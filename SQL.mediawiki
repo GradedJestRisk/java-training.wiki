@@ -5,11 +5,13 @@ __TOC__
 =DML=
 
 ==NULL==
-If field1 can be null, DO NOT filter without <code> IS (NOT) NULL condition </code>
-DO NOT DO THIS!! <code> AND field <> 1 </code>
-DO THIS <code> field1 IS NOT NULL AND filed1 <> 1  </code>
-Using vendor-alternatives, like <code> NVL() </code> in Oracle may cause problems because of special values
-eg: <code> NVL(field1, 0, field1) <> 1  </code> may work now, but when developper will use 0 in a row, il will break..
+If field1 can be null, DO NOT filter without <code> IS (NOT) NULL condition </code> <br/>
+DO NOT DO THIS!! <code> AND field <> 1 </code> <br/>
+DO THIS <code> field1 IS NOT NULL AND filed1 <> 1  </code> <br/>
+<br/>
+Using vendor-alternatives, like <code> NVL() </code> in Oracle may cause problems because of special values <br/>
+eg: <code> NVL(field1, 0, field1) <> 1  </code> <br/>
+It may work now, but as soon as developer will use 0 in a row, il will break..
 ==WITH==
 [https://oracle-base.com/articles/misc/with-clause Source]
 
