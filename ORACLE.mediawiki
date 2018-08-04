@@ -178,6 +178,7 @@ Recompile body: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) BODY;
 
 =PLSQL=
 ==Collections==
+Iterating on data (usually trough a cursor) involve MANY context switches between PL and SQL, and that reduce performance. To avoid this, use BULK COLLECT to read data and FORALL to modify data. [https://blogs.oracle.com/oraclemagazine/bulk-processing-with-bulk-collect-and-forall Steve Feuerstein]
 ===BULK COLLECT===
 Optimize performance for SQL actions based on collections (from database).
 <pre>
