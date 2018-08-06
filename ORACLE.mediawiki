@@ -100,7 +100,10 @@ MERGE INTO TARGET t
     UPDATE SET t.status = s.status
 </pre>
 
-Beware to join on several columns, including one NULLABLE that contains NULL. The WHEN NOT MATCH clause will never match on NULL, so the row containing NULL will always be inserted, resulting in a duplicate on columns in ON clause. [ https://searchoracle.techtarget.com/tip/Merging-datasets-with-NULL-values Original post]
+Beware to join on several columns, including one NULLABLE that contains NULL ! <br/> 
+The WHEN MATCHED clause will never match on NULL, so the row containing NULL will always be inserted.<br/>
+Result is a duplicate on columns in ON clause.<br/>
+[ https://searchoracle.techtarget.com/tip/Merging-datasets-with-NULL-values Original post]
 
 ==COMMIT==
 Too much COMMIT = More I/O = Slower
