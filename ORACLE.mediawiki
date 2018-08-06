@@ -105,6 +105,24 @@ Too much COMMIT = More I/O = Slower
 Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
 [https://asktom.oracle.com/pls/asktom/f?p=100:11:0::::P11_QUESTION_ID:4951966319022 COMMIT rate]
 
+==NOLOGGING==
+NOLOGGING disable writing in the redo log. <br/>
+It speeds up performance but disable the option of using ROLLBACK after an INSERT.<br/>
+Eligible statements are:
+*INSERT USING APPEND (DIRECT LOAD)
+*CREATE TABLE...AS SELECT
+*ALTER TABLE...MOVE PARTITION
+*ALTER TABLE...SPLIT PARTITION
+*ALTER INDEX...SPLIT PARTITION
+*ALTER INDEX...REBUILD
+*ALTER INDEX...REBUILD PARTITION
+*CREATE INDEX
+*SQL*LOADER
+
+Usage with INSERT.
+<pre>
+ALTER TABLE <TABLE> NOLOGGING;
+INSERT /*+ append */ INTO <TABLE> (..);
 =SQLPLUS=
 
 ==HelloWorld==
