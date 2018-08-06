@@ -192,6 +192,12 @@ Level 2 is enabled by default, level 1 is used for debugging.
 To change it for diagnostic purpose : <code> ALTER SESSION SET PLSQL_OPTIMIZE_LEVEL = <LEVEL>; </code>
 
 [http://www.oracle-developer.net/display.php?id=314 More on this]
+==Exception==
+<pre>
+dbms_utility.format_error_stack();
+dbms_utility.format_error_backtrace();
+</pre>
+
 ==Collections==
 Iterating on data (usually trough a cursor) involve MANY context switches between PL and SQL, and that reduce performance. To avoid this, use BULK COLLECT to read data and FORALL to modify data. [https://blogs.oracle.com/oraclemagazine/bulk-processing-with-bulk-collect-and-forall Steve Feuerstein]
 ===BULK COLLECT===
