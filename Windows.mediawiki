@@ -34,3 +34,8 @@ Set Pinned to 0 in
 * Privacy: uncheck
 * Show recently used files in Quick Access
 * Show frequently used folders in Quick Access
+
+=Firewall=
+Add exception <code> netsh advfirewall firewall add rule name="Allow <APP>" dir=in action=allow program="<PATH_INCLUDING_EXE>" </code>
+Open a specific port <code> netsh advfirewall firewall add rule name="<RULE_NAME> " dir=in action=allow protocol=TCP localport=<PORT_NUMBER> </code>
+Export <code> netsh advfirewall export "<PATH_INCLUDING_WFW_FILE>" </code>
