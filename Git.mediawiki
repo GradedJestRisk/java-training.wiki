@@ -114,6 +114,18 @@ git commit -m "fixed untracked files"
 === local (exclude) ===
 To deal with specific issues (ie: some use Windows,some others Linux), you can use a local file <code>exclude</code> that will filter objects before the shared <code>.gitignore</code> applies. <br>
 It is stored in <code>.git/info/exclude</code>
+==Encoding and other funny things==
+
+===End of line===
+Git store everything using Unix EOL characters.
+<code> core.autocrlf </code> parameter controls this:
+* true: Checkout Windows-style, commit Unix-style;
+* input: Checkout as-is, commit Unix-style;
+* false: Checkout as-is, commit as-is.
+
+For cross-platforms projects, set:
+* input for Unix; 
+* true for Windows.
 
 =Misc=
 Get remote: <code>.git/config</code>
@@ -125,8 +137,11 @@ Get remote: <code>.git/config</code>
 (..)
 </pre>
 
-Show config values <br>
+Show all config values <br>
 <pre>git config --list --show-origin</pre> 
+
+Show specific config value<br>
+<pre> git config --get <CONFIG></pre> 
 
 Get existing settings file: <br>
 <pre>git config --list --show-origin</pre> 
