@@ -159,4 +159,6 @@ Config file (.git/config)
         email = “jbloggs@alternativedomain.com”
 </pre> 
 
-
+Get all repositories (= find all .git folders):
+* Linux: <code> find / -name ".git" </code>
+* Windows (PowerShell) : <code>Get-ChildItem . -Attributes Directory,Directory+Hidden -ErrorAction SilentlyContinue -Include ".git" -Recurse</code>
