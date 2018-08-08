@@ -128,6 +128,12 @@ Usage with INSERT.
 <pre>
 ALTER TABLE <TABLE> NOLOGGING;
 INSERT /*+ append */ INTO <TABLE> (..);
+
+==Optimizing==
+Tools:
+* explain plan
+* all queries whose duration exceeds 6s seconds: v$longops view
+
 =SQLPLUS=
 
 ==HelloWorld==
@@ -245,6 +251,9 @@ INSERT INTO table_target VALUES collec_source(i);
 
 == Advanced keywords==
 
-=Transaction=
+==Transaction==
 Show pending (uncomitted) transactions
 <code> SELECT * FROM V$TRANSACTION WHERE STATUS='ACTIVE'; </code>
+
+==Optimizing==
+[https://oracle-base.com/articles/9i/dbms_profiler DBMS profiler]
