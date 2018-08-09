@@ -67,12 +67,23 @@ In the field Key paste all the contents of the file id_rsa.pub. <br/>
 == clone ==
 Clone in specific folder <br>
 <code>git clone git@github.com:whatever FOLDER_NAME</code>
-== commit ==
-[https://chris.beams.io/posts/git-commit/ Write a comment]
+== stash ==
+
+Keep changes on stash <code>git stash </code><br/>
+Restore last stashed changes <code>git stash apply </code><br/>
+Get list of all stashed changes <code>git stash list </code><br/>
+Restore specific stashed changes <code>git stash apply <STASH_ID></code><br/>
+
+
 
 ==add==
 Add modified,deleted <code>git add --all </code>
 Add all (new, modified,deleted) <code>git add --all </code>
+
+== commit ==
+[https://chris.beams.io/posts/git-commit/ Write a comment]
+
+
 == compare == 
 
 View all modifications on a single file
