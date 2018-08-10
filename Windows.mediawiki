@@ -9,11 +9,11 @@ Use a variable in setting:
 <br/> eg: <code> set PATH=%JAVA_HOME%\bin;%PATH% </code> 
 
 Display environnement variable 
-<br/><code> SET <VARIABLE_NAME> </code>
+<br/><code> ECHO %<VARIABLE_NAME> </code>
 <br/>eg:
 <pre>
-SET JAVA_HOME
-JAVA_HOME="C:\Program Files\Java\jdk-10.0.1"
+ECHO JAVA_HOME
+C:\Program Files\Java\jdk-10.0.1
 </pre>
 
 = Tools=
