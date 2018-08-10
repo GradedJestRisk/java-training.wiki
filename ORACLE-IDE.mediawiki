@@ -1,0 +1,24 @@
+=TOAD=
+=PL/SQL Developper=
+==Install==
+=== With thick client===
+Download thick client from [http://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html OTN (look for DB client, latest release)]
+Install thick client (2GB), using administrator option.
+Put tnsnames.ora in <ORACLE_HOME>\product\12.2.0\client_1\network\admin
+
+=== without thick client (v6 only)===
+Add path to tnsnames.ora in environment variable <code> TNS_ADMIN </code>
+
+==Package in file==
+Support specs and body in a single file
+
+=SQL Developer=
+==Package in file==
+Doesn't support specs and body in a single file
+==Arbori==
+[https://vadimtropashko.wordpress.com/2016/10/12/querying-parse-trees/ Hello World]
+<pre>
+leaking_cursor:
+[cursor_decl) cursor_d
+;
+</pre>
