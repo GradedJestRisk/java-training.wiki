@@ -209,6 +209,9 @@ Recompile:
 * specification: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) SPECIFICATION ;
 * body: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) BODY;
 
+Execute:
+* procedure (one-liner): <code> EXECUTE (<PACKAGE_NAME>.)<PROCEDURE_NAME>(<PARAMETERS); </code>
+
 =PLSQL=
 ==Compile==
 Compiler optimize PL/SQL statements by default. This may rewrite the code (and then make [https://jonathanlewis.wordpress.com/2014/11/28/line-numbers/ some backtrace wrong]).
