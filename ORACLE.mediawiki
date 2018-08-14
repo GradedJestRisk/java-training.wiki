@@ -237,6 +237,10 @@ But the trace is related to the last RAISE in one's session, so take one of the 
 * avoid exception handlers in intermediate programs in your stack, and call the backtrace function in the exception section of the outermost program in your stack.
 [https://www.oracle.com/technetwork/testcontent/o25plsql-093886.html More on this]
 
+Manual handling:
+* get line number <code> dbms_output.put_line( 'this is line ' || $$PLSQL_LINE || ' of plsql unit ' || $$PLSQL_UNIT ); </code>;
+* get error code <code> SQLCODE, SQLERRM </code>.
+
 ==Collections==
 Iterating on data (usually trough a cursor) involve MANY context switches between PL and SQL, and that reduce performance. To avoid this, use BULK COLLECT to read data and FORALL to modify data. [https://blogs.oracle.com/oraclemagazine/bulk-processing-with-bulk-collect-and-forall Steve Feuerstein]
 ===BULK COLLECT===
