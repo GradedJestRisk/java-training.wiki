@@ -150,7 +150,7 @@ echo "hello world"
 
 Execute:
 * <code> sh helloworld.sh </code>
-* <code> sudo chmod +x helloworld.sh; ./hellowrold.sh </code>
+* <code> sudo chmod +x helloworld.sh; ./helloworld.sh </code>
 
 == Source ==
 <pre>
