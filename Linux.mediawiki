@@ -141,6 +141,17 @@ Using bash..
 [https://google.github.io/styleguide/shell.xml Google Bash coding conventions]
 [http://www.tldp.org/LDP/abs/html/ Bash advanced Guide]
 
+==Hello, world !==
+Create source file helloworld.sh
+<pre>
+#!/bin/bash
+echo "hello world"
+</pre>
+
+Execute:
+* <code> sh helloworld.sh </code>
+* <code> sudo chmod +x helloworld.sh; ./hellowrold.sh </code>
+
 == Source ==
 <pre>
 constants
