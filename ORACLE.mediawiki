@@ -3,7 +3,12 @@ Server
 Instance
 Schema
 User
-
+==Install thick client==
+Download thick client from [http://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html OTN (look for DB client, latest release)]
+Install thick client (2GB), using administrator option.
+Check settings in registry: HKEY_LOCAL_MACHINE\SOFTWARE\Oracle\KEY_OraClient<VERSION>, especially:
+* NLS_LANG (should be the [https://www.oracle.com/technetwork/database/database-technologies/globalization/nls-lang-099431.html client-side] language)
+Put tnsnames.ora in <ORACLE_HOME>\product\12.2.0\client_1\network\admin
 
 = Rights =
 Give debug rights 
