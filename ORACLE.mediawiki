@@ -105,6 +105,9 @@ The WHEN MATCHED clause will never match on NULL, so the row containing NULL wil
 Result is a duplicate on columns in ON clause.<br/>
 [ https://searchoracle.techtarget.com/tip/Merging-datasets-with-NULL-values Original post]
 
+Beware not to generate doubloons in source table, as they will be inserted "as-is" in the target. <br/>
+In short, the WHEN NOT MATCHED clause is evaluated for all rows before any INSERT takes places.
+
 ==COMMIT==
 Too much COMMIT = More I/O = Slower
 Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
