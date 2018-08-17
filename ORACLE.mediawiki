@@ -290,4 +290,7 @@ Show pending (uncomitted) transactions
 <code> SELECT * FROM V$TRANSACTION WHERE STATUS='ACTIVE'; </code>
 
 ==Optimizing==
+===profiler===
 [https://oracle-base.com/articles/9i/dbms_profiler DBMS profiler]
+===hierchical profiler====
+[https://github.com/noradle/noradle-oracle-server/blob/master/dbmshptab.sql Table creation]
