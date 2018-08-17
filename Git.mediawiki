@@ -70,17 +70,19 @@ Clone in specific folder <br>
 
 == stash ==
 Handful:
-* keep changes on stash <code>git stash </code><br/>
-* restore last stashed changes <code>git stash apply </code><br/>
-* get list of all stashed changes <code>git stash list </code><br/>
-* restore specific stashed changes <code>git stash apply <STASH_ID></code><br/>
-* clear the stash
+* keep changes on stash <code> git stash </code>
+* restore last stashed changes <code> git stash apply </code>
+* get list of all stashed changes <code> git stash list </code>
+* restore specific stashed changes <code> git stash apply <STASH_ID></code>
+* clear the stash <code>git stash clear </code>
 ==diff==
-Discard end-of-line difference (use it only on Windows) <code>git config --global core.whitespace cr-at-eol</code>
+Discard end-of-line difference (use it only on Windows) <br/>
+<code>git config --global core.whitespace cr-at-eol</code>
 
 ==add==
-Add modified,deleted <code>git add --all </code>
-Add all (new, modified,deleted) <code>git add --all </code>
+Handful:
+* add modified,deleted <code>git add --all </code>
+* add all (new, modified,deleted) <code>git add --all </code>
 
 == commit ==
 [https://chris.beams.io/posts/git-commit/ Write a comment]
