@@ -67,14 +67,16 @@ In the field Key paste all the contents of the file id_rsa.pub. <br/>
 == clone ==
 Clone in specific folder <br>
 <code>git clone git@github.com:whatever FOLDER_NAME</code>
+
 == stash ==
-
-Keep changes on stash <code>git stash </code><br/>
-Restore last stashed changes <code>git stash apply </code><br/>
-Get list of all stashed changes <code>git stash list </code><br/>
-Restore specific stashed changes <code>git stash apply <STASH_ID></code><br/>
-
-
+Handful:
+* keep changes on stash <code>git stash </code><br/>
+* restore last stashed changes <code>git stash apply </code><br/>
+* get list of all stashed changes <code>git stash list </code><br/>
+* restore specific stashed changes <code>git stash apply <STASH_ID></code><br/>
+* clear the stash
+==diff==
+Discard end-of-line difference (use it only on Windows) <code>git config --global core.whitespace cr-at-eol</code>
 
 ==add==
 Add modified,deleted <code>git add --all </code>
