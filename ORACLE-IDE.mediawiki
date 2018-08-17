@@ -11,6 +11,14 @@ Add path to tnsnames.ora in environment variable <code> TNS_ADMIN </code>
 Support specs and body in a single file
 
 =SQL Developer=
+==Configuration file==
+In brief:
+* <CONFIGURATION_ROOT> is in home folder, or specified through <code> IDE_USER_DIR </code> environment variable
+* preferences : <code> <CONFIGURATION_ROOT>\system<VERSION>\o.sqldeveloper\product-preferences.xml</code>
+* formating options <code> <CONFIGURATION_ROOT>\system<VERSION>\o.sqldeveloper\formatterOptions.xml</code> 
+* formating rules <code> <CONFIGURATION_ROOT>\system<VERSION>\o.sqldeveloper\format.arbori</code> 
+* extensions load rules <code> <CONFIGURATION_ROOT>\system<VERSION>\ide-extension-prefs.xml</code> 
+
 ==Package in file==
 Doesn't support specs and body in a single file
 ==Arbori==
