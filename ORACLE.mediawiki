@@ -29,6 +29,12 @@ INTO table1
 SELECT (..)
 </pre>
 
+You can achieve a similar result in a working table with
+<pre>
+DROP TABLE table1
+CREATE TABLE table1 AS SELECT (..)
+</pre>
+
 ==DELETE==
 To delete related rows (works using other JOIN types, eg. LEFT OUTER)
 <pre>
