@@ -294,6 +294,16 @@ Forceful <code># sudo umount -f DESTINATION_DIR</code>
 
 
 = Resource management =
+==processes==
+View process tree of an user
+<pre>
+pstree -u <USER>
+(..)
+init─┬─atd
+     ├─console-kit-dae───63*[{console-kit-da}]
+     ├─crond
+(..)
+</pre>
 
 ==load average==
 Show load average for 1, 5, 15 minutes.
