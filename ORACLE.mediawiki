@@ -15,6 +15,17 @@ Give debug rights
 <code> grant DEBUG CONNECT SESSION to <USERNAME> </code>
 
 =Vendor specific SQL=
+==concatenate rows==
+<pre>
+SELECT 
+   <HEADER>,
+   LISTAGG(<DETAIL>, ',') WITHIN GROUP (ORDER BY <DETAIL>)
+FROM 
+   <TABLE>
+GROUP BY 
+   <HEADER>;
+</pre>
+
 ==Limit fetches==
 ===ROWNUM===
 Use in conjunction with EXISTS (ROWNUM=1) in a subquery
