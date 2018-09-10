@@ -15,6 +15,12 @@ Give debug rights
 <code> grant DEBUG CONNECT SESSION to <USERNAME> </code>
 
 =Vendor specific SQL=
+==hints==
+Handful:
+* FIRST_ROWS
+* MATERIALIZE
+* MATERIALIZE INDEX
+
 ==concatenate rows==
 <pre>
 SELECT 
