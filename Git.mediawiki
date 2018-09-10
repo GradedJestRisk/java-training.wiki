@@ -104,6 +104,11 @@ Handful:
 
 View all modifications on a single file
 <code>git log --follow -- <FILE_NAME></code>
+<br/>
+
+View all modifications made by a commit
+<code>git show <COMMIT_SHA1></code>
+<br/>
 
 == cleanup ==
 
