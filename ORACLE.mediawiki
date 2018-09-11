@@ -96,8 +96,7 @@ MERGE = UPSERT = UPDATE OR INSERT
 
 Note that [https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:455207300346812151 a high ratio of rows affected] can be processed faster with intermediate table using DDL (CREATE TABLE AS SELECT).
 
-
-
+</br></br>
 Usage
 <pre>
 MERGE INTO TARGET t
