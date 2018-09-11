@@ -3,6 +3,20 @@ Server
 Instance
 Schema
 User
+
+==Versions==
+Overview:
+* 2  (1979): First on market
+* 6  (1988): PL/SQL, row-level locking
+* 7  (1992): Parallel execution, CBO, stored procedures
+* 8  (1997): Partitions
+* 9  (2001): RAC
+* 10 (2003): 
+* 11 (2007): 
+* 12 (2013):
+* 18 (2018):
+
+
 ==Install thick client==
 Download thick client from [http://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html OTN (look for DB client, latest release)]
 Install thick client (2GB), using administrator option.
