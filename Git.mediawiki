@@ -96,6 +96,9 @@ Discard end-of-line difference (use it only on Windows) <br/>
 Handful:
 * add modified,deleted <code>git add --all </code>
 * add all (new, modified,deleted) <code>git add --all </code>
+* handle hunks separately <code> git add --patch </code>
+
+[https://nuclearsquid.com/writings/git-add/ More on --patch]
 
 == commit ==
 [https://chris.beams.io/posts/git-commit/ Write a comment]
