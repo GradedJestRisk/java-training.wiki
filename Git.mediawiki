@@ -197,3 +197,5 @@ Config file (.git/config)
 Get all repositories (= find all .git folders):
 * Linux: <code> find / -name ".git" </code>
 * Windows (PowerShell) : <code>Get-ChildItem . -Attributes Directory,Directory+Hidden -ErrorAction SilentlyContinue -Include ".git" -Recurse</code>
+
+Show git location in git-bash <code>where git.exe </code>
