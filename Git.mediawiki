@@ -29,12 +29,12 @@ git config –global http.proxy http://<PROXY>:<PROXY-PORT>
 </pre>
 
 == Authentication ==
+=== Store method===
+
 
 === HTTP ===
-</pre>
-# Save credentials for one month
-git config --global credential.helper 'cache --timeout=2592000'
-</pre>
+Windows <code> git config --global credential.helper wincred </code>
+Save credentials for one month <code> git config --global credential.helper 'cache --timeout=2592000' </code>
 
 ===RSA===
 ==== Generate RSA ====
