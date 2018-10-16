@@ -1,6 +1,6 @@
 SDK installer for Windows
 
-Packages installed in <code><HOME>/scoop/apps/</code>
+Packages installed in <code>$HOME/scoop/apps/</code>
 
 Handful:
 * check installed apps <code> scoop list </code>
