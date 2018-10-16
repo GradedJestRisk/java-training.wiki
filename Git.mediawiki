@@ -162,6 +162,29 @@ For cross-platforms projects, set:
 * input for Unix; 
 * true for Windows.
 
+==Config==
+===List===
+Handful:
+* get existing settings file: <code> git config --list --show-origin </code> 
+* show all config values : <code> git config --list --show-origin </code>
+* show specific config value : <code> git config --get <PROPERTY> </code>
+===Set===
+Set config on repository (not global) </br>
+Command-line
+<pre>
+git config user.name “Joe Bloggs”
+git config user.email “jbloggs@alternativedomain.com”
+</pre> 
+Config file (.git/config) </br>
+<pre>
+[user]
+        name  = "Joe Bloggs”
+        email = “jbloggs@alternativedomain.com”
+</pre> 
+
+===Remove===
+<code> git config --global --unset <PROPERTY> </code>
+
 =Misc=
 Get remote: <code>.git/config</code>
 <pre>
@@ -172,27 +195,9 @@ Get remote: <code>.git/config</code>
 (..)
 </pre>
 
-Show all config values <br>
-<pre>git config --list --show-origin</pre> 
 
-Show specific config value<br>
-<pre> git config --get <CONFIG></pre> 
 
-Get existing settings file: <br>
-<pre>git config --list --show-origin</pre> 
 
-Set config on repository (not global)
-Command-line
-<pre>
-git config user.name “Joe Bloggs”
-git config user.email “jbloggs@alternativedomain.com”
-</pre> 
-Config file (.git/config)
-<pre>
-[user]
-        name  = "Joe Bloggs”
-        email = “jbloggs@alternativedomain.com”
-</pre> 
 
 Get all repositories (= find all .git folders):
 * Linux: <code> find / -name ".git" </code>
