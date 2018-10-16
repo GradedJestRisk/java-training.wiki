@@ -7,7 +7,7 @@ __TOC__
 [https://www.pluralsight.com/guides/software-engineering-best-practices/using-git-and-github-on-windows Guide]
 
 == Client ==
-Linux: Git
+Linux: Git </br>
 Windows: GitBash
 
 == User profile ==
@@ -30,7 +30,6 @@ git config –global http.proxy http://<PROXY>:<PROXY-PORT>
 
 == Authentication ==
 === Store method===
-
 
 === HTTP ===
 Windows <code> git config --global credential.helper wincred </code>
