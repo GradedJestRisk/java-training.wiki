@@ -185,6 +185,11 @@ Config file (.git/config) </br>
 <code> git config --global --unset <PROPERTY> </code>
 
 =Misc=
+
+==Update==
+Windows : <code> git update-git-for-windows </code>
+
+</br>
 Get remote: <code>.git/config</code>
 <pre>
 (..)
