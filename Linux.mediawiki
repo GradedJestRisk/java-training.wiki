@@ -45,6 +45,9 @@ List
 
 <code>alias ls='ls -lFh --color=always | awk '\''{print $5,$6,$7,$8,$9}'\'' | column -t'</code><br/>
 
+
+Last 5 modified files <code>ls -ltr | tail -5</code>
+
 Run without alias<br/>
 <code> \command</code><br/>
 
