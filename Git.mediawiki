@@ -64,6 +64,7 @@ In the field Key paste all the contents of the file id_rsa.pub. <br/>
 = Common =
 ==create repo==
 ===.gitattributes===
+[https://git-scm.com/docs/gitattributes doc]
 ====attributes====
 4 operations:
 * set with no value : * text
@@ -71,14 +72,28 @@ In the field Key paste all the contents of the file id_rsa.pub. <br/>
 * set with specific value: * text=auto
 * unspecified: * !text
 
-====Specify header====
-=====test=====
-Normmalization: when a text file is normalized, its line endings are converted to LF in the repository.
-Values* text: (applied on check-in)
-** auto : let git decide if a file is text 
-* eol : how to deal with line-endings in the working directory (applied on checkout)
-** CRLF: transform to CRLF
-** !eol: look at the core.eol config 
+====header====
+Header (that apply to ALL files) starts by <code> * </code>, eg: <code> * text=auto </code>
+</br>
+Normalization: when a text file is normalized, its line endings are converted to LF in the repository.
+=====text=====
+Control when normalization is triggered.
+Values:
+* set : do not check if file contains text, normalize anyway
+* unset: do not check for text, never normalize (check-in and check-out)
+* auto : check for text on check-in; if this is text, normalize (when the file has been committed with CRLF, no conversion is done ??)
+* unspecified : use user-specific settings instead (core.autocrlf)
+
+=====eol =====
+Control how normalization is applied.
+Values:
+* CRLF: 
+** on check-in: force normalization (convert to LF)
+** on check-out: convert LE to CRLF
+* LF:
+** on check-in: force normalization (convert to LF)
+** on check-out: prevent conversion to CRLF (preserve LF)
+* unspecified (!eol): look at the core.eol config 
 
 [https://stackoverflow.com/questions/21302670/what-does-eol-in-gitattributes-do More on that]
 
@@ -170,16 +185,25 @@ It is stored in <code>.git/info/exclude</code>
 ==Encoding and other funny things==
 
 ===End of line===
-Git store everything using Unix EOL characters.
+=> to check...
+Git store everything in repository by default using Unix EOL characters : LF. (??)
 <code> core.autocrlf </code> parameter controls this:
 * true: Checkout Windows-style, commit Unix-style;
-* input: Checkout as-is, commit Unix-style;
+* input: Checkout as-is, commit Unix-style (when working in Unix, if by incident a bad file is introduced, it will be normalized);
 * false: Checkout as-is, commit as-is.
 
-For cross-platforms projects, set:
-* input for Unix; 
-* true for Windows.
+For single platforms projects, set false.
+(If platform is Windows, Git will store CRLF in repository).
 
+For cross-platforms projects, use LF in repository, so set:
+* Unix: input (or false if you're lucky); 
+* Windows: true.
+
+true: ensure that 
+* normalize text files when added
+* files that are already normalized in the repository stay normalized.
+
+If not set, default value is applied: false.
 ==Config==
 ===List===
 Handful:
