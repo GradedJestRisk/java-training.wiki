@@ -62,6 +62,25 @@ In the field Key paste all the contents of the file id_rsa.pub. <br/>
 <code> git clone https://github.com/GradedJestRisk/java-training.git </code>
 
 = Common =
+==create repo==
+===.gitattributes===
+====attributes====
+4 operations:
+* set with no value : * text
+* unset: * -text
+* set with specific value: * text=auto
+* unspecified: * !text
+
+====Specify header====
+=====test=====
+Normmalization: when a text file is normalized, its line endings are converted to LF in the repository.
+Values* text: (applied on check-in)
+** auto : let git decide if a file is text 
+* eol : how to deal with line-endings in the working directory (applied on checkout)
+** CRLF: transform to CRLF
+** !eol: look at the core.eol config 
+
+[https://stackoverflow.com/questions/21302670/what-does-eol-in-gitattributes-do More on that]
 
 == clone ==
 Clone in specific folder <br>
