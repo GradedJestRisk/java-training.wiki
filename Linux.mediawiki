@@ -133,6 +133,8 @@ To get the full list, use <code> echo exit | strace bash -li |& less | grep '^op
 |-
 |}
 
+Get disk usage: <code>df</code>
+
 == Show file ==
 
 Show all: <code>more</code>
