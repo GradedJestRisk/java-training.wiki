@@ -342,7 +342,7 @@ Show pending (uncomitted) transactions
 
 ==Dynamic SQL==
 ===Bind===
-Bind variables are not allowed with DDL, will give [https://stackoverflow.com/questions/25489002/why-cannot-i-use-bind-variables-in-ddl-scl-statements-in-dynamic-sql  00903 - invalid table nanme]
+Bind variables are not allowed with DDL, will give [https://stackoverflow.com/questions/25489002/why-cannot-i-use-bind-variables-in-ddl-scl-statements-in-dynamic-sql  00903 - invalid table name]
 
 ==Optimizing==
 ===profiler===
