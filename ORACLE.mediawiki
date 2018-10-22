@@ -340,6 +340,10 @@ INSERT INTO table_target VALUES collec_source(i);
 Show pending (uncomitted) transactions
 <code> SELECT * FROM V$TRANSACTION WHERE STATUS='ACTIVE'; </code>
 
+==Dynamic SQL==
+===Bind===
+Bind variables are not allowed with DDL, will give [https://stackoverflow.com/questions/25489002/why-cannot-i-use-bind-variables-in-ddl-scl-statements-in-dynamic-sql  00903 - invalid table nanme]
+
 ==Optimizing==
 ===profiler===
 [https://oracle-base.com/articles/9i/dbms_profiler DBMS profiler]
