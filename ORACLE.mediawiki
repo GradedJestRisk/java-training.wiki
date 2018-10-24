@@ -288,6 +288,22 @@ A handful:
 * clear screen <code> cl scr </code>
 
 =PLSQL=
+
+==Execution privilege==
+All executable PL/SQL objects (function and procedures):
+* inherit the executing user role for standard objects;
+* does not inherit the executing user role for system objects (eg. dba_tables).
+</br>
+
+Execution privilege (AUTHID):
+* DEFINER (default): Definer's rights (the user who compiled the package) ;
+* CURRENT_USER: Invoker's rights.
+
+Invoker's right is used to make the same object executable by different users:
+* executable object resolution is done at compilation time;
+* table resolution is done at run time (using the identity of the person running the object).
+
+
 ==Compile==
 Compiler optimize PL/SQL statements by default. This may rewrite the code (and then make [https://jonathanlewis.wordpress.com/2014/11/28/line-numbers/ some backtrace wrong]).<br/>
 This should be disabled for debugging, therefore debugging can be perceived as adding some overhead.
