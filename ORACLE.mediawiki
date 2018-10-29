@@ -283,6 +283,9 @@ Recompile:
 Execute:
 * procedure (one-liner): <code> EXECUTE (<PACKAGE_NAME>.)<PROCEDURE_NAME>(<PARAMETERS); </code>
 
+From command line 
+* Unix: <code> echo <COMMAND> | sqlplus <CONNECT_STRING> </code>
+
 == Misc ==
 A handful:
 * clear screen <code> cl scr </code>
