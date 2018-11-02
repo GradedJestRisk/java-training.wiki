@@ -320,4 +320,5 @@ uptime
 ==IO==
 Handful:
 * IO wait (wa) given by vmstat: time spent by CPU waiting for IO
-* aet all processes waiting for IO<code> watch -n 1 "(ps aux | awk '\$8 ~ /D/  { print \$0 }')" </code>
+* get all processes waiting for IO<code> watch -n 1 "(ps aux | awk '\$8 ~ /D/  { print \$0 }')" </code>
+* get IO wait for last 5 secondes <code> sar 5 | awk '/all|iowait/{print $7}'  </code>
