@@ -316,3 +316,8 @@ Show load average for 1, 5, 15 minutes.
 uptime
 11:00:02 up 104 days, 23:08,  7 users,  load average: 1.01, 1.05, 0.66
 </pre>
+
+==IO==
+Handful:
+* IO wait (wa) given by vmstat: time spent by CPU waiting for IO
+* aet all processes waiting for IO<code> watch -n 1 "(ps aux | awk '\$8 ~ /D/  { print \$0 }')" </code>
