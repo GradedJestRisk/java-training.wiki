@@ -208,8 +208,15 @@ set pagesize 9999
 column plan_plus_exp format a80
 set sqlprompt '&_user.@&_connect_identifier.> '
 </pre>
+
 ==HelloWorld==
 
+Bash script
+<pre>
+sqlplus <USER> @<SQL_SCRIPT_DIR>/<SQL_SCRIPT_NAME> 2>&1 >> <LOG_FILE>
+</pre>
+
+SQLplus script
 <pre>
 /* Display results page by page */
 SET NEWPAGE 0
@@ -289,6 +296,7 @@ From command line
 == Misc ==
 A handful:
 * clear screen <code> cl scr </code>
+* display executed queries: <code> SET ECHO </code>  + launch sqlplus with -s option <code> sqlplus </code>
 
 =PLSQL=
 
