@@ -209,6 +209,7 @@ If not set, default value is applied: false.
 Handful:
 * get existing settings file: <code> git config --list --show-origin </code> 
 * show all config values : <code> git config --list --show-origin </code>
+* show all repository-specific values: <code> git config --local --list </code>
 * show specific config value : <code> git config --get <PROPERTY> </code>
 ===Set===
 Set config on repository (not global) </br>
