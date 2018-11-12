@@ -141,6 +141,9 @@ Show all: <code>more</code>
 
 Show tail/head: <code>tail</code> <code>head</code>
 
+== Convert==
+<code> iconv -f "windows-1252" -t "UTF-8" import.csv | sponge import.csv </code>
+
 = Scripting =
 Using bash..
 [https://google.github.io/styleguide/shell.xml Google Bash coding conventions]
