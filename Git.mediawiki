@@ -57,6 +57,9 @@ Key : Enter <code> ssh-rsa (..) your_email@example.com </code>  <br/>
 Click <br/> 
 Enter a title to identify this computer  <br/> 
 In the field Key paste all the contents of the file id_rsa.pub. <br/> 
+=== Store passphrase ===
+==== Windows ====
+https://github.com/sauter-hq/git-guidelines/wiki/Windows-gitbash-save-ssh-passphrase
 
 == clone ==
 <code> git clone https://github.com/GradedJestRisk/java-training.git </code>
