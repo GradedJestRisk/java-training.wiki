@@ -35,7 +35,7 @@ git config –global http.proxy http://<PROXY>:<PROXY-PORT>
 Windows <code> git config --global credential.helper wincred </code>
 Save credentials for one month <code> git config --global credential.helper 'cache --timeout=2592000' </code>
 
-===RSA===
+=== RSA ===
 ==== Generate RSA ====
 </pre>
 ssh-keygen -t rsa -C “your_email@example.com” 
@@ -43,11 +43,12 @@ ssh-keygen -t rsa -C “your_email@example.com”
 Got: The key fingerprint is: SHA256:(..) your_email@example.com&quot;
 </pre>
 
+Get the public key (not private).
 </pre>
 vi ~/.ssh/id_rsa.pub Got: “ssh-rsa (..) your_email@example.com”
 </pre>
 
-==== Add it to server ====
+==== Add public key to server ====
 
 Server is GitHub
 
@@ -63,6 +64,7 @@ https://github.com/sauter-hq/git-guidelines/wiki/Windows-gitbash-save-ssh-passph
 
 == clone ==
 <code> git clone https://github.com/GradedJestRisk/java-training.git </code>
+Info: Doing so cause the distant server name to be added to ~/.ssh/known_hosts file, with its public key
 
 = Common =
 ==create repo==
