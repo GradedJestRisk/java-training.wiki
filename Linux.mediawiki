@@ -241,6 +241,8 @@ fi </pre>
 | Call with parameter || <code> $bar = function_name $foo </code>
 |}
 
+== Quickies==
+<code> while sleep <TIME_SECONDES>; do <COMMAND>; done; </code>
 
 = Filesystem =
 
