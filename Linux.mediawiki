@@ -47,6 +47,7 @@ List
 
 
 Last 5 modified files <code>ls -ltr | tail -5</code>
+Get total size of files in directory matchin pattern <code>  du -csh *temp* | tail -1 | cut -f 1 </code>
 
 Run without alias<br/>
 <code> \command</code><br/>
