@@ -229,6 +229,7 @@ fi </pre>
 | Redirects stderr to stdout. || <code> 2>&1 </code>
 |}
 
+[ https://www.tldp.org/LDP/abs/html/io-redirection.html More on this ]
 == Function ==
 
 {|
@@ -303,9 +304,22 @@ Forceful <code># sudo umount -f DESTINATION_DIR</code>
 | switch to eclipse beta channel || snap refresh eclipse --beta || 
 |}
 
+= Process =
+
+==Start==
+Background/Foreground:
+* start process in background <code> <COMMAND> & </code>
+* bring process in foreground <code> fg <PROCESS_ID> </code>
+
+Ignore signals:
+* make a process ignore SIGHUP signal <code> nohup <COMMAND> </code>
+* make a process ignore SIGHUP signal, and allow logout (redirect input to NULL, output and error to separate files) <code> nohup <COMMAND> > <OUTPUT_FILE> 2> <ERROR_FILE> < /dev/null  </code>
+* make a process ignore SIGHUP signal, and allow logout (redirect input, output, error to NULL) <code> nohup <COMMAND> >/dev/null 2>&1 </code>
 
 = Resource management =
 ==processes==
+List processes running in background :<code> jobs </code>
+
 View process tree of an user
 <pre>
 pstree -u <USER>
@@ -315,10 +329,7 @@ init─┬─atd
      ├─crond
 (..)
 </pre>
-List:
-* start process in background <code> <COMMAND> & </code>
-* make a process ignore SIGHUP signal <code> nohup <COMMAND> </code>
-* make a process ignore SIGHUP signal, and allow logout (redirect input to NULL, output and error to separate files) <code> nohup <COMMAND> > <OUTPUT_FILE> 2> <ERROR_FILE>< /dev/null & </code>
+
 
 ==load average==
 Show load average for 1, 5, 15 minutes.
