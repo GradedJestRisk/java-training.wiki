@@ -315,6 +315,10 @@ init─┬─atd
      ├─crond
 (..)
 </pre>
+List:
+* start process in background <code> <COMMAND> & </code>
+* make a process ignore SIGHUP signal <code> nohup <COMMAND> </code>
+* make a process ignore SIGHUP signal, and allow logout (redirect input to NULL, output and error to separate files) <code> nohup <COMMAND> > <OUTPUT_FILE> 2> <ERROR_FILE>< /dev/null & <code>
 
 ==load average==
 Show load average for 1, 5, 15 minutes.
