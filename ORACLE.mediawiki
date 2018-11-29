@@ -300,6 +300,39 @@ A handful:
 
 =PLSQL=
 
+=Name resolution=
+Avoid overshadowing between :
+* anonymous blocks;
+* parameter and local variables.
+
+<pre>
+ops$tkyte%ORA10GR2> <<topmost>>
+  2  declare
+  3     x varchar2(30) := 'top most';
+  4  begin
+  5     <<middle>>
+  6     declare
+  7        x varchar2(30) := 'middle';
+  8     begin
+  9        <<bottom>>
+ 10        declare
+ 11           x varchar2(30) := 'bottom';
+ 12        begin
+ 13           dbms_output.put_line( 'currently in scope is ' || x );
+ 14           dbms_output.put_line( topmost.x );
+ 15           dbms_output.put_line( middle.x );
+ 16           dbms_output.put_line( bottom.x );
+ 17        end;
+ 18     end;
+ 19  end;
+ 20  /
+currently in scope is bottom
+top most
+middle
+bottom
+</pre>
+[https://asktom.oracle.com/pls/apex/asktom.search?tag=plsql-variable-scope More on this]
+
 ==Execution privilege==
 All executable PL/SQL objects (function and procedures):
 * inherit the executing user role for standard objects;
