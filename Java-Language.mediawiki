@@ -8,7 +8,7 @@
 |-
 | 2 || 1998|| collection || 
 |-
-| 5 || 2004 || annotation, generic, for on collection, streams, interface methods, lambda || 
+| 5 || 2004 || annotation, generic, for on collection, streams, interface methods || 
 |-
 | 8 || 2014 || lambda || 
 |-
