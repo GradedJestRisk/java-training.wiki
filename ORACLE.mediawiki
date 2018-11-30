@@ -301,37 +301,13 @@ A handful:
 =PLSQL=
 
 ==Name resolution==
-Avoid shadowing between :
-* anonymous blocks;
-* parameter and local variables.
 
-<pre>
-ops$tkyte%ORA10GR2> <<topmost>>
-  2  declare
-  3     x varchar2(30) := 'top most';
-  4  begin
-  5     <<middle>>
-  6     declare
-  7        x varchar2(30) := 'middle';
-  8     begin
-  9        <<bottom>>
- 10        declare
- 11           x varchar2(30) := 'bottom';
- 12        begin
- 13           dbms_output.put_line( 'currently in scope is ' || x );
- 14           dbms_output.put_line( topmost.x );
- 15           dbms_output.put_line( middle.x );
- 16           dbms_output.put_line( bottom.x );
- 17        end;
- 18     end;
- 19  end;
- 20  /
-currently in scope is bottom
-top most
-middle
-bottom
-</pre>
-[https://asktom.oracle.com/pls/apex/asktom.search?tag=plsql-variable-scope More on this]
+Beware of shadowing:
+*column name and variable: "if a SQL statement references a name that belongs to both a column and either a local variable or formal parameter, then the column name takes precedence";
+
+
+[ https://asktom.oracle.com/pls/apex/asktom.search?tag=plsql-variable-scope Named blocks case]
+[ https://docs.oracle.com/database/121/LNPLS/nameresolution.htm#LNPLS2154   Full rules]
 
 ==Execution privilege==
 All executable PL/SQL objects (function and procedures):
@@ -347,7 +323,7 @@ Invoker's right is used to make the same object executable by different users:
 * executable object resolution is done at compilation time;
 * table resolution is done at run time (using the identity of the person running the object).
 
-
+[https://docs.oracle.com/database/121/LNPLS/subprograms.htm#LNPLS00809 Full rules]
 ==Compile==
 Compiler optimize PL/SQL statements by default. This may rewrite the code (and then make [https://jonathanlewis.wordpress.com/2014/11/28/line-numbers/ some backtrace wrong]).<br/>
 This should be disabled for debugging, therefore debugging can be perceived as adding some overhead.
