@@ -300,8 +300,8 @@ A handful:
 
 =PLSQL=
 
-=Name resolution=
-Avoid overshadowing between :
+==Name resolution==
+Avoid shadowing between :
 * anonymous blocks;
 * parameter and local variables.
 
