@@ -297,6 +297,7 @@ From command line
 A handful:
 * clear screen <code> cl scr </code>
 * display executed queries: <code> SET ECHO </code>  + launch sqlplus with -s option <code> sqlplus </code>
+* issue command on host OS: <code>host <COMMAND></code>
 
 =PLSQL=
 
