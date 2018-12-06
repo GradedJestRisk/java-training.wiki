@@ -76,6 +76,17 @@ FROM data
 WHERE data.id IN (src_done.id, src_valid.id) 
 </pre>
 
+Can use it including INSERT INTO
+
+<pre>
+INSERT INTO <TARGET TABLE>
+WITH 
+   source AS (.. FROM <SOURCE>..)
+SELECT
+(..)
+FROM 
+   <INTERMEDIATE> INNER JOIN source (..)
+</pre>
 
 ==Joins==
 These are equivalent, but ON doesn't work if:
