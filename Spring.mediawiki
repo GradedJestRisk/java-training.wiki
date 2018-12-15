@@ -2,6 +2,12 @@
 ==Install==
 Quicker and safer way: ask gradle to do it
 
+==Initialize application structure (Initializr)==
+3 ways:
+* CLI;
+* IDE (Eclispe / IDEAJ ultimate edition only)
+* [https://start.spring.io/ Web]
+
 ==CLI==
 ===Initialize application structure===
 Handful
