@@ -1,7 +1,7 @@
 =Boot=
 ==Install==
-Quicker and safer way: ask gradle to do it
-
+Use SDKman! and check if working using <code> spring --version</code>.<br/>
+Look like setting $JAVA_HOME and $SPRING_HOME is useless..
 ==Initialize application structure (Initializr)==
 3 ways:
 * CLI;
