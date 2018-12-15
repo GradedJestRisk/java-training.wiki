@@ -3,8 +3,9 @@
 Quicker and safer way: ask gradle to do it
 
 ==CLI==
+===Initialize application structure===
 Handful
-* start spring CLI <code> spring shell</code>
+* get options: <code> spring init --list </code>
 * create Web and JPA application (using Maven) in <FOLDER>: <code> init -dweb,jpa <FOLDER> </code> 
 <br/>
 Use proxy: 
