@@ -18,7 +18,8 @@ Handful
 
 
 ==Run==
-<code> gradlew build (bootRun?) </code>
+Overview:
+* <code> ./gradlew bootRun </code>
 
 ===Set proxy==
 Use proxy: 
