@@ -9,18 +9,14 @@ Look like setting $JAVA_HOME and $SPRING_HOME is useless..
 * [https://start.spring.io/ Web]
 
 ==CLI==
+
+
 ===Initialize application structure===
 Handful
 * get options: <code> spring init --list </code>
-* create Web and JPA application (using Maven) in <FOLDER>: <code> init -dweb,jpa <FOLDER> </code> 
-<br/>
-Use proxy: 
-* in spring.bat
-* before <code> "%JAVA_EXE%" ('..) org.springframework.boot.loader.JarLauncher (..) </code>
-<br/>
-Add:
-<br/>
-<code> set "JAVA_OPTS=-Dhttp.proxyHost=proxy.company -Dhttp.proxyPort=80 -Dhttp.nonProxyHosts=127.0.0.1^|localhost^|10.*  -Dhttps.proxyHost=proxy.company -Dhttps.proxyPort=80 -Dhttps.nonProxyHosts=127.0.0.1^|localhost^|10.*" </code>
+* create Web and JPA application, using Gradle, packaged as war, in <FOLDER>: <code> spring init -dweb,jpa --build gradle -p war <FOLDER> </code> 
+
 
 ==Run==
 <code> gradlew build (bootRun?) </code>
+
