@@ -23,6 +23,8 @@ Overview:
 
 ==Hello World==
 Overview from [https://www.manning.com/books/spring-boot-in-action from SBIA] readingList
+===Init===
+Overview
 * create gradle project : <code> spring init -dweb,data-jpa,h2,thymeleaf --build gradle readingList </code> 
 * modify group (build.gradle, src/main/java, test/java)
 * run
@@ -30,6 +32,10 @@ Overview from [https://www.manning.com/books/spring-boot-in-action from SBIA] re
 ** manually:
 *** build it <code> ./gradlew build </code>, you should get <code> BUILD SUCCESSFUL</code> 
 *** run it   <code> java -jar build/libs/readingList-0.0.1-SNAPSHOT.jar </code>, you should get <code> Started ReadingListApplication in (..) seconds (JVM running for (..))  </code>
+
+===Change http port===
+Put <code>server.prot=8000</code> in applictaion.properties. When started, you should get <code> Tomcat started on port(s): 8000 (http) with context path '' </code>
+
 
 ==Set proxy==
 Use proxy: 
