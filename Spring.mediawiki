@@ -15,7 +15,7 @@ Look like setting $JAVA_HOME and $SPRING_HOME is useless..
 Handful
 * get options: <code> spring init --list </code>
 * create Web and JPA application, using Gradle, packaged as war, in <FOLDER>: <code> spring init -dweb,jpa --build gradle -p war <FOLDER> </code> 
-
+* create readingList [https://www.manning.com/books/spring-boot-in-action from SBIA] : <code> spring init -dweb,data-jpa,h2,thymeleaf --build gradle readingList </code> 
 
 ==Run==
 Overview:
