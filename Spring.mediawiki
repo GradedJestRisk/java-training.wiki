@@ -34,7 +34,7 @@ Overview
 *** run it   <code> java -jar build/libs/readingList-0.0.1-SNAPSHOT.jar </code>, you should get <code> Started ReadingListApplication in (..) seconds (JVM running for (..))  </code>
 
 ===Change http port===
-Put <code>server.prot=8000</code> in applictaion.properties. When started, you should get <code> Tomcat started on port(s): 8000 (http) with context path '' </code>
+Put <code>server.port=8000</code> in applictaion.properties. When started, you should get <code> Tomcat started on port(s): 8000 (http) with context path '' </code>
 
 
 ==Set proxy==
