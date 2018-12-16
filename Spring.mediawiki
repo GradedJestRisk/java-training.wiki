@@ -15,13 +15,23 @@ Look like setting $JAVA_HOME and $SPRING_HOME is useless..
 Handful
 * get options: <code> spring init --list </code>
 * create Web and JPA application, using Gradle, packaged as war, in <FOLDER>: <code> spring init -dweb,jpa --build gradle -p war <FOLDER> </code> 
-* create readingList [https://www.manning.com/books/spring-boot-in-action from SBIA] : <code> spring init -dweb,data-jpa,h2,thymeleaf --build gradle readingList </code> 
+
 
 ==Run==
 Overview:
 * <code> ./gradlew bootRun </code>
 
-===Set proxy==
+==Hello World==
+Overview from [https://www.manning.com/books/spring-boot-in-action from SBIA] readingList
+* create gradle project : <code> spring init -dweb,data-jpa,h2,thymeleaf --build gradle readingList </code> 
+* modify group (build.gradle, src/main/java, test/java)
+* run
+** using bootRun task: run it <code> ./gradlew bootRun </code>, you should get <code> :bootRun IDLE</code>
+** manually:
+*** build it <code> ./gradlew build </code>, you should get <code> BUILD SUCCESSFUL</code> 
+*** run it   <code> java -jar build/libs/readingList-0.0.1-SNAPSHOT.jar </code>, you should get <code> Started ReadingListApplication in (..) seconds (JVM running for (..))  </code>
+
+==Set proxy==
 Use proxy: 
 * in spring.bat
 * before <code> "%JAVA_EXE%" ('..) org.springframework.boot.loader.JarLauncher (..) </code>
