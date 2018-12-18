@@ -8,6 +8,10 @@ Overview:
 * install <code> sudo snap install docker </code> <br/>
 * check  <code> sudo docker run hello-world </code>
 * add alias (WIP) <code> alias docker="sudo /snap/bin/docker" </code>
+* <code> sudo groupadd docker </code>
+* <code> sudo usermod -aG docker $USER </code>
+
+
 
 =Hello, world=
 Run interactive one-shot container:
@@ -29,7 +33,9 @@ Run background container (detached mode), -d, mapping ports (-p) between contain
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                         NAMES
 60aad7967123        jetty               "/docker-entrypoint.…"   13 seconds ago      Up 10 seconds       0.0.0.0:80->8080/tcp, 0.0.0.0:443->8443/tcp   flamboyant_hopper
 </pre>
-* check jetty's feedback on <code> localhost:80 <code>
+* check jetty's feedback on <code> localhost:80 </code>
+<br/>
+[https://github.com/arun-gupta/docker-java-sample Use Maven/docker plugin]
 
 =Containers=
 Overview:
