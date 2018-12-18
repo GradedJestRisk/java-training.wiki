@@ -41,10 +41,29 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 ==Integrate Docker with Maven/Gradle==
 Instead of building a java package, include it in a dedicated java Docker image:
 * <code> git clone https://github.com/arun-gupta/docker-java-sample.git </code> 
-* <code> cd docker-java-sample.git </code>
-* build image <code> ./gradlew dockerBuildImage </code> 
+* <code> cd docker-java-sample </code>
+* build image <code> mvn package -Pdocker </code> 
 * (you'll see the Dockerfile generated in log <code> Step 1/5 : FROM openjdk:latest </code>) 
-* run container <code> ./gradlew startContainer </code>
+* run container <code> mvn install -Pdocker </code>
+You''l get
+<pre>
+[INFO] DOCKER> [hellojava:latest]: Start container 6038891f7f62
+603889> Hello World!
+</pre>
+* check image
+<pre>
+$ docker image ls
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+hellojava           latest              1a1f4f90d06c        9 minutes ago       986MB
+(..)
+</pre>
+* check for container
+<pre>
+$ docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                      PORTS               NAMES
+6767abd0e99b        1a1f4f90d06c        "/docker-java-sample…"   35 seconds ago      Exited (0) 33 seconds ago                       xenodochial_northcutt
+(..)
+</pre>
 
 =Containers=
 Overview:
