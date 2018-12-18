@@ -10,7 +10,7 @@ Overview:
 * add alias (WIP) <code> alias docker="sudo /snap/bin/docker" </code>
 
 =Hello, world=
-Overview:
+Run interactive one-shot container:
 * mkdir docker-java
 * cd docker-java
 * vi Dockerfile 
@@ -19,7 +19,21 @@ FROM java
 CMD java -version
 </pre>
 * docker build -t docker-java .
+* docker image ls
+* docker run -it docker-java
 
+Run background container (detached mode), -d, mapping ports (-p) between container and host:
+* <code> docker run -d -p 80:8080 -p 443:8443 jetty </code> wil give you a container id
+* look for container using <code> docker ps </code>
+<pre>
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                         NAMES
+60aad7967123        jetty               "/docker-entrypoint.…"   13 seconds ago      Up 10 seconds       0.0.0.0:80->8080/tcp, 0.0.0.0:443->8443/tcp   flamboyant_hopper
+</pre>
+* check jetty's feedback on <code> localhost:80 <code>
+
+=Containers=
+Overview:
+* remove inactives <code> docker rm $(docker ps -aq) </code>
 
 =Start=
 Handful:
