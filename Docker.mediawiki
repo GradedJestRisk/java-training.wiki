@@ -1,10 +1,15 @@
 =Install=
 ==Windows==
-[https://docs.docker.com/docker-for-windows/ Follow this] 
+Install<br/>
+[https://docs.docker.com/docker-for-windows/ Follow this] <br/>
+Check install <br/>
+<code> docker run hello-world </code>
 ==Linux==
+Install <br/>
 <code> sudo snap install docker </code>
-==Check==
-Run <code> docker run hello-world </code>
+Check install <br/>
+<code> sudo docker run hello-world </code>
+
 =Start=
 Handful:
 * list all actives <code>container list</code>
