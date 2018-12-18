@@ -1,7 +1,7 @@
 =Install=
 ==Windows==
 Overview:
-* install: [https://docs.docker.com/docker-for-windows/ Follow this] 
+* install: [https://docs.docker.com/docker-for-windows/install/ Follow this] 
 * Check install : <code> docker run hello-world </code>
 ==Linux==
 Overview:
