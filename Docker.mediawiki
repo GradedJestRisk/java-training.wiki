@@ -1,12 +1,25 @@
 =Install=
 ==Windows==
 Overview:
-* install: [https://docs.docker.com/docker-for-windows/install/ Follow this] 
-* Check install : <code> docker run hello-world </code>
+* install [https://docs.docker.com/docker-for-windows/install/ Follow this] 
+* check <code> docker run hello-world </code>
 ==Linux==
 Overview:
 * install <code> sudo snap install docker </code> <br/>
-* check install <code> sudo docker run hello-world </code>
+* check  <code> sudo docker run hello-world </code>
+* add alias (WIP) <code> alias docker="sudo /snap/bin/docker" </code>
+
+=Hello, world=
+Overview:
+* mkdir docker-java
+* cd docker-java
+* vi Dockerfile 
+<pre>
+FROM java
+CMD java -version
+</pre>
+* docker build -t docker-java .
+
 
 =Start=
 Handful:
