@@ -1,6 +1,7 @@
-=Setup=
+=Install=
 ==Windows==
 [https://docs.docker.com/docker-for-windows/ Follow this] 
+==Check==
 Run <code> docker run hello-world </code>
 =Start=
 Handful:
