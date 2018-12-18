@@ -38,6 +38,8 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 </pre>
 * check jetty's feedback on <code> localhost:80 </code>
 
+==Make it stateful: use volumes==
+
 ==Integrate Docker with Maven/Gradle==
 Instead of building a java package, include it in a dedicated java Docker image:
 * <code> git clone https://github.com/arun-gupta/docker-java-sample.git </code> 
