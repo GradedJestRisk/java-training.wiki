@@ -5,16 +5,18 @@ Overview:
 * check <code> docker run hello-world </code>
 ==Linux==
 Overview:
-* install <code> sudo snap install docker </code> <br/>
+* create group and add current user to id (if not done, would prevent you to build with Maven/Gradle)
+** sudo addgroup --system docker
+** sudo adduser $USER docker
+** newgrp docker
+* logOut/logIN
+* check <code> groups $USER </code> give you docker
+* install with snap <code> sudo snap install docker </code> <br/>
 * check  <code> sudo docker run hello-world </code>
-* add alias (WIP) <code> alias docker="sudo /snap/bin/docker" </code>
-* <code> sudo groupadd docker </code>
-* <code> sudo usermod -aG docker $USER </code>
-
-
 
 =Hello, world=
-Run interactive one-shot container:
+==Run interactive one-shot container==
+Steps:
 * mkdir docker-java
 * cd docker-java
 * vi Dockerfile 
@@ -26,6 +28,7 @@ CMD java -version
 * docker image ls
 * docker run -it docker-java
 
+== Run background container==
 Run background container (detached mode), -d, mapping ports (-p) between container and host:
 * <code> docker run -d -p 80:8080 -p 443:8443 jetty </code> wil give you a container id
 * look for container using <code> docker ps </code>
@@ -34,8 +37,14 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 60aad7967123        jetty               "/docker-entrypoint.…"   13 seconds ago      Up 10 seconds       0.0.0.0:80->8080/tcp, 0.0.0.0:443->8443/tcp   flamboyant_hopper
 </pre>
 * check jetty's feedback on <code> localhost:80 </code>
-<br/>
-[https://github.com/arun-gupta/docker-java-sample Use Maven/docker plugin]
+
+==Integrate Docker with Maven/Gradle==
+Instead of building a java package, include it in a dedicated java Docker image:
+* <code> git clone https://github.com/arun-gupta/docker-java-sample.git </code> 
+* <code> cd docker-java-sample.git </code>
+* build image <code> ./gradlew dockerBuildImage </code> 
+* (you'll see the Dockerfile generated in log <code> Step 1/5 : FROM openjdk:latest </code>) 
+* run container <code> ./gradlew startContainer </code>
 
 =Containers=
 Overview:
