@@ -1,8 +1,10 @@
 =Install=
+
 ==Windows==
 Overview:
 * install [https://docs.docker.com/docker-for-windows/install/ Follow this] 
 * check <code> docker run hello-world </code>
+
 ==Linux==
 Overview:
 * create group and add current user to id (if not done, would prevent you to build with Maven/Gradle)
@@ -13,6 +15,49 @@ Overview:
 * check <code> groups $USER </code> give you docker
 * install with snap <code> sudo snap install docker </code> <br/>
 * check  <code> sudo docker run hello-world </code>
+=Help=
+Overview:
+* cli: on parameter <code> docker command --help </code>
+* online: [https://docs.docker.com/engine/reference/commandline/docker/ Official Docker doc]
+
+=Image=
+Overview:
+* get from registry <code> docker pull <IMAGE_NAME> </code>
+
+=Container=
+get a shell from a minimal linux <code> docker start -a busybox sh </code>
+
+==Overview==
+List:
+* create a container <code> docker create <IMAGE_NAME> </code>
+* create an container from an image, and start the container <code> docker run <IMAGE_NAME> </code>
+* create an container from an image, start the container, run a command <code> docker run <IMAGE_NAME> <COMMAND></code>
+* (re) start a container
+ * detached <code> docker start <CONTAINER_ID> </code>
+ * attached to current shell <code> docker start -a <CONTAINER_ID> </code>
+ * attached to current shell, executing a command <code> docker start -a <CONTAINER_ID> <COMMAND> </code>
+* send a command to a running container 
+ * staying detached  <code> docker exec <CONTAINER_ID> <COMMAND> </code>
+ * attach beforehand <code> docker exec -it <CONTAINER_ID> <COMMAND> </code>
+* get logs <code> docker logs <CONTAINER_ID> <COMMAND> </code>
+* stop a container
+ * gracefully <code> docker stop <CONTAINER_ID> </code>
+ * forcefully <code> docker kill <CONTAINER_ID> </code>
+* list containers 
+ * active <code> docker ps </code>
+ * all <code> docker ps --all</code>
+
+==Lost ?==
+Overview:
+* who am I ? <code> whoami </code>
+* where am I ? <code> head /etc/hostname </code>
+* am I in a container ? <code> head /proc/1/cgroup </code> docker means you're in a container, you'll get / otherwise
+
+==Cleanup==
+Remove:
+* all (but docker) <code> docker system prune </code>
+* remove inactive containers <code> docker rm $(docker ps -aq) </code>
+
 
 =Hello, world=
 ==Run interactive one-shot container==
@@ -67,11 +112,3 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 (..)
 </pre>
 
-=Containers=
-Overview:
-* remove inactives <code> docker rm $(docker ps -aq) </code>
-
-=Start=
-Handful:
-* list all actives <code>container list</code>
-* list all <code>container list --all</code>
