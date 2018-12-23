@@ -15,6 +15,7 @@ Overview:
 * check <code> groups $USER </code> give you docker
 * install with snap <code> sudo snap install docker </code> <br/>
 * check  <code> sudo docker run hello-world </code>
+
 =Help=
 Overview:
 * cli: on parameter <code> docker command --help </code>
@@ -25,7 +26,12 @@ Overview:
 * get from registry <code> docker pull <IMAGE_NAME> </code>
 
 =Container=
-get a shell from a minimal linux <code> docker start -a busybox sh </code>
+Overview:
+* get a shell <code> start -a busybox sh </code>
+* (create and) run a container <code> create </code>
+* start (an attached) container <code> start -a </code>
+* send a command to running container <code> exec  </code>
+* attach to a running container and send a command <code> exec -it </code>
 
 ==Overview==
 List:
@@ -52,6 +58,7 @@ Overview:
 * who am I ? <code> whoami </code>
 * where am I ? <code> head /etc/hostname </code>
 * am I in a container ? <code> head /proc/1/cgroup </code> docker means you're in a container, you'll get / otherwise
+* I want to go out ! Ctrl-D or <code> exit </code>
 
 ==Cleanup==
 Remove:
@@ -60,6 +67,24 @@ Remove:
 
 
 =Hello, world=
+==Stateless?==
+Steps
+* first, create a (background detached) container with a shell <code> run -td busybox sh </code>
+* think about fs
+** gentle way
+*** get a shell to the running container
+*** create a file <code> touch test.txt </code>
+*** exit
+*** get a shell to the running container
+*** ls
+** forceful way
+*** get a shell to the running container
+*** remove everything you can <code> rm -rf / </code>
+*** try to ls
+*** exit
+*** get a shell to the running container
+
+
 ==Run interactive one-shot container==
 Steps:
 * mkdir docker-java
