@@ -62,22 +62,30 @@ Overview:
 
 ==Cleanup==
 Remove:
-* all (but docker) <code> docker system prune </code>
+* stop all running containers <code> docker stop $(docker ps -q) </code>
 * remove inactive containers <code> docker rm $(docker ps -aq) </code>
+* all (but docker) <code> docker system prune </code>
 
 
 =Hello, world=
 ==Stateless?==
 Steps
-* first, create a (background detached) container with a shell <code> run -td busybox sh </code>
+* think about shell
+** create a (background detached) container with a shell <code> run -td -e FOO=bar busybox sh </code>
+** in a terminal, get a shell to the running container
+** check FOO is bar and change its value <code> FOO=barbar</code>
+** in another terminal, get a shell to the running container
+** check FOO </code>
 * think about fs
 ** gentle way
+*** create a (background detached) container with a shell <code> run -td busybox sh </code>
 *** get a shell to the running container
 *** create a file <code> touch test.txt </code>
 *** exit
 *** get a shell to the running container
 *** ls
 ** forceful way
+*** create a (background detached) container with a shell <code> run -td busybox sh </code>
 *** get a shell to the running container
 *** remove everything you can <code> rm -rf / </code>
 *** try to ls
