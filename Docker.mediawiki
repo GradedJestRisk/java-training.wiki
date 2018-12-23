@@ -70,6 +70,12 @@ Remove:
 =Hello, world=
 ==Stateless?==
 Steps
+* think about container instance
+** start an attached container with a shell 
+** create a file <code> touch test.txt </code>
+** exit
+** start an attached container with a shell 
+** ls to check if file exists
 * think about shell
 ** create a (background detached) container with a shell <code> run -td -e FOO=bar busybox sh </code>
 ** in a terminal, get a shell to the running container
