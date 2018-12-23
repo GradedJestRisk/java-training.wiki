@@ -1,3 +1,11 @@
+=Overview=
+Architecture:
+* Docker Command Line Interface (CLI) / Client
+* Docker machine / server / daemon
+* Docker registry (eg: DockerHub)
+* Docker image
+* Docker container
+
 =Install=
 
 ==Windows==
@@ -22,8 +30,23 @@ Overview:
 * online: [https://docs.docker.com/engine/reference/commandline/docker/ Official Docker doc]
 
 =Image=
-Overview:
+Iterative process:
 * get from registry <code> docker pull <IMAGE_NAME> </code>
+* list all <code> docker image list </code>
+* build an image  <code> docker build <BUILD_CONTEXT> </code>
+==Build==
+Overview:
+* get the previous (first) image
+* create a container
+* execute some command
+* snapshot the container into an (intermediate) image
+
+==Structure==
+Dockerfile overview:
+* base (image) <code> FROM </code>, eg <code> FROM alpine </code>
+* command  <code> RUN </code>, eg. <code> RUN apk add --update redis </code>
+* startup command  <code> CMD["<COMMAND>"] </code>, eg <code> CMD["redis-server"] </code>
+
 
 =Container=
 Overview:
