@@ -48,7 +48,7 @@ Alternative way:
 * start a container, with shell attached
 * execute some command in shell
 * open another terminal (outside docker) and get the container ID
-* execute <code> docker commit -c 'CMD ["<COMMAND>"]' <CONTAINER_ID>
+* execute <code> docker commit -c 'CMD ["<COMMAND>"]' <CONTAINER_ID> </code>
 
 ==Structure==
 Dockerfile overview:
