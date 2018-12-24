@@ -33,13 +33,22 @@ Overview:
 Iterative process:
 * get from registry <code> docker pull <IMAGE_NAME> </code>
 * list all <code> docker image list </code>
-* build an image  <code> docker build <BUILD_CONTEXT> </code>
+* build an image <code> docker build <BUILD_CONTEXT> </code>, give you a image id
+* build an tagged image <code> docker build -t <IMAGE_TAG> <BUILD_CONTEXT> </code>, <IMAGE_TAG> beings <DOCKER_ID>/<IMAGE_NAME>:<VERSION_NUMBER>
+
 ==Build==
-Overview:
+
+Usual way:
 * get the previous (first) image
 * create a container
 * execute some command
 * snapshot the container into an (intermediate) image
+
+Alternative way:
+* start a container, with shell attached
+* execute some command in shell
+* open another terminal (outside docker) and get the container ID
+* execute <code> docker commit -c 'CMD ["<COMMAND>"]' <CONTAINER_ID>
 
 ==Structure==
 Dockerfile overview:
