@@ -13,6 +13,18 @@ Overview:
 = Structure =
 docker-compose.yml
 <pre>
+VERSION: '<COMPOSE_VERSION_NUMBER>'
+<SERVICE_NAME>
+   build:
+      context:    <BUILD_CONTEXT>
+      dockerfile: <DOCKER_FILE>
+   ports:
+      - "<LOCAL_PORT>:<CONTAINER_PORT>" 
+   volumes:
+      - "<LOCAL_PORT>:<CONTAINER_PORT>" 
+
+
+
 </pre>
 
 = Restart policy=
