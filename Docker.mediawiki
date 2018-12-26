@@ -52,10 +52,21 @@ Alternative way:
 
 ==Structure==
 Dockerfile overview:
-* base (image) <code> FROM </code>, eg <code> FROM alpine </code>
+* base (image) <code> FROM <BASE_IMAGE> </code>, eg <code> FROM alpine </code>
 * command  <code> RUN </code>, eg. <code> RUN apk add --update redis </code>
 * startup command  <code> CMD["<COMMAND>"] </code>, eg <code> CMD["redis-server"] </code>
 
+<pre>
+# XX phase
+FROM <BASE_IMAGE> (AS <PHASE_LABEL_1>)
+RUN <COMMAND>
+CMD ["<COMMAND>"] 
+
+# YY phase
+(FROM <BASE_IMAGE> (AS <PHASE_LABEL_2>)
+COPY --from=<PHASE_LABEL_1> <SOURCE_FOLDER> <TARGET_FOLDER>
+(CMD optional if base image initial command fits our needs )
+</pre>
 
 =Container=
 Overview:
