@@ -85,6 +85,12 @@ List:
  * active <code> docker ps </code>
  * all <code> docker ps --all</code>
 
+==Run parameter==
+Overview:
+* map network  <code> docker run -p <LOCAL_MACHINE_PORT>/<CONTAINER_PORT> </code>
+* map filesystem <code> docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER> </code>
+* do not map filesystem (exception) <code> docker run -v <CONTAINER_FOLDER> </code>
+
 ==Lost ?==
 Overview:
 * who am I ? <code> whoami </code>
