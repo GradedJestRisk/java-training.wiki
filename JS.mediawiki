@@ -1,0 +1,15 @@
+=General=
+Overview:
+* JavaScript
+* ReactJS: JS library to build UI
+* NodeJS:  client-side scripting
+
+=Node=
+
+=React=
+
+==npm==
+Overview:
+* generate a version and execute it on a local server  <code> npm run start </code>
+* execute application tests <code> npm run test </code>
+* generate an optimized version for production <code> npm run build </code>
