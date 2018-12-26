@@ -8,6 +8,7 @@ Overview:
 ** start containers: <code> docker-compose up -d </code>
 ** build image, start container: <code> docker-compose up --build </code>
 ** list running containers <code> docker-compose ps </code>
+** execute a command <code> docker-compose exec <SERVICE_NAME> <COMMAND> </code>
 ** stop containers: <code> docker-compose down </code>
 
 = Structure =
