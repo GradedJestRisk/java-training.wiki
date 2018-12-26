@@ -71,19 +71,20 @@ List:
 * create an container from an image, and start the container <code> docker run <IMAGE_NAME> </code>
 * create an container from an image, start the container, run a command <code> docker run <IMAGE_NAME> <COMMAND></code>
 * (re) start a container
- * detached <code> docker start <CONTAINER_ID> </code>
- * attached to current shell <code> docker start -a <CONTAINER_ID> </code>
- * attached to current shell, executing a command <code> docker start -a <CONTAINER_ID> <COMMAND> </code>
+** detached <code> docker start <CONTAINER_ID> </code>
+** attached to current shell <code> docker start -a <CONTAINER_ID> </code>
+** attached to current shell, executing a command <code> docker start -a <CONTAINER_ID> <COMMAND> </code>
 * send a command to a running container 
- * staying detached  <code> docker exec <CONTAINER_ID> <COMMAND> </code>
- * attach beforehand <code> docker exec -it <CONTAINER_ID> <COMMAND> </code>
+** staying detached  <code> docker exec <CONTAINER_ID> <COMMAND> </code>
+** attach beforehand <code> docker exec -it <CONTAINER_ID> <COMMAND> </code>
 * get logs <code> docker logs <CONTAINER_ID> <COMMAND> </code>
+* attach container to current terminal <code> docker attach <CONTAINER_ID> <COMMAND> </code>
 * stop a container
- * gracefully <code> docker stop <CONTAINER_ID> </code>
- * forcefully <code> docker kill <CONTAINER_ID> </code>
+** gracefully <code> docker stop <CONTAINER_ID> </code>
+** forcefully <code> docker kill <CONTAINER_ID> </code>
 * list containers 
- * active <code> docker ps </code>
- * all <code> docker ps --all</code>
+** active <code> docker ps </code>
+** all <code> docker ps --all</code>
 
 ==Run parameter==
 Overview:
