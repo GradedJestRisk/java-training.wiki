@@ -89,7 +89,8 @@ List:
 Overview:
 * map network  <code> docker run -p <LOCAL_MACHINE_PORT>/<CONTAINER_PORT> </code>
 * map filesystem <code> docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER> </code>
-* do not map filesystem (exception) <code> docker run -v <CONTAINER_FOLDER> </code>
+* do not map filesystem (exception) <code> docker run -v <PRESERVE_CONTAINER_FOLDER> </code>
+* map filesystem (full) <code> docker run v <LOCAL_FOLDER>:<CONTAINER_FOLDER> -v <PRESERVE_CONTAINER_FOLDER> </code>
 
 ==Lost ?==
 Overview:
