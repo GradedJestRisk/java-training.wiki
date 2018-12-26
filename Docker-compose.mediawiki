@@ -21,9 +21,8 @@ VERSION: '<COMPOSE_VERSION_NUMBER>'
    ports:
       - "<LOCAL_PORT>:<CONTAINER_PORT>" 
    volumes:
-      - "<LOCAL_PORT>:<CONTAINER_PORT>" 
-
-
+      -                 <PRESERVE_CONTAINER_FOLDER>
+      - "<LOCAL_FOLDER>:<CONTAINER_FOLDER>" 
 
 </pre>
 
