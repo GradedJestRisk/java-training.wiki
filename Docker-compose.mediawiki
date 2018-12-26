@@ -23,7 +23,7 @@ VERSION: '<COMPOSE_VERSION_NUMBER>'
    volumes:
       -                 <PRESERVE_CONTAINER_FOLDER>
       - "<LOCAL_FOLDER>:<CONTAINER_FOLDER>" 
-
+   command: ["<COMMAND", "<PARAMETER_1>", "<PARAMETER_2>"]  
 </pre>
 
 = Restart policy=
