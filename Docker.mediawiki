@@ -41,7 +41,7 @@ Iterative process:
 Usual way:
 * get the previous (first) image
 * create a container
-* execute some command
+* execute some command (mind the sequence to reduce unnecessary uncached rebuild)
 * snapshot the container into an (intermediate) image
 
 Alternative way:
