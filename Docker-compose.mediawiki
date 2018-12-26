@@ -1,0 +1,13 @@
+= General =
+
+Overview:
+* all services share same network (log is <code> Creating network (..) with the default driver </code>)
+* network aliases are created based on service's names and can be used anywhere in application source code 
+* commands
+  ** start container: <code> docker-compose up </code>
+  ** build image, start container: <code> docker-compose up --build</code>
+
+= Structure =
+docker-compose.yml
+<pre>
+</pre>
