@@ -2,7 +2,9 @@
 Overview:
 * JavaScript
 * ReactJS: JS library to build UI
-* NodeJS:  client-side scripting
+* client-side scripting
+** execution: Node.js
+** framework : Express
 
 =Node=
 
