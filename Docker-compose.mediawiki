@@ -12,7 +12,7 @@ Overview:
 ** stop containers: <code> docker-compose down </code>
 
 = Structure =
-docker-compose.yml
+docker-compose.yml ([ http://yaml-online-parser.appspot.com/ check yaml is valid ])
 <pre>
 VERSION: '<COMPOSE_VERSION_NUMBER>'
 <SERVICE_NAME>
@@ -24,6 +24,8 @@ VERSION: '<COMPOSE_VERSION_NUMBER>'
    volumes:
       -                 <PRESERVE_CONTAINER_FOLDER>
       - "<LOCAL_FOLDER>:<CONTAINER_FOLDER>" 
+   environment:
+      -<ENVIRONMENT_VARIABLE_NAME>=<<ENVIRONMENT_VARIABLE_VALUE>
    command: ["<COMMAND", "<PARAMETER_1>", "<PARAMETER_2>"]  
 </pre>
 
