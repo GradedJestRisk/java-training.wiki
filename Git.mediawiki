@@ -62,6 +62,13 @@ In the field Key paste all the contents of the file id_rsa.pub. <br/>
 ==== Windows ====
 https://github.com/sauter-hq/git-guidelines/wiki/Windows-gitbash-save-ssh-passphrase
 
+== init ==
+Overview
+* create repository <code> git init </code>
+* add remote <code> git remote add origin <REPO_URL> </code>
+* push  <code> git push origin master> </code>
+
+
 == clone ==
 <code> git clone https://github.com/GradedJestRisk/java-training.git </code>
 Info: Doing so cause the distant server name to be added to ~/.ssh/known_hosts file, with its public key
