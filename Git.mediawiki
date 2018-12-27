@@ -65,8 +65,9 @@ https://github.com/sauter-hq/git-guidelines/wiki/Windows-gitbash-save-ssh-passph
 == init ==
 Overview
 * create repository <code> git init </code>
-* add remote <code> git remote add origin <REPO_URL> </code>
-* push  <code> git push origin master> </code>
+* create alias on a remote (= not in current folder of localhost) repository (named "origin" by convention) <code> git remote add origin <REPO_URL> </code>
+* check <code> git remote -v </code>
+* push to remote repository <code> git push origin master> </code>
 
 
 == clone ==
