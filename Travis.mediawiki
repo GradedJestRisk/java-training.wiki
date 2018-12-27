@@ -18,6 +18,7 @@ deploy:
         (..)
         on:
                 branch: master
+        (..)
 </pre>
 
 Build a docker image, and deploy it to ASW BS
@@ -39,5 +40,8 @@ deploy:
         bucket_path: "<APPLICATION_NAME>"
         on:
                 branch: master
+        access_key_id:  $AWS_ACCESS_KEY
+        secret_access_key:
+                secure: $AWS_SECRET_KEY
 </pre>
 
