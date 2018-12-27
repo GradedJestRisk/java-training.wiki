@@ -3,6 +3,12 @@ Overview:
 *
 
 = Travis file  (.travis.yml)=
+Overview:
+* login DockerHub: define variables and add <code> echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password-stdin  </code>
+* push image to DockerHub <code> docker push <TAG> </code>
+
+
+==template==
 <pre>
 sudo: required
 services:
