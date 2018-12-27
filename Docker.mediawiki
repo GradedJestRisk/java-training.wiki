@@ -53,6 +53,7 @@ Alternative way:
 ==Structure==
 Dockerfile overview:
 * base (image) <code> FROM <BASE_IMAGE> </code>, eg <code> FROM alpine </code>
+* (make AWS EBS expose network port  <code> EXPORT <PORT> </code>, eg <code> EXPORT 80 </code>)
 * command  <code> RUN </code>, eg. <code> RUN apk add --update redis </code>
 * startup command  <code> CMD["<COMMAND>"] </code>, eg <code> CMD["redis-server"] </code>
 
