@@ -242,6 +242,13 @@ Config file (.git/config) </br>
 <code> git config --global --unset <PROPERTY> </code>
 
 =Misc=
+==Compare repos==
+Steps:
+* add target    <code> git remote add -f b path/to/repo_b.git </code>
+* update target <code> git remote update </code>
+* get diff      <code> git diff master remotes/b/master </code>
+* remove target <code> git remote rm b </code>
+
 
 ==Update==
 Windows : <code> git update-git-for-windows </code>
@@ -255,10 +262,6 @@ Get remote: <code>.git/config</code>
 	fetch = +refs/heads/*:refs/remotes/origin/*
 (..)
 </pre>
-
-
-
-
 
 Get all repositories (= find all .git folders):
 * Linux: <code> find / -name ".git" </code>
