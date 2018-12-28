@@ -159,6 +159,9 @@ View all modifications made by a commit
 <code>git show <COMMIT_SHA1></code>
 <br/>
 
+Compare 2 branches, ignoring spaces
+<code> git diff --ignore-space-change <BRANCH_1> <BRANCH_2> </code>
+<br/>
 == cleanup ==
 
 Remove remote branches  <br/>
