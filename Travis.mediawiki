@@ -1,5 +1,7 @@
 =General=
 Overview:
+* environment variables are in repository' settings
+* check .travis.yml syntax is valid <code> travis lint .travis.yml </code>
 *
 
 = Travis file  (.travis.yml)=
