@@ -51,6 +51,8 @@ Alternative way:
 * execute <code> docker commit -c 'CMD ["<COMMAND>"]' <CONTAINER_ID> </code>
 
 ==Structure==
+[Validate Dockerfile https://www.fromlatest.io]
+<br/>
 Dockerfile overview:
 * base (image) <code> FROM <BASE_IMAGE> </code>, eg <code> FROM alpine </code>
 * (make AWS EBS expose network port  <code> EXPORT <PORT> </code>, eg <code> EXPORT 80 </code>)
