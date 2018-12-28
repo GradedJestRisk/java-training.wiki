@@ -6,6 +6,7 @@ Overview:
 * commands
 ** start containers: <code> docker-compose up </code>
 ** start containers: <code> docker-compose up -d </code>
+** check docker-compose.ymlk is valid <code> docker-compose config </code>
 ** build image, start container: <code> docker-compose up --build </code>
 ** list running containers <code> docker-compose ps </code>
 ** execute a command <code> docker-compose exec <SERVICE_NAME> <COMMAND> </code>
