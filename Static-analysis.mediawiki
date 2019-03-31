@@ -1,0 +1,11 @@
+SonarQube aggregates:
+* CheckStyle
+* FindBugs
+* [https://pmd.github.io/pmd-5.6.1/pmd-java/rules/index.html# PMD]
+
+Coverage:
+* JaCoCo 
+* JUnit
+* Cobertura
+* Clover
+
