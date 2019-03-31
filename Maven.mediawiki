@@ -2,6 +2,9 @@
 Home (linux, windows): ~/.m2
 Version: <code> mvn -v </code>
 
+= IntelliJ =
+path\to\IntelliJ IDEA 2016.3.1\plugins\maven\lib\maven3\bin\maven.cmd
+
 =Structure=
 <pre>
 .
