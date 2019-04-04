@@ -121,7 +121,7 @@ Solution is to get the following
     │    (..)
 </pre>
 
-== fourth solution :  Java ARchive file (jar) ==
+== fourth solution :  Java ARchive file (JAR) ==
 === overview ===
 Put all files from target into one single file for 
 * better deployment afterwards: copy one single file
@@ -164,4 +164,5 @@ Overview:
 * when dependencies include a component we don't have source code for, we should get it manually
 * such nitty-gritty details as handling several projects, several JDK make task even more difficult
 
+<br/>
 Use Maven then !
