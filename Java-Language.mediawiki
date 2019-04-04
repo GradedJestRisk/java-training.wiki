@@ -15,7 +15,11 @@
 |}
 
 = JDK =
-==HelloWorld==
+
+== Alternate ==
+Select JDK to run on Linux sudo update-alternatives --config java
+
+== HelloWorld ==
 
 HelloWorld.java <br/>
 <pre>
