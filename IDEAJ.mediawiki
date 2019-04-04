@@ -58,8 +58,17 @@ In VCS
 | Syntax problems.. || Problems
 |}
 
+
+
 ==Artifact==
 
 Inspections: correct mistakes / local improvement / optimization
 Intentions: enhance / alternate methods
 
+
+= Built-in =
+
+== JUnit ==
+
+== maven ==
+location <code> path\to\IntelliJ IDEA 2016.3.1\plugins\maven\lib\maven3\bin\maven.cmd </code>
