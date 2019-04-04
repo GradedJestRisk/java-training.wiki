@@ -1,4 +1,5 @@
-
+=General=
+[https://hadihariri.com/2014/01/06/intellij-idea-minimal-survival-guide/#intellij-idea-projects Survival guide]
 =Structure=
 
 Use project format "idea; directory based"; NOT .ipr (file-based)
