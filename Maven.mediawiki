@@ -163,7 +163,8 @@ Hello World!
 [INFO] Finished at: 2019-04-04T18:07:53+02:00
 [INFO] ------------------------------------------------------------------------
 </pre>
-
+== Junit ==
+[https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/ See here]
 = Structure =
 <pre>
 .
