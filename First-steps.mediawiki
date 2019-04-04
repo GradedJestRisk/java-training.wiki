@@ -1,25 +1,21 @@
 = one method: main =
+You should at least write this method.
 
-HelloWorld.java <br/>
 <pre>
-public class HelloWorld {
-
   public static void main(String[] args) {
     System.out.println("Hello World");
   }
-
-}
 </pre>
 <br/>
-More on that:
+
+Note:
 * in main signature, you cannot change anything but the arguments list name "args".
 * as is, class doesn't have to be public, because main, being static, doesn't require an HelloWorld instance to be launched (this require clarification, isn't it ?)
-
 
 = one class =
 
 == write ==
-HelloWorld.java <br/>
+In file HelloWorld.java <br/>
 <pre>
 public class HelloWorld {
 
@@ -56,6 +52,10 @@ Execute:
 Example HelloWorld: <code>java -classpath . HelloWorld</code>
 <br/>
 
+Note: 
+* you can avoid passing the classpath parameter, using instead the CLASSPATH environment variable
+* but this may be a bad idea when dealing with several projects
+
 = many classes : deal with dependencies using packages =
 
 == first solution ==
@@ -74,7 +74,7 @@ Execute :
 * package name is PACKAGE_NAME 
 * current folder contains package root folder <br/>
 <br/>
-<code>java -classpath . PACKAGE_NAME.CLASS_NAME</code> <br/>
+<code>java -classpath . ><PACKAGE_NAME>.<CLASS_NAME></code> <br/>
 <br/>
 Example HelloWorld: <code>java -classpath . one.two.three.HelloWorld</code> <br/>
 
@@ -115,26 +115,46 @@ Solution is to get the following
 │       └── php
 │   │   │  (..)
 └── target
+
     ├── classes
     │   ├── application.properties
     │    (..)
 </pre>
 
 == fourth solution :  Java ARchive file (jar) ==
+=== overview ===
 Put all files from target into one single file for 
 * better deployment afterwards: copy one single file
-* include starting command (class whose main is inteded to be run)
+* include starting command (class whose main is inteded to be run), called "Entry point"
+
+=== compile ===
+as usual
+
+=== create jar ===
+overview of jar parameters:
+* c stands for create (create archive, instead of modify)
+* f stands for file (as output) (instead of standard output)
+* e stands for entry-point
+
+<code> jar -cfe <JAR_FILENAME> <ENTRY_POINT_CLASS_NAME> <ELEMENTS_TO_INCLUDE> </code>
+Here:
+* we want to  include all elements, so we use * (star) for <ELEMENTS_TO_INCLUDE>
+* entry point is SecondClass, so fully qualified name is root_two.parent_two.SecondClas for <ENTRY_POINT_CLASS_NAME>
+
+So: <code> jar -cfe SeveralClasses_JAR.jar root_two.parent_two.SecondClass * </code>
 
 === run ===
+
 Execute :
-* a class (belonging or not to a package);
-* stored in ARCHIVE_NAME.jar;
+* many classes;
+* stored in file <JAR_FILENAME>;
 * located in current folder;
-* starting by entry point (chosen at jar generation time) <br/>
+* starting by entry point chosen at jar generation time <br/>
 <br/>
-<code>java -jar ./ARCHIVE_NAME.jar</code> <br/>
+<code>java -jar ./<JAR_FILENAME></code> <br/>
 <br/>
-Example HelloWorld: <code>java -jar HelloWorld.jar</code> <br/>
+
+So: <code> java -jar SeveralClasses_JAR.jar </code>
 
 
 == definitive solution ==
@@ -145,5 +165,3 @@ Overview:
 * such nitty-gritty details as handling several projects, several JDK make task even more difficult
 
 Use Maven then !
-
-
