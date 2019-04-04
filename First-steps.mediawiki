@@ -1,46 +1,4 @@
-=History=
-[https://en.wikipedia.org/wiki/Java_version_history Versions]
-
-{|
-! Version !! Date !! Content !!
-|-
-| 1 || 1996|| first stable  || 
-|-
-| 2 || 1998|| collection || 
-|-
-| 5 || 2004 || annotation, generic, for on collection, streams, interface methods || 
-|-
-| 8 || 2014 || lambda || 
-|-
-|}
-
-= JDK =
-
-== Alternate ==
-Select JDK to run on Linux sudo update-alternatives --config java
-
-== install ==
-Use SDK manager
-
-== setup ==
-=== compiler===
-Ensure PATH and JAVA_HOME have been set up correctly: 
-<pre>
-javac -version
-javac 10.0.1
-</pre>
-
-=== runner ===
-Ensure PATH and JAVA_HOME have been set up correctly.
-<pre>
-java -version
-Java version "10.0.1" 2018-04-17
-Java(TM) SE Runtime Environment 18.3 (build 10.0.1+10)
-Java HotSpot(TM) 64-Bit Server VM 18.3 (build 10.0.1+10, mixed mode)
-</pre>
-
-
-== one method: main ==
+= one method: main =
 
 HelloWorld.java <br/>
 <pre>
@@ -58,9 +16,9 @@ More on that:
 * as is, class doesn't have to be public, because main, being static, doesn't require an HelloWorld instance to be launched (this require clarification, isn't it ?)
 
 
-== one class ==
+= one class =
 
-=== write ===
+== write ==
 HelloWorld.java <br/>
 <pre>
 public class HelloWorld {
@@ -72,7 +30,7 @@ public class HelloWorld {
 }
 </pre>
 
-=== compile ===
+== compile ==
 Compile :
 * a class named <CLASS_NAME>
 * stored in file <CLASS_NAME>.java
@@ -85,35 +43,54 @@ javac ./HelloWorld.java
 Note: should the class name (HelloWorld) differ from file name (Hello), you''l get
 <code> HelloWorld.java:2: error: class Hello is public, should be declared in a file named Hello.java </code>
 
-=== run ===
+== run ==
 
-== many classes : deal with dependencies using packages ==
+Execute:
+* a class named CLASS_NAME;
+* stored in CLASS_NAME.class;
+* located in current folder;
+* starting by Main procedure <br/>
+<br/>
+<code>java -classpath . CLASS_NAME</code><br/>
+<br/>
+Example HelloWorld: <code>java -classpath . HelloWorld</code>
+<br/>
 
-=== first solution ===
+= many classes : deal with dependencies using packages =
+
+== first solution ==
 Overview:
 * each package match to a folder hierarchy
 * advantage: all code is stored in each folder
 * drawbacks: compiled code is mixed with source code, risk to delete source code while aiming to delete compiled code
 
-==== write ====
+=== write ===
 
-==== compile ====
+=== compile ===
 
-==== run ====
+=== run ===
 
-=== second solution ===
+Execute :
+* package name is PACKAGE_NAME 
+* current folder contains package root folder <br/>
+<br/>
+<code>java -classpath . PACKAGE_NAME.CLASS_NAME</code> <br/>
+<br/>
+Example HelloWorld: <code>java -classpath . one.two.three.HelloWorld</code> <br/>
+
+== second solution ==
 Overview:
 * each package match to a folder hierarchy
 * source code and compile code are kept apart
 * advantage: compiled code is apart from source code, no risk to delete source code while aiming to delete compiled code
 
-==== write ====
+=== write ===
 
-==== compile ====
+=== compile ===
 
-==== run ====
+=== run ===
 
-=== third solution ===
+== third solution ==
 Instead of storing only source code, include:
 * test code;
 * ressources (everything but Java code): 
@@ -143,12 +120,12 @@ Solution is to get the following
     │    (..)
 </pre>
 
-=== fourth solution :  Java ARchive file (jar) ===
+== fourth solution :  Java ARchive file (jar) ==
 Put all files from target into one single file for 
 * better deployment afterwards: copy one single file
 * include starting command (class whose main is inteded to be run)
 
-==== run ====
+=== run ===
 Execute :
 * a class (belonging or not to a package);
 * stored in ARCHIVE_NAME.jar;
@@ -160,35 +137,13 @@ Execute :
 Example HelloWorld: <code>java -jar HelloWorld.jar</code> <br/>
 
 
+== definitive solution ==
 
-Execute:
-* a class named CLASS_NAME;
-* stored in CLASS_NAME.class;
-* located in current folder;
-* starting by Main procedure <br/>
-<br/>
-<code>java -classpath . CLASS_NAME</code><br/>
-<br/>
-Example HelloWorld: <code>java -classpath . HelloWorld</code>
-<br/>
-=== With package ===
-Execute :
-* package name is PACKAGE_NAME 
-* current folder contains package root folder <br/>
-<br/>
-<code>java -classpath . PACKAGE_NAME.CLASS_NAME</code> <br/>
-<br/>
-Example HelloWorld: <code>java -classpath . one.two.three.HelloWorld</code> <br/>
+Overview:
+* we add to manually trigger compiling, packaging (jar), maybe unit testing, in order to run
+* when dependencies include a component we don't have source code for, we should get it manually
+* such nitty-gritty details as handling several projects, several JDK make task even more difficult
 
-
-= runner (java) =
-
-== Pass classpath ==
-<code>java -cp <CLASSPATH_VALUE></code>
-
-== Pass values==
-<code>java -D>PARAMETER_NAME>=<PARAMETER_VALUE></code><br/>
-Example with encoding: <code>java -Dfile.encoding=UTF-8</code>
-
+Use Maven then !
 
 
