@@ -22,6 +22,8 @@ Here
 mvn archetype:generate -DgroupId=root_one.parent_one -DartifactId=MavenHelloWorld -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
 </pre> 
 
+If you like typing, try <code> mvn archetype:generate -DarchetypeArtifactId=maven-archetype-quickstart </code>
+
 You'll get
 <pre>
 [INFO] ----------------------------------------------------------------------------
