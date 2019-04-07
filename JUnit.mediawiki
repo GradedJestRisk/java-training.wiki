@@ -1,7 +1,7 @@
 = General =
 
 == Use in Maven in 3 steps ==
-[https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/From here]
+[https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/ From here]
 
 === Update POM ===
 
