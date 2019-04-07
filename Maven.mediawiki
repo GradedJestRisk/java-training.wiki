@@ -49,11 +49,10 @@ You'll get
 Add JDK version
 <pre>
   <properties>
-		<!-- https://maven.apache.org/general.html#encoding-warning -->
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven.compiler.source>10</maven.compiler.source>
-        <maven.compiler.target>10</maven.compiler.target>
-  </properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+  </properties> 
 </pre>
 
 Add JAR plugin
@@ -73,29 +72,6 @@ Add JAR plugin
       </plugin>
     </plugins>
   </build>
-</pre>
-
-You''ll end up with 
-<pre>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>root_one.parent_one</groupId>
-  <artifactId>MavenHelloWorld</artifactId>
-  <packaging>jar</packaging>
-  <version>1.0-SNAPSHOT</version>
-  <name>MavenHelloWorld</name>
-  <url>http://maven.apache.org</url>
-  <dependencies>
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>3.8.1</version>
-      <scope>test</scope>
-    </dependency>
-  </dependencies>
-</project>
-
 </pre>
 
 == Check code ==
@@ -165,8 +141,7 @@ Hello World!
 [INFO] Finished at: 2019-04-04T18:07:53+02:00
 [INFO] ------------------------------------------------------------------------
 </pre>
-== Junit ==
-[https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/ See here]
+
 = Structure =
 <pre>
 .
