@@ -2,7 +2,7 @@
 
 == Use in Maven in 3 steps ==
 [https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/ From here]
-Tested with Maven 3.5.2
+(tested with Maven 3.5.2)
 
 === Update POM ===
 
