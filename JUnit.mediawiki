@@ -1,5 +1,60 @@
-=General=
+= General =
 
+== Use in Maven in 3 steps ==
+[https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/From here]
+
+=== Update POM ===
+Dependencies
+<pre>
+<dependencies>
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter-api</artifactId>
+        <version>5.4.0</version>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter-engine</artifactId>
+        <version>5.4.0</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+</pre>
+
+And the plugin
+<pre>
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>2.22.1</version>
+        </plugin>
+    </plugins>
+</build>
+</pre>
+
+
+=== Write test ===
+<pre>
+import org.junit.jupiter.api.Test;
+ 
+class JUnit5ExampleTest {
+ 
+    @Test
+    void justAnExample() {
+ 
+    }
+}
+</pre>
+
+=== Run test ===
+<code> mvn clean test </code>
+
+
+
+== Test discovery ==
 Conditions for tests to be found:
-* test class ends by <code>Test</code>
-* test method is <code>package-private()</code>
+* test class ends by <code> Test </code>
+* test method is <code> package-private() </code>
