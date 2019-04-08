@@ -7,7 +7,7 @@
 === Update POM ===
 
 Add dependencies
-<pre>
+<code>
   <dependencies>
       <dependency>
           <groupId>org.junit.jupiter</groupId>
@@ -22,7 +22,7 @@ Add dependencies
           <scope>test</scope>
       </dependency>      
   </dependencies>
-</pre>
+</code>
 
 And add plugin
 <pre>
