@@ -1,8 +1,13 @@
-= General =
-Overview:
-* home (linux, windows) is <code> ~/.m2 </code>
-* get version: <code> mvn -v </code>
+= Install=
 
+Overview:
+* install using package manager
+* get version: <code> mvn -v </code>
+* locate Mave bin directory (depends upon OS/package manager, eg Windows 10/Chocolatey is : d:\Profiles\<USER_NAME>\scoop\apps\maven\<MAVEN_VERSION>\bin)
+* define $MAVEN_HOME to Maven bin directory
+* check settings.xml in <code> $MAVEN_HOME\conf </code> (not mandatory)
+* check repository content in <code> ~/.m2/repository </code>
+* run <code> mvn help:effective-settings </code>
 
 = First steps=
 
