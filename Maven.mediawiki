@@ -3,7 +3,7 @@
 Overview:
 * install using package manager
 * get version: <code> mvn -v </code>
-* locate Mave bin directory (depends upon OS/package manager, eg Windows 10/Chocolatey is : d:\Profiles\<USER_NAME>\scoop\apps\maven\<MAVEN_VERSION>\bin)
+* locate Mave bin directory (depends upon OS/package manager, eg Windows 10/Chocolatey is : <code> d:\Profiles\<USER_NAME>\scoop\apps\maven\<MAVEN_VERSION>\bin </code>)
 * define $MAVEN_HOME to Maven bin directory
 * check settings.xml in <code> $MAVEN_HOME\conf </code> (not mandatory)
 * check repository content in <code> ~/.m2/repository </code>
