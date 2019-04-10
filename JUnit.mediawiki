@@ -65,7 +65,8 @@ You''l get
 [INFO] 
 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
-[INFO] ------------------------------------------------------------------------
+[INFO] -------
+[]-----------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
 [INFO] Total time: 6.818 s
@@ -79,3 +80,6 @@ You''l get
 Conditions for tests to be found:
 * test class ends by <code> Test </code>
 * test method is <code> package-private() </code>
+
+= Assertions =
+[https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-writing-assertions-with-junit-5-api/ Overview JUnit5]
