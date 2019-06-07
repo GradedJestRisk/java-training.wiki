@@ -1,0 +1,33 @@
+= Primitive=
+= number = 
+= float/double =
+= string =
+
+= Built-in= 
+
+== String  ==
+
+== Boolean ==
+Transtyping:
+* from String :
+** "true" => true
+** all others values => false
+<pre>
+String   oneAsString = "1";
+Boolean  oneAsBoolean = Boolean.valueOf(oneAsString) ;
+
+System.out.print("\n one: As String " + oneAsString + " As Boolean " + oneAsBoolean );
+
+String   zeroAsString = "0";
+Boolean  zeroAsBoolean = Boolean.valueOf(oneAsString) ;
+
+System.out.print("\n zero: As String " + zeroAsString + " As Boolean " + zeroAsBoolean );
+
+    
+String   trueAsString = "true";
+Boolean  trueAsBoolean = Boolean.valueOf(trueAsString) ;
+
+System.out.print("\n true: As String " + trueAsString + " As Boolean " + trueAsBoolean );
+
+</pre>
+
