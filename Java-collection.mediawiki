@@ -1,0 +1,17 @@
+= List interface =
+Methods:
+* command
+** add
+** remove
+** set
+* query
+** size
+** isEmpty
+** get
+** contains
+** indexOf
+* other
+** toArray
+** listIterator
+
+
