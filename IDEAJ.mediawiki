@@ -12,7 +12,9 @@ List:
 * SDK (indicate local, not onbard);
 * testing libraries (indicate local, not onbard);
 * code-style;
-* automatic build.
+* automatic build;
+* shortcuts;
+* zoom.
 
 
 = Test =
