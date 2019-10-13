@@ -6,6 +6,11 @@ Overview:
 * install using a package manager
 * define/check Maven version to be used (internal / external) in "Maven home directory" setting
 
+= Configure =
+List:
+* SDK;
+* code-style;
+
 = Structure=
 
 Use project format "idea; directory based"; NOT .ipr (file-based)
