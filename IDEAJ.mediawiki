@@ -7,6 +7,7 @@ Overview:
 * define/check Maven version to be used (internal / external) in "Maven home directory" setting
 
 = Configure =
+Configure or import settings.
 List:
 * SDK;
 * code-style;
