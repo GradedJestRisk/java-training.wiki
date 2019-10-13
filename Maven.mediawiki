@@ -51,6 +51,9 @@ You'll get
 
 == Modify POM ==
 
+HTML case is corrupted by MediaWiki (sourceEncoding end up as sourceencoding).
+Check all markup to correct missing uppercase
+
 Add JDK version
 <pre>
   <properties>
@@ -133,9 +136,11 @@ Add plugin to POM
                 <mainClass>com.example.Main</mainClass>
             </configuration>
         </plugin>
-<pre>
+</pre>
 
-Then run <code> mvn exec:java </code>, you'll get
+Then run <code> mvn exec:java </code>
+
+You'll get
 
 <pre>
 Hello World!
@@ -211,7 +216,7 @@ Hello World!
 </project>
 </pre>
 
-=Wrapper=
+= Wrapper =
 
 [http://www.baeldung.com/maven-wrapper Source]
 <pre>
@@ -228,5 +233,3 @@ mvn -N io.takari:maven:wrapper
 ./mvnw clean install
 
 </pre>
-
-
