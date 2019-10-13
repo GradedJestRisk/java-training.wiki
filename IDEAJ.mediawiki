@@ -9,8 +9,19 @@ Overview:
 = Configure =
 Configure or import settings.
 List:
-* SDK;
+* SDK (indicate local, not onbard);
+* testing libraries (indicate local, not onbard);
 * code-style;
+* automatic build.
+
+
+= Test =
+List:
+* create Java project;
+* add Maven framework;
+* add a test;
+* build and test.
+
 
 = Structure=
 
