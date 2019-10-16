@@ -16,6 +16,10 @@ List:
 * shortcuts;
 * zoom.
 
+== plugins ==
+Great plugins:
+* rainbow brackets.
+
 
 = Test =
 List:
