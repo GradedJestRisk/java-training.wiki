@@ -25,7 +25,7 @@ List:
 Select JDK to run on Linux sudo update-alternatives --config java
 
 == install ==
-Use SDK manager
+Use SDK manager ([https://github.com/GradedJestRisk/linux-training/wiki/Package-management#sdkman here] for linux)
 
 == setup ==
 === compiler===
