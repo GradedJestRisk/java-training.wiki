@@ -1,7 +1,10 @@
-=General=
-Local repo: <code> ~/.gradle/caches/modules-2 </code><br/>
-Properties <code> ~/.gradle/gradle.properties </code><br/>
-Structure
+= General =
+List:
+* local repo: <code> ~/.gradle/caches/modules-2 </code><br/>
+* properties <code> ~/.gradle/gradle.properties </code><br/>
+
+=Structure=
+[https://docs.gradle.org/current/samples/sample_building_java_applications.html Source]
 <pre>
 ├── build.gradle
 ├── settings.gradle
@@ -12,8 +15,21 @@ Structure
 ├── gradlew
 └── gradlew.bat
 </pre>
-=Goals=
+
+= Hello, world != 
+
+[https://docs.gradle.org/current/samples/sample_building_java_applications.html Source]
+
+<pre>
+gradle init
+./gradlew run
+</pre>
+
+
+= Goals =
 Build <code> gradle build  </code>
+
+
 =Properties=
 Enable proxy 
 <pre> 
