@@ -20,11 +20,30 @@ List:
 
 [https://docs.gradle.org/current/samples/sample_building_java_applications.html Source]
 
+Create and run
 <pre>
+# Create app
 gradle init
+# Run app
 ./gradlew run
+# Test app
 </pre>
 
+[https://www.baeldung.com/junit-5-gradle Switch to Junit5]
+
+Setup IntelliJ:
+* setup SDK
+* import Gradle project
+* setup the wrapper
+<pre>
+task wrapper(type: Wrapper){
+    gradleVersion = '6.8.3'
+}
+</pre>
+* from Gradle Tool view, run application/run
+* in settings, Gradle, choose run test using Intellij IDEA (Not Gradle)
+* open AppTest.java and run using Play in gutter, should pass
+* change assertion to make it fail
 
 = Goals =
 Build <code> gradle build  </code>
