@@ -22,10 +22,12 @@ List:
 
 Create and run
 <pre>
+
 # Create app
 gradle init
 # Run app
 ./gradlew run
+
 # Test app
 </pre>
 
@@ -33,8 +35,8 @@ gradle init
 
 Setup IntelliJ:
 * setup SDK
-* import Gradle project
-* setup the wrapper
+* import Gradle project (right-click on build.gradle file)
+* setup the wrapper: in build.gradle file, add
 <pre>
 task wrapper(type: Wrapper){
     gradleVersion = '6.8.3'
