@@ -1,16 +1,23 @@
 # Install
 
-Overview:
-
--   install using package manager
+Install
+-   install using package manager (Chocolatey for Windows, SDKMAnN for linux)
 -   get version: `mvn -v`
--   locate Mave bin directory (depends upon OS/package manager, eg
-    Windows 10/Chocolatey is :
-    `d:\Profiles\`<USER_NAME>`\scoop\apps\maven\`<MAVEN_VERSION>`\bin`)
--   define $MAVEN_HOME to Maven bin directory
--   check settings.xml in `$MAVEN_HOME\conf` (not mandatory)
--   check repository content in `~/.m2/repository`
--   run `mvn help:effective-settings`
+-   locate Maven binary location (depends upon OS/package manager)
+-   set-up $MAVEN_HOME so that it targets the binary
+
+Setup
+-   check settings.xml in `$MAVEN_HOME/conf/settings.xml` (optional), eg.
+``` xml
+  <!-- offline
+   | Determines whether maven should attempt to connect to the network when executing a build.
+   | This will have an effect on artifact downloads, artifact deployment, and others.
+   |
+   | Default: false
+  <offline>false</offline>
+```
+-   all dependencies are download in a local repository: check its content in `~/.m2/repository`
+-   get actual settings:  `mvn help:effective-settings`
 
 # First steps
 
@@ -189,7 +196,12 @@ You'll get
         │   │  (..)
 ```
 
-# Goals
+# Modularity
+
+> In a lifecycle, each phase is a sequence of goals, and each goal is responsible for a specific task.
+[Phase](https://www.baeldung.com/maven-goals-phases#maven-goal)
+
+## Phase
 
 | Need (Up to..)    | Syntax        |
 |-------------------|---------------|
@@ -197,6 +209,62 @@ You'll get
 | Compile classes   | `mvn compile` |
 | Test classes      | `mvn test`    |
 | Create artifact   | `mvn package` |
+
+Run a phase
+```shell
+mvn <PHASE>
+```
+
+> It won’t only execute the specified phase, but all the preceding phases as well.
+For example, if we run the **deploy** phase, which is the last phase in the **default** build lifecycle, it’ll execute all the phases before the **deploy** phase as well, which is the entire default lifecycle.
+
+
+List all phase of a lifecycle, eg. `test`
+
+```shell
+mvn help:describe -Dcmd=test
+```
+
+You will get
+```
+org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test
+
+It is a part of the lifecycle for the POM packaging 'jar'. 
+This lifecycle includes the following phases:
+* compile: org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile
+* test: org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test
+```
+
+## Goal
+
+
+List all goal from a phase, eg. `test`
+
+```shell
+mvn help:describe -Dcmd=test
+```
+
+You will get
+```
+org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test
+
+It is a part of the lifecycle for the POM packaging 'jar'. 
+This lifecycle includes the following phases:
+* compile: org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile
+* test: org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test
+```
+
+
+## Lifecycle
+
+Each lifecycle is made up of phases. You cannot execute a lifecycle ?
+
+| Name     | What for ?            |
+|----------|-----------------------|
+| default  | build                 |
+| clean    | remove previous build |
+| site     | Create documentation  |
+
 
 # POM
 
@@ -217,6 +285,10 @@ You'll get
 
     </project>
 ```
+
+# List
+To:
+- download again all dependencies: `mvn dependency:purge-local-repository`
 
 # Wrapper
 If you want to pin down version.
