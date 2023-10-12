@@ -9,7 +9,11 @@ You will have to write SQL queries all by yourself :
 Library https://jdbc.postgresql.org/documentation/
 Tutorial https://www.sohamkamani.com/java/jdbc-postgresql/?utm_content=cmp-true
 
+You can then implement Data Access Object (DAO), also named repository in Clean Architecture.
+https://www.baeldung.com/java-dao-pattern
+
 ## ORM
+To use ORM in clean architecture, check [this](https://github.com/GradedJestRisk/design-training/blob/master/ORM.md)
 
 ### Hibernate
 https://hibernate.org/
