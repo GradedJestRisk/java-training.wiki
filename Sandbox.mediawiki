@@ -1,9 +1,0 @@
-<code>
-line1<br/>
-line2<br/>
-</code>
-
-<pre>
-line1
-line2
-</pre>

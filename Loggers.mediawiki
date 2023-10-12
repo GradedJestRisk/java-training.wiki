@@ -1,1 +1,0 @@
-[https://blog.xebia.fr/2019/05/02/flogger-le-logger-fluent-de-google-pour-java/ Flogger]
