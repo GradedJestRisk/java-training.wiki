@@ -20,6 +20,169 @@ List:
 
 # Bootstrap
 
+## Step by step
+
+### Run
+https://spring.io/guides/gs/gradle
+
+Create structure
+```shell
+export APPLICATION_NAME=basics
+mkdir --parents src/main/java/$APPLICATION_NAME
+```
+
+Create a class
+```shell
+vi src/main/java/$APPLICATION_NAME/Main.java
+```
+
+Add some output 
+```java
+package <APPLICATION_NAME>;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Main has been executed");
+    }
+}
+```
+
+Create `build.gradle`
+```shell
+echo "apply plugin: 'java'" > build.gradle
+```
+
+Try to build
+```shell
+gradle build
+```
+
+Select your JDK version
+```shell
+echo "java=21.0.2-tem" > .sdkmanrc 
+```
+
+Add the JDK version to Gradle
+```shell
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+```
+
+Add the wrapper
+```shell
+gradle wrapper 
+```
+
+Make the application runnable
+```shell
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = '<APPLICATION_NAME>.Main'
+}
+```
+
+Build
+```shell
+./gradlew build 
+```
+
+Run from Gradle
+```shell
+./gradlew run 
+```
+
+Run from java
+```shell
+java --class-path=build/classes/java/main basics.Main
+```
+
+Start your IDE
+```shell
+intellij-idea-ultimate . &
+```
+
+Setup project SDK (Project structure)
+Open Gradle window (import if needed)
+
+Settings/Gradle : select JDK
+ 
+Run the `Main` class
+
+Settings/Gradle : Test with IDEAJ (quicker)
+
+Run the `Main` class
+Run the `Main` class in Debug
+
+### Tests
+https://docs.gradle.org/current/userguide/java_testing.html
+
+
+Create test structure
+```shell
+mkdir --parents src/test/java/$APPLICATION_NAME
+```
+
+Create test file 
+```shell
+vi src/test/java/$APPLICATION_NAME/MainTest.java
+```
+
+Type in
+```java
+package <APPLICATION_NAME>;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+
+class MainTest {
+    @Test
+    void test1() {
+        assertNotEquals("foo", "bar");
+    }
+}
+```
+
+Add dependencies provider
+```shell
+repositories { 
+    mavenCentral() 
+}
+```
+
+Add two dependency
+- the first is the test assertion
+- the second is the test runner
+```gradle
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.7.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+} 
+```
+
+Tell Gradle to start JUnit in `test` goal
+```gradle
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+}
+```
+
+Run the tests
+```shell
+./gradlew test 
+```
+
+Settings/Gradle : Test with IDEAJ (quicker) 
+
 ## Hello, world !
 
 [Source](https://docs.gradle.org/current/samples/sample_building_java_applications.html)
@@ -28,22 +191,31 @@ Create application, choosing:
  - type of project: application (not basic)
  - build script DSL: use Groovy (not Kotlin)
 
+Init
 ```shell
 mkdir hello && cd hello
 git init
 gradle init
 ```
 
-Run and test (with or without wrapper) 
+Create application: 
+- in a new folder named `<NAME>`;
+- without prompts (but Java version, see https://github.com/gradle/gradle/issues/26598#issuecomment-1869513296);
+- using Junit & Kotlin syntax.
+
 ```shell
-gradle init
-./gradlew build
-gradle build
-./gradlew run
-gradle run
-./gradlew test
-gradle test
+export APPLICATION_NAME=<NAME>; mkdir $APPLICATION_NAME; cd $APPLICATION_NAME; gradle init --type java-application --project-name=$NAME --dsl=kotlin --test-framework=junit-jupiter --package=$NAME --incubating
 ```
+
+Run and test with wrapper 
+```shell
+./gradlew build
+./gradlew run
+./gradlew test
+```
+
+
+
 
 ## Use test framework
 [Switch to Junit5](https://www.baeldung.com/junit-5-gradle)
@@ -106,3 +278,21 @@ Check you commit the following files:
 - `gradle-wrapper.properties` 
 
 Matching `.gitignore` file https://github.com/github/gitignore/blob/main/Gradle.gitignore
+
+## Download all dependencies
+
+Sync
+```shell
+./gradlew build --refresh-dependencies
+```
+
+Remove forcefully for all projects
+```shell
+rm -rf $HOME/.gradle/caches/
+```
+
+https://stackoverflow.com/questions/13565082/how-can-i-force-gradle-to-redownload-dependencies
+
+## Debug
+
+In IDE, run "bootRun" task in debug

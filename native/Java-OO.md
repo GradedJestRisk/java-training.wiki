@@ -114,4 +114,27 @@ You can't:
 
 # Interface
 
+An interface is :
+- a completely abstract class; 
+- that is used to group related methods.
+
+A class can implements many interfaces:
+- achieving polymorphism;
+- without multiple inheritance.
+
+```java
+interface Animal {
+    void sleep();
+}
+
+class Pig implements Animal {
+    void sleep() {
+        System.out.println("Zzz");
+    }
+}
+```
+You can't:
+- give them properties;
+- instantiate them.
+
 [Use interface](https://octoperf.com/blog/2016/10/27/impl-classes-are-evil/)

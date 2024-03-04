@@ -1,0 +1,94 @@
+# Lint
+
+## PMD
+
+### CLI
+
+Install
+```shell
+https://pmd.github.io/
+```
+
+Simple
+```shell
+pmd check \
+    --dir <DIRECTORY_TO_LINT> \
+    --rulesets <RULESET> \
+    --use-version <VERSION>  \
+    --fail-on-violation
+```
+
+Sample
+```shell
+pmd check \
+    --dir src \
+    --rulesets category/java/bestpractices.xml \
+    --use-version java-17  \
+    --fail-on-violation
+```
+
+Custom rules
+```shell
+pmd check \
+    --dir src \
+    --rulesets pmd.xml \
+    --use-version java-17  \
+    --fail-on-violation
+```
+
+
+Run one rule
+```shell
+pmd check \
+    --dir <SRC>> \
+    --rulesets category/java/codestyle.xml/UselessParentheses \
+    --use-version java-17  \
+    --fail-on-violation  \
+    --format codeclimate \
+    --report-file report.json
+```
+
+Run recommended set
+```shell
+pmd check \
+    --dir <SRC> \
+    --rulesets rulesets/java/quickstart.xml \
+    --use-version java-17  \
+    --fail-on-violation  \
+    --format codeclimate \
+    --report-file report.json
+```
+
+Run using on rule file
+```shell
+pmd check --dir $ERPC_ROOT/transverse/ptm/apps/ptm-integration-worker  --rulesets $ERPC_ROOT/permis/gndc/tools/docker-images/pmd-image/config/gndc_pmd_codestyle.xml -f text
+```
+
+Ruleset on remote file
+https://discuss.gradle.org/t/pmd-rulesetfiles-with-url/3533/2
+
+
+### Gradle
+
+https://docs.gradle.org/current/userguide/pmd_plugin.html
+
+Add gradle plugin
+```groovy
+plugins {
+  id 'pmd'
+}
+
+pmd {
+    consoleOutput = true
+    toolVersion = "6.55.0"
+    rulesMinimumPriority = 5
+    ruleSets = ["category/java/errorprone.xml", "category/java/bestpractices.xml"]
+}
+```
+
+Run
+```shell
+./gradle check
+```
+
+
