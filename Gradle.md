@@ -4,19 +4,67 @@ List:
 -   dependencies are stored in the local repository `~/.gradle/caches/modules-2`  
 -   global properties, if used, are stored in `~/.gradle/gradle.properties`, see [precedence rules](https://docs.gradle.org/current/userguide/build_environment.html) 
 
-# Structure
+# CLI
+
+```shell
+gradle assemble --exclude-task generateGitProperties
+```
+https://docs.gradle.org/current/userguide/command_line_interface.html
+
+# Configuration
+
+## Source
+
+Bare minimum:
+- one `gradle` application
+- one package, one class
+
+The resulting structure is:
+```text
+└── my-application
+    └── src
+        ├── main
+        │   └── java 
+        │       └── myPackage
+        │           └── MyClass.java
+        └── test
+            └── java 
+                └── package
+                    └── MyClassTest.java
+```
+
+Well, you don't have to store source file in `src/main/java`.
+```gradle
+sourceSets {
+    main {
+        java {
+            srcDirs '$DIRECTORY'
+        }
+    }
+}
+```
+https://stackoverflow.com/questions/31077844/add-another-java-source-directory-to-gradle-script
+
+# Gradle source structure
 
 [Source](https://docs.gradle.org/current/samples/sample_building_java_applications.html)
 ```shell
-    ├── build.gradle
-    ├── settings.gradle
-    ├── gradle
+
+    ├── gradle 1
     │   └── wrapper
     │       ├── gradle-wrapper.jar
     │       └── gradle-wrapper.properties
-    ├── gradlew
-    └── gradlew.bat
+    ├── gradlew 2
+    └── gradlew.bat 2
+    ├── settings.gradle 3
+    └── app
+        ├── build.gradle 4
 ```
+
+1 Generated folder for wrapper files
+2 Gradle wrapper start scripts
+3 Settings file to define build name and subprojects
+4 Build script of app project
 
 # Bootstrap
 
@@ -46,7 +94,7 @@ public class Main {
     }
 }
 ```
-
+ 
 Create `build.gradle`
 ```shell
 echo "apply plugin: 'java'" > build.gradle
@@ -214,9 +262,6 @@ Run and test with wrapper
 ./gradlew test
 ```
 
-
-
-
 ## Use test framework
 [Switch to Junit5](https://www.baeldung.com/junit-5-gradle)
 
@@ -239,10 +284,28 @@ Setup IntelliJ:
   - open AppTest.java and run using Play in gutter, should pass
   - change assertion to make it fail
 
-
 # Goals
 
+Test: `gradle test` 
+
 Build `gradle build`
+
+Generate artifact `gradle assemble`
+
+## Build
+
+Run the tests
+Assemble
+
+## Assemble
+
+`assemble` is similar to Maven’s `package` and comes from `base` plugin (applied automatically by java and other plugins).
+
+When you run it, it generates the artifact in `build/libs/<APPLICATION>-<VERSION>.jar`
+```shell
+gradle assemble --console=verbose
+```
+https://tomgregory.com/gradle/gradle-assemble-task-essentials/
 
 # Properties
 
