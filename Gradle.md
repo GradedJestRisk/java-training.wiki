@@ -1,4 +1,47 @@
-# General
+# Gradle
+
+## Install
+
+### Install gradle
+Use SDKman
+https://gradle.org/install/#with-a-package-manager
+
+```shell
+sdk install gradle 8.7
+```
+
+```shell
+touch gradle=8.4 > .sdkmanrc
+sdk env install
+```
+
+Check version
+```shell
+gradle --version
+```
+
+### Configure
+Create configuration
+```shell
+vi ~/.gradle/gradle.properties
+```
+
+Use configuration
+```shell
+echo "export GRADLE_USER_HOME=~/.gradle" >> ~/.zshrc
+```
+
+All dependencies will be downloaded here
+https://docs.gradle.org/current/userguide/directory_layout.html#dir:gradle_user_home
+
+Check the folder is used
+```shell
+./gradlew --debug | grep "Gradle user home"
+```
+
+Check structure
+https://docs.gradle.org/current/userguide/directory_layout.html#dir:gradle_user_home
+
 
 List:
 -   dependencies are stored in the local repository `~/.gradle/caches/modules-2`  
@@ -6,9 +49,10 @@ List:
 
 # CLI
 
-```shell
-gradle assemble --exclude-task generateGitProperties
-```
+Parameter:
+- `--debug`
+- `--exclude-task`
+
 https://docs.gradle.org/current/userguide/command_line_interface.html
 
 # Configuration
@@ -284,11 +328,44 @@ Setup IntelliJ:
   - open AppTest.java and run using Play in gutter, should pass
   - change assertion to make it fail
 
+# Task
+
+List
+`./gradlew tasks`
+
+Task classification
+
+There are two classes of tasks that can be executed:
+    Actionable tasks have some action(s) attached to do work in your build: compileJava.
+    Lifecycle tasks are tasks with no actions attached: assemble, build.
+
+Typically, a lifecycle tasks depends on many actionable tasks, and is used to execute many tasks at once.
+You can view which actionable tasks eg. `test` are linked on lifecycle task eg. `build` using IntelliJ
+
 # Goals
 
 Test: `gradle test` 
 
 Build `gradle build`
+
+```
+Build tasks
+-----------
+assemble - Assembles the outputs of this project.
+bootBuildImage - Builds an OCI image of the application using the output of the bootJar task
+bootJar - Assembles an executable jar archive containing the main classes and their dependencies.
+build - Assembles and tests this project.
+buildDependents - Assembles and tests this project and all projects that depend on it.
+buildNeeded - Assembles and tests this project and all projects it depends on.
+classes - Assembles main classes.
+clean - Deletes the build directory.
+generateGitProperties - Generate a git.properties file.
+jar - Assembles a jar archive containing the classes of the 'main' feature.
+resolveMainClassName - Resolves the name of the application's main class.
+resolveTestMainClassName - Resolves the name of the application's test main class.
+testClasses - Assembles test classes.
+```
+
 
 Generate artifact `gradle assemble`
 
@@ -316,6 +393,14 @@ Enable proxy
 ```     
 
 # Wrapper
+
+## Why ?
+To ensure the proper Gradle version is used.
+https://medium.com/@bherbst/understanding-the-gradle-wrapper-a62f35662ab7
+
+Well, so do we need sdkman to install gradle at all ?
+
+## Install
 
 If you use gradle in version 8.3, this is no longer required.
 It is automatically performed during `init`.
@@ -359,3 +444,20 @@ https://stackoverflow.com/questions/13565082/how-can-i-force-gradle-to-redownloa
 ## Debug
 
 In IDE, run "bootRun" task in debug
+
+## Launch
+
+### Liquibase
+
+https://github.com/liquibase/liquibase-gradle-plugin/blob/master/doc/usage.md
+
+### One test
+
+Given test class name
+```shell
+TEST_CLASS_NAME='MyTest' ; ./gradlew test --tests $TEST_CLASS_NAME
+```
+
+## Lint
+
+https://github.com/nebula-plugins/gradle-lint-plugin/wiki

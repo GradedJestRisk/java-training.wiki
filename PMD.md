@@ -37,3 +37,17 @@ RULE_FILE=~/my-rules.xmls; pmd check \
 
 ## java ruleset
 https://github.com/pmd/pmd/blob/master/pmd-java/src/main/resources/category/java/bestpractices.xml
+
+## Add exception
+
+On rule, on method
+```shell
+@SuppressWarnings("PMD.ShortClassName")
+```
+
+On line, all rules
+```java
+class aClassStartingByLowerCase {//NOPMD
+```
+
+https://pmd.github.io/pmd/pmd_userdocs_suppressing_warnings.html
