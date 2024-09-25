@@ -1,12 +1,14 @@
 # Junit
 
-# Use in Maven (in 3 steps) 
+## Build tool integration
+
+### Maven
 
 [From
 here](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/)
 (tested with Maven 3.5.2)
 
-### Update POM
+#### Update POM
 
 Add dependencies
 
@@ -37,7 +39,7 @@ And add plugin
         </plugins>
       </build>
 
-### Write test
+#### Write test
 
     import org.junit.jupiter.api.Test;
      
@@ -49,7 +51,7 @@ And add plugin
         }
     }
 
-### Run test
+#### Run test
 
 `mvn clean test`
 
@@ -74,8 +76,11 @@ You\'\'l get
     [INFO] Final Memory: 18M/169M
     [INFO] ------------------------------------------------------------------------
 
-Test discovery
---------------
+### Gradle
+
+See [Gradle](./Gradle.md#test)
+
+## Discovery
 
 Conditions for tests to be found:
 
@@ -84,10 +89,11 @@ Conditions for tests to be found:
 
 ## Assertions
 
-[Overview
-JUnit5](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-writing-assertions-with-junit-5-api/)
+[Overview JUnit5](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-writing-assertions-with-junit-5-api/)
 
-## Skip test
+## Skip a test 
+
+`@Disabled`
 
 ```java
 @DisplayName("This test will not be executed")
@@ -95,3 +101,9 @@ JUnit5](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-wr
 @Test
 void test() {}
 ```
+
+### Execute single test
+
+In command line: see Gradle `test` goal
+
+

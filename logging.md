@@ -12,6 +12,25 @@ Appenders place log messages in their final destinations. A Logger can have more
 
 Layout prepares messages for outputting.
 
+### layout
+
+[Variables](https://logback.qos.ch/manual/layouts.html#conversionWord) are prefixed by  `%`
+
+name (alias): sample :
+- level (l) : INFO, WARN, ..
+- thread (t) : Test worker (Gradle)
+- message (m) : spring.jpa.open-in-view is enabled by default.
+- date (d) :  	2036-10-20 14:06:49,812 (default)
+- n : newline
+
+Formatting :
+- text `<CHAR>`: `[%thread]` – the thread name generating the log message, surrounded by square brackets
+- date format `{<PATTERN>}``:  `%date{HH:mm:ss.SSS}` – a timestamp with hours, minutes, seconds and milliseconds
+- truncating `{<COUNT>}` : `%logger{36}` – the name of the logger, truncated to 35 characters
+- padding `-<COUNT>` : `%-5level` – the level of the logging event, padded to 5 characters
+- color `%clr(<VARIABLE>){<COLOR>}` : `%clr(%logger){cyan}`
+
+https://www.baeldung.com/logback#layouts
 
 ## Levels
 
@@ -21,6 +40,16 @@ Ascending order
 - INFO
 - WARN
 - ERROR
+
+### Color
+
+Activate in spring 
+```yaml
+spring :
+  output:
+    ansi:
+      enabled: ALWAYS
+```
 
 ## Interface
 

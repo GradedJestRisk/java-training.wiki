@@ -1,4 +1,64 @@
-# Lint
+# Static analysis
+
+
+## Formating
+
+### Spotless
+
+#### General
+
+Does NOT handle XML
+
+#### Install
+
+Add dependency
+```groovy
+plugins {
+	id("com.diffplug.spotless") version "7.0.0.BETA2"
+}
+```
+
+Configure
+```groovy
+spotless {
+    encoding 'UTF-8'
+    format 'main', {
+        target '*.gradle', '.gitattributes', '.gitignore'
+        trimTrailingWhitespace()
+        indentWithTabs()
+        endWithNewline()
+    }
+    java {
+        googleJavaFormat()
+    }
+}
+```
+
+Modify source, adding spaces in front of a line
+```shell
+vi app/src/main/java/spotless/App.java
+```
+
+Check the improper formating is found out
+```shell
+./gradlew build
+```
+
+Format
+```shell
+./gradlew spotlessApply
+```
+
+Check it worked
+```shell
+cat app/src/main/java/spotless/App.java
+```
+
+### Checkstyle
+https://github.com/checkstyle/checkstyle
+
+### FindBugs
+
 
 ## PMD
 
@@ -92,3 +152,17 @@ Run
 ```
 
 
+
+
+## Coverage
+
+### Execution
+* JaCoCo 
+* JUnit
+* Cobertura
+* Clover
+
+### Assertion
+
+PiTest
+https://pitest.org/

@@ -109,4 +109,27 @@ Spring creates a new transaction, the isolation level will be the
 default isolation of our RDBMS.
 
 ## Debug
-Check Gradle
+
+2 ways:
+- CLI : `java -jar myapp.jar --debug
+- `application.properties` : add `debug=true`
+
+https://docs.spring.io/spring-boot/reference/features/logging.html#features.logging.console-output
+
+
+## Hot reload
+
+Reload Thymeleaf without recompiling
+https://docs.spring.io/spring-boot/docs/current/reference/html/howto.html#howto.hotswapping
+
+Refresh browser automatically (LiveReload extension)
+https://www.wimdeblauwe.com/blog/2022/07/04/thymeleaf-live-reload-with-spring-boot-devtools/
+
+## Projects
+
+### Hibernate + Postgresql
+https://github.com/eugenp/tutorials/tree/master/docker-modules/docker-spring-boot-postgres
+
+## REST + Hibernate + Postgresql (maven)
+https://github.com/bezkoder/spring-boot-jpa-postgresql
+https://github.com/FrancescoXX/java-live-api

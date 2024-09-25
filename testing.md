@@ -1,4 +1,61 @@
-## Test doubles
+# Testing
+
+## Assertions
+
+### Junit
+
+### AssertJ
+
+#### Basics
+https://assertj.github.io/doc/#overview-what-is-assertj
+```java
+assertThat(frodo.getName()).isEqualTo("Frodo");
+assertThat(frodo).isNotEqualTo(sauron);
+```
+
+#### Text
+
+https://github.com/assertj/assertj-examples/blob/main/assertions-examples/src/test/java/org/assertj/examples/StringAssertionsExamples.java
+```java
+    assertThat("Frodo").startsWith("Fro")
+                       .endsWith("do")
+                       .hasSize(5).contains("rod")
+                       .doesNotContain("fro")
+                       .doesNotContainIgnoringCase("froo")
+                       .containsOnlyOnce("do")
+                       .isSubstringOf("Frodon")
+                       .doesNotContainAnyWhitespaces();
+```
+
+#### Number
+
+#### Instances
+
+#### Collections
+
+https://reflectoring.io/assertj-lists/
+
+containsExactly : exactly the same values and in the same order
+
+```java
+ assertThat(colors)
+        .isNotEmpty()
+        .hasSize(3)
+        .doesNotHaveDuplicates()
+        .contains("white", "blue", "red")
+        .endsWith("red")
+        .startsWith("white")
+        .containsSequence("white", "blue")
+        .containsExactly("white", "blue", "red")
+        .doesNotContain("black", "orange");
+```
+
+List of objects
+`assertThat(actual).usingRecursiveComparison().isEqualTo(expected);`
+
+### Hamcrest
+
+## Test double
 
 ### Mockito
 

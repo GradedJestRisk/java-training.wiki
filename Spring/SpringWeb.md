@@ -1,4 +1,18 @@
-## Describe response
+# Spring Web
+
+## Receive HTTP request
+
+### Expose
+
+Base path and port in `application.yml`
+```yaml
+server:
+  port: 9880
+  servlet:
+    context-path: /some-base-path
+```
+
+### Describe response
 
 ```java
 @GetMapping("/utilisateurs")
@@ -14,7 +28,7 @@
             mediaType = "application/json")),
 ```
 
-## Component
+### Component
 
 Use-case
 ```java
@@ -39,4 +53,19 @@ infrastructure/database/profil_utilisateur/ProfilUtilisateurDatabaseJdbc.java
 @AllArgsConstructor
 public class ProfilUtilisateurDatabaseJdbc implements ProfilUtilisateurPersistance {
 ```
+## Make http calls
+WebClient
 
+### Netty
+Default
+
+Log calls
+https://www.baeldung.com/spring-log-webclient-calls
+
+```xml
+<logger name="reactor.netty.http.client" level="DEBUG"/>
+```
+
+## Error handling
+
+https://abdelrani.com/blog/the-standard-way-for-handling-error-responses-in-spring-web

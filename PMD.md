@@ -1,5 +1,7 @@
 # PMD
 
+https://www.baeldung.com/pmd
+
 ## CLI
 
 Install
@@ -35,8 +37,13 @@ RULE_FILE=~/my-rules.xmls; pmd check \
     --fail-on-violation 
 ```
 
-## java ruleset
+## Rule set 
+
+### Java
 https://github.com/pmd/pmd/blob/master/pmd-java/src/main/resources/category/java/bestpractices.xml
+
+### Junit
+
 
 ## Add exception
 
@@ -51,3 +58,10 @@ class aClassStartingByLowerCase {//NOPMD
 ```
 
 https://pmd.github.io/pmd/pmd_userdocs_suppressing_warnings.html
+
+## Run with Gradle
+
+Use gradle plugin
+
+To run in separate task
+https://stackoverflow.com/questions/63600410/running-pmd-with-gradle-without-compiling

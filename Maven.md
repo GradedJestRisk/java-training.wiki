@@ -295,16 +295,15 @@ If you want to pin down version.
 
 [Source](http://www.baeldung.com/maven-wrapper)
 
+Install
 ```shell
-    -- Install wrapper
-    mvn -N io.takari:maven:wrapper 
+mvn -N wrapper:wrapper
 
-    -- Install wrapper using specific version
-    --mvn -N io.takari:maven:wrapper -Dmaven=3.5.2
+# using specific version
+mvn -N wrapper:wrapper -Dmaven=3.5.2
+```
 
-    -- Run (Unix)
-    ./mvnw clean install
-
-    -- Run (Windows)
-    ./mvnw clean install
+Then use it  `./mvnw`
+```shell
+./mvnw clean install
 ```

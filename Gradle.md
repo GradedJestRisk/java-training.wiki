@@ -112,6 +112,30 @@ https://stackoverflow.com/questions/31077844/add-another-java-source-directory-t
 
 # Bootstrap
 
+## Nutshell
+
+Create application:
+- in a new folder named `<APPLICATION_NAME>`
+- in package `<APPLICATION_NAME>`
+- using Groovy syntax
+- using Java 21 and sdkman
+- using Junit as test framework
+
+```shell
+export APPLICATION_NAME=<APPLICATION_NAME>; 
+mkdir $APPLICATION_NAME; cd $APPLICATION_NAME; gradle init --type java-application --project-name=$APPLICATION_NAME --dsl=groovy --test-framework=junit-jupiter --package=$APPLICATION_NAME --incubating --java-version 21; echo "java=21.0.2-tem" > .sdkmanrc
+```
+
+Gradle will not create a directory by itself.
+It'll do it, and the name will be configurable [once this PR](https://github.com/gradle/gradle/pull/29992) is merged.
+
+Run and test with wrapper
+```shell
+./gradlew build
+./gradlew run
+./gradlew test
+```
+
 ## Step by step
 
 ### Run
@@ -290,21 +314,6 @@ git init
 gradle init
 ```
 
-Create application: 
-- in a new folder named `<NAME>`;
-- without prompts (but Java version, see https://github.com/gradle/gradle/issues/26598#issuecomment-1869513296);
-- using Junit & Kotlin syntax.
-
-```shell
-export APPLICATION_NAME=<NAME>; mkdir $APPLICATION_NAME; cd $APPLICATION_NAME; gradle init --type java-application --project-name=$NAME --dsl=kotlin --test-framework=junit-jupiter --package=$NAME --incubating
-```
-
-Run and test with wrapper 
-```shell
-./gradlew build
-./gradlew run
-./gradlew test
-```
 
 ## Use test framework
 [Switch to Junit5](https://www.baeldung.com/junit-5-gradle)
@@ -344,9 +353,67 @@ You can view which actionable tasks eg. `test` are linked on lifecycle task eg. 
 
 # Goals
 
-Test: `gradle test` 
+## Test
+`gradle test`
 
-Build `gradle build`
+### Run
+
+#### Some tests
+
+Using class name, in CLI
+```shell
+./gradlew test --tests TestClassName
+```
+Using test name, in CLI
+```shell
+./gradlew test --tests org.package.myTestClass.myTestMethod
+```
+Using test name, in `build.gradle`
+```shell
+test {
+    filter {
+        includeTestsMatching "*myTestMethod*"
+    }
+}
+```
+
+https://docs.gradle.org/current/userguide/java_testing.html#test_filtering
+
+#### Get full output
+```shell
+./gradlew test --info --tests PermissionUtilisateurRepositoryITest
+```
+https://docs.gradle.org/current/userguide/logging.html#sec:choosing_a_log_level
+
+Using `--debug` would literally blow up your screen!
+
+### Report
+
+Configure logging
+```gradle
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+}
+```
+
+Or use this plugin https://github.com/radarsh/gradle-test-logger-plugin
+And replace `tesrtLogging` by `testLogger`
+```java
+test {
+    useJUnitPlatform()
+    testlogger {
+        theme 'mocha'
+        showSimpleNames true
+    }
+}
+```
+
+## Build 
+`gradle build`
 
 ```
 Build tasks

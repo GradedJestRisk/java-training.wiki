@@ -1,0 +1,153 @@
+# Hibernate
+
+https://hibernate.org/
+
+Hibernate is an [ORM](ORM.md) implementing [JPA](JPA.md), packaged most of the time by [Spring Data JPA](Spring/DataJpa.md)
+
+## Concepts
+
+### Datasource
+
+Provide access to server
+Is configured in `application.yml`, under key `spring.datasource`
+
+If not defined, you'll get a message
+```text
+Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured.
+```
+
+If you want to have several datasource, you can store them in dedicate entries `application.yml` and map each Entity in code.
+Here, `spring.trace-datasource` provide jdbc url for `TraceDatabase` entity through `DataSource` object.
+```java
+@Configuration
+@EnableJpaRepositories(basePackageClasses = TraceDatabase.class)
+public class TraceDatabaseAutoConfiguration {
+
+    @Bean
+    @ConfigurationProperties(prefix = "spring.trace-datasource")
+    public DataSourceProperties traceDataSourceProperties() {
+        return new DataSourceProperties();
+    }
+
+    @Primary
+    @Bean
+    public DataSource traceDataSource() {
+        return traceDataSourceProperties().initializeDataSourceBuilder().build();
+    }
+}
+```
+
+Sample repo [here](https://github.com/spring-projects/spring-data-examples/tree/main/jpa/multiple-datasources) and more in [SO](https://stackoverflow.com/questions/45663025/spring-data-jpa-multiple-enablejparepositories)
+
+### Repository
+
+- give access to Table
+- is build by creating an **interface** that inherit from JPA own interface `JpaRepository` using Generics on  `Entity` (and identity)
+- generate functions `findAll`, `getAll`, `findBy`
+
+```
+interface CustomerRepository extends JpaRepository<Customer, Long> {}
+```
+
+### Entity
+
+You describe the type you want to get, mapping properties in `@Columns` to a `@Table` in the database 
+
+```java
+@Entity
+@Table(name = "customers")
+class Customer {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+}
+```
+
+
+## Queries
+
+### HQL
+
+Operators
+* equality: `name = :name`
+* IN: `name IN (:names)`
+* date: `creation_date < :date`
+
+
+### JQL
+
+https://www.baeldung.com/spring-data-jpa-query
+
+In a repository.
+
+```java
+@Query("SELECT u FROM User u WHERE u.status = 1")
+Collection<User> findAllActiveUsers();
+```
+
+### Native query
+
+In a repository.
+
+The function signature should include parameters with `@Param` annotation.
+The query source is specified in `@Query` with `nativeQuery = true` parameter.
+The binding are prefixed by `:` , eg `:dateTrace`.
+```java
+@Repository
+public interface TracesMetierDatabaseRepository extends JpaRepository<TraceMetierDatabase, UUID> {
+
+
+    @Modifying
+    @Query(
+            value =
+                    "DELETE "
+                            + "FROM traces_metier "
+                            + "WHERE id IN ("
+                            + "  SELECT id FROM traces_metier"
+                            + "  WHERE date_trace < :dateTrace"
+                            + "  AND type = 'R'"
+                            + "  ORDER BY date_trace ASC"
+                            + "  LIMIT :tailleBatch)",
+            nativeQuery = true)
+    int suppressionTracesConsultationAnterieuresAUneDate(
+            @Param("dateTrace") LocalDateTime dateTrace, @Param("tailleBatch") long tailleBatch);
+}
+```
+
+If issuing any query modyfing data (UPDATE, DELETE, INSERTY), well anything but SELECT, add `@Modifying` annotation 
+This will clear Hibernate's cache after query execution, making sure the data is **immediately** sent to database server. 
+
+You can do it yourself anyway
+```java
+@Autowired
+private EntityManager entityManager;
+entityManager.clear();
+```
+
+## Generate schema from configuration
+
+Hibernate can generate table DDL from Entity.
+
+[Property](https://docs.spring.io/spring-boot/how-to/data-initialization.html#howto.data-initialization.using-hibernate) is `hibernate.hbm2ddl.auto` (aliased in [Spring](https://docs.spring.io/spring-boot/reference/data/sql.html) `spring.jpa.hibernate.ddl-auto`) :
+- none
+- validate
+- update
+- create
+- create-drop
+
+Some values are not advisable, see [doc](https://vladmihalcea.com/hibernate-hbm2ddl-auto-schema/).
+
+
+## Log
+https://www.baeldung.com/hibernate-logging-levels
+
+Log:
+- queries : `<logger name="org.hibernate.SQL" level="DEBUG" />`
+- binding parameters: `<logger name="org.hibernate.orm.jdbc.bind" level="TRACE" />`
