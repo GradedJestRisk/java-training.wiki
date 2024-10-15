@@ -23,13 +23,25 @@ https://docs.spring.io/spring-boot/docs/current/reference/html/cli.html
 
 Get options: `spring init --list`
 
-#### Simplest
+#### Simplest : CLI
 
+Java CLI
 ```shell
 spring init --type gradle-project --build gradle --name HelloWorld hello-world
-```````
+```
 
-####
+#### Web
+Create :
+- Web (REST API)
+- using Gradle
+- packaged as war
+- in folder `<FOLDER>` (will create it)
+
+```shell
+spring init --java-version=21 --build=gradle --type=gradle-project --dependencies=web  springweb
+```
+
+#### Web + JPA
 Create :
 - Web and JPA application
 - using Gradle
@@ -42,8 +54,7 @@ spring init --dependencies web,jpa --build gradle packaging war <FOLDER>
 ## Run
 
 Overview:
-
--   `./gradlew bootRun` l
+-   `./gradlew bootRun` 
 
 ## Hello World
 

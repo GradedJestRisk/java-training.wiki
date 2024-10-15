@@ -18,7 +18,7 @@ plugins {
 }
 ```
 
-Configure
+#### Configure
 ```groovy
 spotless {
     encoding 'UTF-8'
@@ -34,6 +34,7 @@ spotless {
 }
 ```
 
+#### Test
 Modify source, adding spaces in front of a line
 ```shell
 vi app/src/main/java/spotless/App.java
@@ -53,6 +54,32 @@ Check it worked
 ```shell
 cat app/src/main/java/spotless/App.java
 ```
+#### Disable temporarily (do not format)
+
+Configure
+```java
+spotless {
+  java { 
+    toggleOffOn()
+```
+
+Then
+```java
+public class Foo {
+    // formatter:off
+    String SOME_STRANGE_STRING = "%clr(%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd HH:mm:ss.SSS}}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p})%clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan}%clr(:){faint} %replace({%X} ){'\{\} ', ''}%m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"
+    // formatter:on
+    String NOW_BACK_TO_REALITY = "yeah";
+}
+```
+
+You can customize the marker
+```java
+spotless {
+  java {
+        toggleOffOn 'formatter:off', 'formatter:on'
+```
+https://github.com/diffplug/spotless/tree/main/plugin-gradle#spotlessoff-and-spotlesson
 
 ### Checkstyle
 https://github.com/checkstyle/checkstyle

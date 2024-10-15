@@ -528,3 +528,23 @@ TEST_CLASS_NAME='MyTest' ; ./gradlew test --tests $TEST_CLASS_NAME
 ## Lint
 
 https://github.com/nebula-plugins/gradle-lint-plugin/wiki
+
+## Plugin
+
+### Init
+https://docs.gradle.org/current/userguide/build_init_plugin.html#supported_gradle_build_types
+Values:
+- `java-application`
+- `java-gradle-plugin`
+- `java-library`
+
+### java-application
+
+It has the following features:
+  -  Uses the “application” plugin to produce a command-line application implemented in Java
+  -  Uses the “mavenCentral” dependency repository
+  -  Uses JUnit 4 for testing
+  -  Has directories in the conventional locations for source code
+  -  Contains a sample class and unit test, if there are no existing source or test files
+
+https://docs.gradle.org/current/userguide/build_init_plugin.html#sec:java_application

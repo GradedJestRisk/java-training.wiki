@@ -1,8 +1,30 @@
 # Database
 
-## Connexion pool
+## Connexion pool (CP)
 
-#### Hikari
+### Spring's choice
+Starting in version 3, Hikari is the default CP
+https://www.baeldung.com/spring-boot-hikari
+
+### Tomcat
+https://www.baeldung.com/spring-boot-tomcat-connection-pool
+https://docs.spring.io/spring-boot/docs/1.3.5.RELEASE/reference/html/boot-features-sql.html
+
+```yaml
+spring:
+  datasource:
+    tomcat:
+        initial-size: 15
+        max-wait: 20000
+        max-active: 50
+        max-idle: 15
+        min-idle: 8
+        default-auto-commit: true   
+```
+
+### Hikari
+
+https://github.com/brettwooldridge/HikariCP?tab=readme-ov-file#essentials
 
 Auto-commit is enabled by default and can be disabled 
 ```yaml
@@ -12,6 +34,11 @@ spring:
     hikari:
       auto-commit: false
 ```
+Debug
+```xml
+    <logger name="com.zaxxer.hikari" additivity="false" level="TRACE">
+```
+
 
 ## Schema migration
 

@@ -53,6 +53,17 @@ infrastructure/database/profil_utilisateur/ProfilUtilisateurDatabaseJdbc.java
 @AllArgsConstructor
 public class ProfilUtilisateurDatabaseJdbc implements ProfilUtilisateurPersistance {
 ```
+
+### Log
+
+Use `CommonsRequestLoggingFilter` to quickly get logging, including a route filter
+https://www.baeldung.com/spring-http-logging
+
+
+Filter on endpoints
+https://stackoverflow.com/questions/35198604/how-to-register-a-filter-to-one-requestmapping-method-only
+
+
 ## Make http calls
 WebClient
 
