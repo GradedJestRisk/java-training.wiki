@@ -30,15 +30,19 @@ Java CLI
 spring init --type gradle-project --build gradle --name HelloWorld hello-world
 ```
 
-#### Web
+#### REST API
+
 Create :
-- Web (REST API)
-- using Gradle
-- packaged as war
-- in folder `<FOLDER>` (will create it)
+- using Java 21
+- using Gradle with Gradle project name `$FOLDER_NAME`
+- with group `training.java` and main class package `training.java.spring`
+- with Spring `application.name` as `web` (used in log)
+- in folder `$FOLDER_NAME` (will create it, use `--force` to replace)
+- with Web dependencies (REST API)
+
 
 ```shell
-spring init --java-version=21 --build=gradle --type=gradle-project --dependencies=web  springweb
+spring init --language=java --java-version=21 --type=gradle-project --dependencies=web --name=web --groupId=training.java --package-name=training.java.spring $FOLDER_NAME
 ```
 
 #### Web + JPA
