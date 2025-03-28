@@ -80,8 +80,67 @@ Logback
 
 ## Integrate
 
+### With Gradle
+
+Use `liquibase` [plugin](https://github.com/liquibase/liquibase-gradle-plugin/blob/master/doc/usage.md).
+
+> The plugin creates a task for each Liquibase command.
+> An activity is a more high level, broad category, and can be used to run the same command in different ways
+
+If you use Spring, maybe store these properties in `application.yml` rather than in `build.gradle`...
+```text
+apply plugin: 'liquibase'
+dependencies {
+  classpath 'org.liquibase:liquibase-gradle-plugin'
+}
+liquibase {
+  activities {
+     main {
+        changeLogFile System.getenv("DB_MIGRATION_PATH")
+        url System.getenv("DB_CONNECTION_STRING")
+        username System.getenv("DB_USERNAME")
+        password System.getenv("DB_PASSWORD")
+      }
+ }
+```
+
+Execute
+```shell
+./gradlew update
+```
+
+To execute before run, define a dependency
+```text
+bootRun dependsOn update
+```
+
+To execute before tests, define a dependency
+```text
+test dependsOn update
+```
+
+https://stackoverflow.com/questions/33179649/gradle-how-do-i-run-my-liquibase-changesets-as-part-of-my-normal-build-process
+
 ### With Spring Boot
 https://reflectoring.io/database-migration-spring-boot-liquibase/
+
+
+> Spring Boot 
+> - uses the primary DataSource to run Liquibase
+> - runs Liquibase database migrations on application startup
+> - use a changelog in path `db/migration/db.changelog-master.yaml`
+
+`spring.liquibase` [properties](https://reflectoring.io/database-migration-spring-boot-liquibase/#configuring-liquibase-in-spring-boot)
+```yaml
+spring:
+  liquibase:
+    changeLog: "classpath:db/migration/my-master-change-log.json"
+
+logging:
+  level:
+    "liquibase" : info
+```
+
 
 #### Trigger migration on spring application startup
 
@@ -103,13 +162,14 @@ Default configuration
 https://docs.spring.io/spring-boot/appendix/application-properties/index.html#application-properties.data-migration.spring.liquibase.change-log
 
 
-
 ### With any Java application
 
 https://contribute.liquibase.com/extensions-integrations/integration-guides/embedding-liquibase/
 
 
 Changelog path omits prefix `src/java/resources`
+
+Execute migration from Java code
 ```java
     Connection connection =
         DriverManager.getConnection(

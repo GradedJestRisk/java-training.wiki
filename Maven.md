@@ -1,13 +1,13 @@
 # Install
 
 Install
--   install using package manager (Chocolatey for Windows, SDKMAnN for linux)
+-   install using package manager (Chocolatey for Windows, SDKMan for linux)
 -   get version: `mvn -v`
 -   locate Maven binary location (depends upon OS/package manager)
--   set-up $MAVEN_HOME so that it targets the binary
+-   set-up `$MAVEN_HOME` so that it targets the binary
 
 Setup
--   check settings.xml in `$MAVEN_HOME/conf/settings.xml` (optional), eg.
+-   check `settings.xml` in `$MAVEN_HOME/conf/settings.xml` (optional), eg.
 ``` xml
   <!-- offline
    | Determines whether maven should attempt to connect to the network when executing a build.
@@ -26,20 +26,19 @@ Setup
 ## Generate tree, including POM
 
 ```shell
-    mvn archetype:generate 
-    	-DgroupId={project-packaging}
-    	-DartifactId={project-name}
-    	-DarchetypeArtifactId={maven-template} 
-    	-DinteractiveMode=false
-
+mvn archetype:generate 
+    -DgroupId={project-packaging}
+    -DartifactId={project-name}
+    -DarchetypeArtifactId={maven-template} 
+    -DinteractiveMode=false
 ```
 
 ```shell
- mvn archetype:generate 
--DgroupId=root_one.parent_one 
--DartifactId=MavenHelloWorld 
--DarchetypeArtifactId=maven-archetype-quickstart 
--DinteractiveMode=false
+mvn archetype:generate 
+  -DgroupId=root_one.parent_one 
+  -DartifactId=MavenHelloWorld 
+  -DarchetypeArtifactId=maven-archetype-quickstart 
+  -DinteractiveMode=false
 ```
 
 If you like typing, try
@@ -270,20 +269,20 @@ Each lifecycle is made up of phases. You cannot execute a lifecycle ?
 
 [Generic POM](https://maven.apache.org/developers/conventions/code.html)
 ```xml
-    <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-     
-      <groupId/>
-      <artifactId/>
-      <version/>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+ 
+  <groupId/>
+  <artifactId/>
+  <version/>
 
-      <dependencies/>
-     
-      <repositories/>
-      <pluginRepositories/>
-     
-      <build/>
+  <dependencies/>
+ 
+  <repositories/>
+  <pluginRepositories/>
+ 
+  <build/>
 
-    </project>
+</project>
 ```
 
 # List
@@ -307,3 +306,76 @@ Then use it  `./mvnw`
 ```shell
 ./mvnw clean install
 ```
+
+# Exclude file in jar
+
+Eg. `src/main/resources/application.properties`
+
+[Source](https://stackoverflow.com/questions/56987552/how-can-i-exclude-application-properties-from-fat-jar-using-maven)
+
+### Using build exclusion (does not work)
+
+In `pom.xml`
+
+```xml
+<build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <excludes>
+          <exclude>application.properties</exclude>
+        </excludes>
+      </resource>
+    </resources>
+</build>
+```
+
+### Using plugins
+
+https://stackoverflow.com/questions/55286988/spring-boot-maven-plugin-exclude-properties-file-from-final-jar
+
+You'll need
+- `maven-jar-plugin`
+- `spring-boot-maven-plugin`
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <version>3.1.1</version>
+            <configuration>
+                <excludes>
+                    <!-- This is where the exclusion occurs -->
+                    <exclude>**/application.properties</exclude>
+                </excludes>
+            </configuration>
+        </plugin>
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>repackage</goal>
+                    </goals>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+</build>
+```
+
+
+## Test 
+
+```shell
+mvn package
+ls ./target/$application.jar
+# extract archive
+BOOT-INF/classes/application.properties
+```
+
+The `maven-resources-plugin` has also documentation on the subject.
+https://maven.apache.org/plugins/maven-resources-plugin/examples/include-exclude.html

@@ -66,6 +66,8 @@ Available :
 
 https://howtodoinjava.com/mockito/junit-mockito-example/
 
+[Sample application](https://github.com/GradedJestRisk/java-training/blob/master/basics/src/test/java/basics/mockito/MockitoTest.java)
+
 ### Mock time
 
 

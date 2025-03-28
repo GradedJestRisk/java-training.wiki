@@ -26,9 +26,15 @@ Get options: `spring init --list`
 #### Simplest : CLI
 
 Java CLI
+- using Gradle
 ```shell
 spring init --type gradle-project --build gradle --name HelloWorld hello-world
 ```
+- using Maven
+```shell
+spring init --type maven-project --build maven --name HelloWorld hello-world
+```
+
 
 #### REST API
 
@@ -42,7 +48,8 @@ Create :
 
 
 ```shell
-spring init --language=java --java-version=21 --type=gradle-project --dependencies=web --name=web --groupId=training.java --package-name=training.java.spring $FOLDER_NAME
+export FOLDER_NAME=web
+spring init --language=java --java-version=21 --type=gradle-project --dependencies=jpa --name=web --groupId=training.java --package-name=training.java.spring $FOLDER_NAME; cd $FOLDER_NAME; echo "java=21.0.2-tem" > .sdkmanrc; ./gradlew test
 ```
 
 #### Web + JPA

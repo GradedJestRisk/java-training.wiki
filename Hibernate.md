@@ -75,13 +75,17 @@ class Customer {
 
 ### HQL
 
-Operators
+[HQL reference](https://docs.jboss.org/hibernate/orm/3.3/reference/en/html/queryhql.html)
+
+[Operators](https://docs.jboss.org/hibernate/orm/3.3/reference/en/html/queryhql.html#queryhql-expressions)
 * equality: `name = :name`
 * IN: `name IN (:names)`
 * date: `creation_date < :date`
+* CAST: `CAST ( $PROPERTY AS $HIBERNATE_TYPE) `
 
+### JQL / JPQL
 
-### JQL
+[JPQL reference](https://openjpa.apache.org/builds/1.2.3/apache-openjpa/docs/jpa_langref.html)
 
 https://www.baeldung.com/spring-data-jpa-query
 
@@ -92,7 +96,7 @@ In a repository.
 Collection<User> findAllActiveUsers();
 ```
 
-### Native query
+### SQL - Native query
 
 In a repository.
 
@@ -131,6 +135,15 @@ private EntityManager entityManager;
 entityManager.clear();
 ```
 
+### JSON
+
+Use nativeQuery and use `@Type(type = "jsonb")` as entity property
+
+https://prateek-ashtikar512.medium.com/how-to-handle-json-in-postgresql-5e2745d5324
+
+Search using postgresql functions
+https://github.com/starnowski/posjsonhelper
+
 ## Generate schema from configuration
 
 Hibernate can generate table DDL from Entity.
@@ -151,3 +164,11 @@ https://www.baeldung.com/hibernate-logging-levels
 Log:
 - queries : `<logger name="org.hibernate.SQL" level="DEBUG" />`
 - binding parameters: `<logger name="org.hibernate.orm.jdbc.bind" level="TRACE" />`
+
+## Code
+
+https://www.baeldung.com/spring-boot-hibernate
+
+## Exceptions
+
+https://www.baeldung.com/hibernate-exceptions

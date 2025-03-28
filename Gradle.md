@@ -123,7 +123,8 @@ Create application:
 
 ```shell
 export APPLICATION_NAME=<APPLICATION_NAME>; 
-mkdir $APPLICATION_NAME; cd $APPLICATION_NAME; gradle init --type java-application --project-name=$APPLICATION_NAME --dsl=groovy --test-framework=junit-jupiter --package=$APPLICATION_NAME --incubating --java-version 21; echo "java=21.0.2-tem" > .sdkmanrc
+mkdir $APPLICATION_NAME; cd $APPLICATION_NAME; 
+gradle init --type java-application --project-name=$APPLICATION_NAME --dsl=groovy --test-framework=junit-jupiter --package=$APPLICATION_NAME --incubating --java-version 21; echo "java=21.0.2-tem" > .sdkmanrc
 ```
 
 Gradle will not create a directory by itself.
