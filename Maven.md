@@ -313,7 +313,9 @@ Eg. `src/main/resources/application.properties`
 
 [Source](https://stackoverflow.com/questions/56987552/how-can-i-exclude-application-properties-from-fat-jar-using-maven)
 
-### Using build exclusion (does not work)
+### Using build exclusion
+
+This will exclude a resource from all build actions (not packaging in jar), so you consider it with care.
 
 In `pom.xml`
 
@@ -332,11 +334,13 @@ In `pom.xml`
 
 ### Using plugins
 
+[Minimal application](https://github.com/GradedJestRisk/java-training/blob/master/packaging/maven/exclude-in-artifact/pom.xml#L39)
+
 https://stackoverflow.com/questions/55286988/spring-boot-maven-plugin-exclude-properties-file-from-final-jar
 
-You'll need
-- `maven-jar-plugin`
-- `spring-boot-maven-plugin`
+You'll need:
+- `maven-jar-plugin`;
+- `spring-boot-maven-plugin`.
 
 ```xml
 <build>
@@ -344,11 +348,10 @@ You'll need
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-jar-plugin</artifactId>
-            <version>3.1.1</version>
+            <version>$VERSION</version>
             <configuration>
                 <excludes>
-                    <!-- This is where the exclusion occurs -->
-                    <exclude>**/application.properties</exclude>
+                    <exclude>$FILE_NAME</exclude>
                 </excludes>
             </configuration>
         </plugin>
