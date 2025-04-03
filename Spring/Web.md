@@ -64,19 +64,55 @@ Filter on endpoints
 https://stackoverflow.com/questions/35198604/how-to-register-a-filter-to-one-requestmapping-method-only
 
 
-## Make http calls
-WebClient
+## Make HTTP calls (outgoing)
 
-### Netty
-Default
+Use `WebClient`, which use Netty (by default) or Jetty under the hood.
 
-Log calls
+[Source](https://www.baeldung.com/spring-5-webclient)
+
+### Error handling
+
+https://abdelrani.com/blog/the-standard-way-for-handling-error-responses-in-spring-web
+
+### Log calls
+
+[Working application](https://github.com/GradedJestRisk/logging-webclient)
+
+#### URL
+
+Add in logback
+```xml
+<logger name="org.springframework.web.reactive.function.client.ExchangeFunctions" level="TRACE"/>
+```
+
+Headers are mentioned, but not displayed
+```text
+TRACE o.s.w.r.f.client.ExchangeFunctions - [5b444398] HTTP GET https://httpbin.org/get, headers={masked}
+```
+
+#### Include headers
+
+Override exchange strategy to specify `enableLoggingRequestDetails(true)`
+```java
+WebClient client = WebClient.builder()
+        .exchangeStrategies(ExchangeStrategies.builder().codecs(c ->
+                c.defaultCodecs().enableLoggingRequestDetails(true)).build()
+        )
+```
+
+```text
+TRACE o.s.w.r.f.client.ExchangeFunctions - [a776e] HTTP GET https://httpbin.org/get, headers=[Accept:"application/json", my-header:"value"]
+```
+
+[Source](https://stackoverflow.com/questions/58766550/how-can-i-log-real-http-headers-on-webclient)
+
+#### Netty-specific
+
 https://www.baeldung.com/spring-log-webclient-calls
 
 ```xml
 <logger name="reactor.netty.http.client" level="DEBUG"/>
 ```
 
-## Error handling
+#### Jetty-specific
 
-https://abdelrani.com/blog/the-standard-way-for-handling-error-responses-in-spring-web

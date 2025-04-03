@@ -28,7 +28,14 @@ Get options: `spring init --list`
 Java CLI
 - using Gradle
 ```shell
-spring init --type gradle-project --build gradle --name HelloWorld hello-world
+export APPLICATION_NAME=sandbox
+export FOLDER_NAME=$APPLICATION_NAME
+cd /tmp 
+#spring init --type gradle-project --build gradle --name HelloWorld hello-world
+spring init --type gradle-project --build gradle --name $APPLICATION_NAME $FOLDER_NAME
+cd $FOLDER_NAME
+echo "java=21.0.2-tem" > .sdkmanrc;
+./gradlew bootRun
 ```
 - using Maven
 ```shell

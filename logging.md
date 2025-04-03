@@ -1,7 +1,30 @@
+## Interface
+
+### SLF4J
+
+Simple Logging Facade For Java - S L F 4 J
+
+> Abstraction for various logging frameworks (e.g. java.util.logging, logback, log4j) allowing the end user to plug in the desired logging framework at deployment time.
+
+#### Levels
+
+From more detailed, to less detailed.
+- TRACE
+- DEBUG
+- INFO
+- WARN
+- ERROR
+
+
 ## Logback
+
+Implements SLF4J
+
 https://logback.qos.ch/
 
-Architecture : 
+### architecture
+
+Components: 
 * logger
 * appender
 * layout.
@@ -11,6 +34,11 @@ A Logger is a context for log messages. This is the class that applications inte
 Appenders place log messages in their final destinations. A Logger can have more than one Appender
 
 Layout prepares messages for outputting.
+
+
+### security
+
+[Source](https://kpavlov.me/blog/secure-java-logging-with-logback/)
 
 ### layout
 
@@ -38,16 +66,7 @@ https://www.baeldung.com/logback#layouts
 - padding `-<COUNT>` : `%-5level` – the level of the logging event, padded to 5 characters
 
 
-## Levels
-
-Ascending order
-- TRACE
-- DEBUG
-- INFO
-- WARN
-- ERROR
-
-### Color
+### color
 
 Activate in spring 
 ```yaml
@@ -57,7 +76,3 @@ spring :
       enabled: ALWAYS
 ```
 
-## Interface
-
-Simple Logging Facade for Java : SLF4J
-> Abstraction for various logging frameworks (e.g. java.util.logging, logback, log4j) allowing the end user to plug in the desired logging framework at deployment time.
