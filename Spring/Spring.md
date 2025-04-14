@@ -68,7 +68,9 @@ echo "java=21.0.2-tem" > .sdkmanrc;
 ```
 
 
-#### REST API
+#### Web
+
+##### incoming - API
 
 Create :
 - using Java 21
@@ -78,11 +80,18 @@ Create :
 - in folder `$FOLDER_NAME` (will create it, use `--force` to replace)
 - with Web dependencies (REST API)
 
+https://spring.io/guides/gs/rest-service
 
 ```shell
 export FOLDER_NAME=web
-spring init --language=java --java-version=21 --type=gradle-project --dependencies=jpa --name=web --groupId=training.java --package-name=training.java.spring $FOLDER_NAME; cd $FOLDER_NAME; echo "java=21.0.2-tem" > .sdkmanrc; ./gradlew test
+spring init --language=java --java-version=21 --type=gradle-project --dependencies=? --name=web --groupId=training.java --package-name=training.java.spring $FOLDER_NAME; cd $FOLDER_NAME; echo "java=21.0.2-tem" > .sdkmanrc; ./gradlew test
 ```
+
+```shell
+git clone git@github.com:spring-guides/gs-rest-service.git
+```
+
+##### outcoming - SpringWeb
 
 #### Web + JPA
 
@@ -174,10 +183,52 @@ https://docs.spring.io/spring-boot/reference/features/logging.html#features.logg
 
 ## Hot reload
 
+### Java
+
+#### In spring
+
+To make application restart:
+- you compile the code;
+- spring watch file changes and restart the application.
+
+https://docs.spring.io/spring-boot/how-to/hotswapping.html#howto.hotswapping.fast-application-restarts
+https://docs.spring.io/spring-boot/reference/using/devtools.html
+
+Add `spring-boot-devtools` dependency
+```text
+compileOnly("org.springframework.boot:spring-boot-devtools")
+```
+
+Test
+```shell
+./gradlew bootRun
+# clear terminal output (terminator: Ctrl + Shift + G)
+# modify source and build it
+# check the message is displayed
+[   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 3 class path changes (0 additions, 0 deletions, 3 modifications)
+```
+
+If not working
+```text
+spring.devtools.restart.enabled=true
+spring.devtools.restart.poll-interval=2s
+spring.devtools.restart.quiet-period=1s
+```
+
+#### IDE
+
+With IntelliJ, you should at least
+- configure Actions on save = build project
+- hit Ctrl + S after changing file
+
+If it still doesn't work, [check this out](https://stackoverflow.com/questions/23155244/spring-boot-hotswap-with-intellij-ide)
+
+### SSR - server - Thymeleaf
 Reload Thymeleaf without recompiling
 https://docs.spring.io/spring-boot/docs/current/reference/html/howto.html#howto.hotswapping
 
-Refresh browser automatically (LiveReload extension)
+### SSR - client - Browser
+LiveReload extension
 https://www.wimdeblauwe.com/blog/2022/07/04/thymeleaf-live-reload-with-spring-boot-devtools/
 
 ## Projects
