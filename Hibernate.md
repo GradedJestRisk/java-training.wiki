@@ -161,9 +161,48 @@ Some values are not advisable, see [doc](https://vladmihalcea.com/hibernate-hbm2
 ## Log
 https://www.baeldung.com/hibernate-logging-levels
 
+Logging emitters:
+-
+- bind parameters: `org.hibernate.orm.jdbc.bind` 
+- extract value from db: `org.hibernate.orm.jdbc.extract` 
+
+[Full list here](https://docs.jboss.org/hibernate/orm/6.1/logging/logging.html=
+
+
+### Logback
 Log:
 - queries : `<logger name="org.hibernate.SQL" level="DEBUG" />`
 - binding parameters: `<logger name="org.hibernate.orm.jdbc.bind" level="TRACE" />`
+
+Or check [this](https://thorben-janssen.com/hibernate-logging-guide) (but add format)
+
+### Applications.properties
+
+[Tutorial](https://www.baeldung.com/sql-logging-spring-boot)
+
+```
+spring.jpa.properties.hibernate.format_sql=true
+logging.level.org.hibernate.SQL=DEBUG
+logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE
+logging.level.org.hibernate.orm.jdbc.bind=TRACE
+```
+
+### Library
+
+```
+        <dependency>
+            <groupId>com.github.gavlyukovskiy</groupId>
+            <artifactId>datasource-proxy-spring-boot-starter</artifactId>
+            <version>1.9.1</version>
+        </dependency>
+```
+
+And in `application.proerties` 
+```
+logging.level.net.ttddyy.dsproxy.listener=debug
+```
+
+Full doc [here](http://jdbc-observations.github.io/datasource-proxy/docs/snapshot/user-guide)
 
 ## Code
 
