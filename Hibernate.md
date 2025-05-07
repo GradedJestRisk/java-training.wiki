@@ -162,7 +162,6 @@ Some values are not advisable, see [doc](https://vladmihalcea.com/hibernate-hbm2
 https://www.baeldung.com/hibernate-logging-levels
 
 Logging emitters:
--
 - bind parameters: `org.hibernate.orm.jdbc.bind` 
 - extract value from db: `org.hibernate.orm.jdbc.extract` 
 
@@ -187,6 +186,27 @@ logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE
 logging.level.org.hibernate.orm.jdbc.bind=TRACE
 ```
 
+You'll get
+
+```text
+org.hibernate.SQL -
+    select
+        projet_de_texte_id
+    from
+        acl.surveillant_d_activites
+    where
+        redacteurs::varchar like ?
+org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [%anonyme%]
+```
+
+JSONB values are not included, instead you get the instance name (`$CLASS_NAME@$IDENTIFIER`)
+
+To get them, add to `applications.properties`
+
+```text
+logging.level.org.postgresql=TRACE
+```
+
 ### Library
 
 ```
@@ -197,7 +217,7 @@ logging.level.org.hibernate.orm.jdbc.bind=TRACE
         </dependency>
 ```
 
-And in `application.proerties` 
+And in `application.properties` 
 ```
 logging.level.net.ttddyy.dsproxy.listener=debug
 ```
