@@ -106,4 +106,18 @@ void test() {}
 
 In command line: see Gradle `test` goal
 
+## Performance
 
+https://medium.com/@ravibiswas0909/why-your-junit-tests-are-so-slow-the-hidden-setting-you-need-to-change-04373efd03b3
+
+```
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>3.2.5</version>
+    <configuration>
+        <forkCount>1</forkCount>
+        <reuseForks>true</reuseForks>
+    </configuration>
+</plugin>
+```
