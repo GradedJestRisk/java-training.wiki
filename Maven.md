@@ -383,9 +383,51 @@ BOOT-INF/classes/application.properties
 The `maven-resources-plugin` has also documentation on the subject.
 https://maven.apache.org/plugins/maven-resources-plugin/examples/include-exclude.html
 
-## Run a single test
+## Run automated tests
+
+Junit tests can be executed using `maven-surefire-plugin` plugin.
+
+Docs:
+- [Junit](https://junit.org/junit5/docs/current/user-guide/#running-tests-build-maven)
+- [Maven](https://maven.apache.org/surefire/maven-surefire-plugin)
+
+## Expose git info
+
+https://github.com/git-commit-id/git-commit-id-maven-plugin
+
+Will create a `git.properties` file in `target/classes`
+
+```
+git.branch=main
+git.build.host=MY_HOST
+git.build.time=2025-06-13T18\:00\:06+0200
+git.build.user.email=jane.doe@example.com
+git.build.user.name=Jane Doe
+git.build.version=latest
+git.closest.tag.name=v1.0.0.1
+```
+
+In `<plugin>`
+```
+<configuration>
+   <verbose>true</verbose>
+   <dateFormat>yyyy-MM-dd'T'HH:mm:ssZ</dateFormat>
+   <generateGitPropertiesFile>true</generateGitPropertiesFile>
+   <generateGitPropertiesFilename>${project.build.outputDirectory}/git.properties</generateGitPropertiesFilename>
+</configuration>
+``` 
+
+### Configure
+
+See [CLI options](https://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html)
+Eg to log nothing but error message to terminal
+```
+mvn --define surefire.printSummary=false test 
+```
+
+### Run a single test
 
 ```shell
-mvn -Dtest=$TEST_CLASS_NAME test
+mvn --define test=$TEST_CLASS_NAME test
 ```
 https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html
