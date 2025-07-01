@@ -98,7 +98,7 @@ Collection<User> findAllActiveUsers();
 
 ### SQL - Native query
 
-In a repository.
+#### In a repository.
 
 The function signature should include parameters with `@Param` annotation.
 The query source is specified in `@Query` with `nativeQuery = true` parameter.
@@ -133,6 +133,16 @@ You can do it yourself anyway
 @Autowired
 private EntityManager entityManager;
 entityManager.clear();
+```
+
+#### From anywhere (eg. test)
+
+```java
+import jakarta.persistence.EntityManager;
+import org.hibernate.Session;
+
+Session session = entityManager.unwrap(Session.class);
+System.out.println(session.createNativeQuery("SELECT * FROM acl.texte_agence").list())
 ```
 
 ### JSON
