@@ -4,24 +4,42 @@ JDBC = Java Database Connectivity
 
 > JDBC is an application programming interface (API) for the Java programming language which defines how a client may access a database.  It is part of the Java Standard Edition platform, from Oracle Corporation. It provides methods to query and update data in a database, and is oriented toward relational databases. 
  
-https://en.wikipedia.org/wiki/Java_Database_Connectivity
+[WP](https://en.wikipedia.org/wiki/Java_Database_Connectivity)
 
 Part of [JSE](Ecosystem.md#standard-edition---jse)
 
 ## What
 
-You will have to write SQL queries all by yourself :
-- query code as text ;
-- bind parameter defined separately.
+If you don't want to create objects using an ORM framework (JPA/Hibernate), you can use JDBC.
 
+You will have to do the job all by yourself :
+- store the database client parameters in a datasource `new PGSimpleDataSource("jdbc:postgresql://localhost:5432/bird_encyclopedia?user=dbadmin&password=my-secret-password";`
+- instantiate a connexion, eg. `dataSource.getConnection();`;
+- create the query body, which is text, eg. `prepareStatement("SELECT id FROM users WHERE name=?");`
+- bind the parameters, eg. `statement.setString(1, "Jane");`.
+- send the query to the database, eg. `connexion.executeQuery(query)`
+- fetch the results, eg. `while (resultSet.next()) { rs.getLong("id") }` 
 
-You can then implement Data Access Object (DAO), also named repository in Clean Architecture.
-https://www.baeldung.com/java-dao-pattern
+You can use JDBC to implement [Data Access Object](https://www.baeldung.com/java-dao-pattern) (DAO), also named repository in DDD/Clean Architecture.
 
-## How
+## Configure the client
 
-You will have to import a driver, like [org.postgresql/postgresql]](https://mvnrepository.com/artifact/org.postgresql/postgresql).
-Note that imports are not PG-related !
+You will have to import a driver as a dependency, like [org.postgresql/postgresql](https://mvnrepository.com/artifact/org.postgresql/postgresql).
+
+Note that imports are not related to the driver, only the database URL may hint you about it. 
+
+```java
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/database", user, password);
+```
+
+## Read from table without filter
+
+You'll use `Statement` type.
 
 ```java
 import java.sql.Connection;
@@ -37,6 +55,30 @@ ResultSet rs = st.executeQuery(query);
 
 while (rs.next()) {
     System.out.println("result: " + rs.getString("id") + " - " + rs.getString("value"));
+}
+```
+
+## Read from table with filter
+
+You'll use `PreparedStatement` type.
+
+```java
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+Connection connexion = DriverManager.getConnection("jdbc:postgresql://localhost:5432/database", user, password);
+
+String query = "SELECT id FROM users WHERE name=?";
+PreparedStatement statement = connexion.prepareStatement(query);
+statement.setString(1, "Jane");
+
+ResultSet resultSet= st.executeQuery(query);
+
+while (resultSet.next()) {
+    String id = resultSet.getString("id");
+    System.out.println("id is " + id);
 }
 ```
 
