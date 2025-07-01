@@ -37,7 +37,7 @@ import java.sql.Statement;
 Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/database", user, password);
 ```
 
-## Read from table without filter
+## Read rows from table without filter
 
 You'll use `Statement` type.
 
@@ -58,7 +58,7 @@ while (rs.next()) {
 }
 ```
 
-## Read from table with filter
+## Read rows from table with filter
 
 You'll use `PreparedStatement` type.
 
@@ -81,6 +81,18 @@ while (resultSet.next()) {
     System.out.println("id is " + id);
 }
 ```
+
+## Add rows to a table
+
+https://www.sohamkamani.com/java/jdbc-postgresql/?utm_content=cmp-true#inserting-data
+
+## Update rows in a table
+
+https://www.sohamkamani.com/java/jdbc-postgresql/?utm_content=cmp-true#updating-data
+
+## Delete rows in a table
+
+https://www.sohamkamani.com/java/jdbc-postgresql/?utm_content=cmp-true#deleting-data
 
 ## Postgresql-related doc
 
