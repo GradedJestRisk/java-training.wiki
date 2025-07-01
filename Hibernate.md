@@ -98,6 +98,32 @@ Collection<User> findAllActiveUsers();
 
 ### SQL - Native query
 
+#### Data update
+
+If executing any query modifying data (anything but SELECT):
+- UPDATE;
+- DELETE;
+- INSERT.
+
+You'll come over `jakarta.persistence.TransactionRequiredException: Executing an update/delete query`.
+
+To solve it, add `@Modifying` or `@Transactional` annotation to the method.
+
+It will also clear Hibernate's cache after query execution, making sure the data is **immediately** sent to database server. 
+
+You can also do it yourself anyway
+```java
+@Autowired
+private EntityManager entityManager;
+entityManager.clear();
+```
+
+Some people report they also need this 
+```
+entityManager.joinTransaction();
+```
+[SO](https://stackoverflow.com/questions/25821579/transactionrequiredexception-executing-an-update-delete-query)
+
 #### In a repository.
 
 The function signature should include parameters with `@Param` annotation.
@@ -125,24 +151,39 @@ public interface TracesMetierDatabaseRepository extends JpaRepository<TraceMetie
 }
 ```
 
-If issuing any query modyfing data (UPDATE, DELETE, INSERTY), well anything but SELECT, add `@Modifying` annotation 
-This will clear Hibernate's cache after query execution, making sure the data is **immediately** sent to database server. 
 
-You can do it yourself anyway
-```java
-@Autowired
-private EntityManager entityManager;
-entityManager.clear();
-```
 
 #### From anywhere (eg. test)
+
+##### Read
 
 ```java
 import jakarta.persistence.EntityManager;
 import org.hibernate.Session;
 
-Session session = entityManager.unwrap(Session.class);
-System.out.println(session.createNativeQuery("SELECT * FROM acl.texte_agence").list())
+@Autowired
+private EntityManager entityManager;
+
+private main(){
+   Session session = entityManager.unwrap(Session.class);
+   System.out.println(session.createNativeQuery("SELECT * FROM acl.texte_agence").list())
+}
+```
+
+##### Insert
+```
+import jakarta.persistence.EntityManager;
+import org.hibernate.Session;
+
+@Autowired
+private EntityManager entityManager;
+
+@Transactional
+private main(){
+   Session session = entityManager.unwrap(Session.class);
+   String query = "INSERT INTO users(id, name) VALUES (0, 'Jane')";
+   session.createNativeQuery(query).executeUpdate();
+}
 ```
 
 ### JSON
