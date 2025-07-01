@@ -12,6 +12,11 @@ Part of [JSE](Ecosystem.md#standard-edition---jse)
 
 If you don't want to create objects using an ORM framework (JPA/Hibernate), you can use JDBC.
 
+> You should use JDBC instead of an Entity Manager. Under the hood, JPA uses JDBC but it requires defined entities to work. JDBC allows you to manage the connection and run raw SQL queries.
+
+[SO](https://stackoverflow.com/questions/58862754/how-to-run-a-native-sql-query-in-spring-without-an-entity-and-a-jpa-repository)
+
+
 You will have to do the job all by yourself :
 - store the database client parameters in a datasource `new PGSimpleDataSource("jdbc:postgresql://localhost:5432/bird_encyclopedia?user=dbadmin&password=my-secret-password";`
 - instantiate a connexion, eg. `dataSource.getConnection();`;
@@ -99,3 +104,26 @@ https://www.sohamkamani.com/java/jdbc-postgresql/?utm_content=cmp-true#deleting-
 The [official documentation](https://jdbc.postgresql.org/documentation/) contains plenty of code samples !
 
 This [tutorial](https://www.sohamkamani.com/java/jdbc-postgresql/?utm_content=cmp-true) is good also.
+
+## In Spring boot
+
+Use `org.springframework.jdbc.core.JdbcTemplate` to do the job easier.
+
+Eg, to insert a single row
+```java
+@Autowired JdbcTemplate jdbcTemplate;
+
+List<Object[]> splitUpNames
+jdbcTemplate.batchUpdate("INSERT INTO customers(first_name, last_name) VALUES (?,?)", splitUpNames);
+
+jdbcTemplate.query(
+     "SELECT id, first_name, last_name FROM customers WHERE first_name = ?",
+     (rs, rowNum) -> new Customer(rs.getLong("id"), rs.getString("first_name"), rs.getString("last_name")
+     ), "Josh")
+    .forEach(customer -> log.info(customer.toString())
+);
+
+```
+
+
+[Doc](https://spring.io/guides/gs/relational-data-access#_store_and_retrieve_data)
