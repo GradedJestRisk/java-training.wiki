@@ -1,0 +1,24 @@
+# JAXB
+
+## XML
+
+
+
+## 
+
+Java
+```
+Class class{
+ Type property
+}
+```
+
+XML
+```
+<>
+</>
+```
+
+From a `property` to an `attribute` : `XmlAttribute`
+```
+```
