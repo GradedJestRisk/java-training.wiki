@@ -1,8 +1,16 @@
 # JAXB
 
-https://www.jmdoudoux.fr/java/dej/chap-jaxb.htm
+JAXB = Java Architecture for XML Binding
+Others serializers exists for ML, eg. Jackson
 
-https://blog.paumard.org/cours/jaxb-rest/chap02-jaxb-annotations.html
+
+
+## Doc 
+
+[Baeldung](https://www.baeldung.com/jaxb)
+[Doudoux](https://www.jmdoudoux.fr/java/dej/chap-jaxb.htm)
+[Paumard](https://blog.paumard.org/cours/jaxb-rest/chap02-jaxb-annotations.html)
+[Oracle](https://www.oracle.com/technical-resources/articles/javase/jaxb.html)
 
 ## XML
 
@@ -45,7 +53,11 @@ An element can notains nothing, being empty.
 <empty/>
 ```
 
-## Mapping
+## Mapping Java to XML (
+
+
+> Marshalling is the opposite of unmarshalling. It creates an XML document from a content tree
+[](https://www.oracle.com/technical-resources/articles/javase/jaxb.html#mars)
 
 ### Create a document: `XmlRootElement`
 
