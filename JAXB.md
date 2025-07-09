@@ -113,3 +113,6 @@ Class class{
 
 ### Skip a Java property :  `@XmlTransient `
 
+### Errors
+
+`If a class has @XmlElement property, it cannot have @XmlValue property.` 
