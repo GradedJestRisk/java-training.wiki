@@ -1,5 +1,9 @@
 # Security
 
+2 ways:
+- WebMvcConfigurer (deprecated)
+- SecurityFilterChain
+
 ## Keycloak
 
 ```yaml
