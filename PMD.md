@@ -68,5 +68,4 @@ https://pmd.github.io/pmd/pmd_userdocs_suppressing_warnings.html
 
 Use gradle plugin
 
-To run in separate task
-https://stackoverflow.com/questions/63600410/running-pmd-with-gradle-without-compiling
+[To run in separate task](https://stackoverflow.com/questions/63600410/running-pmd-with-gradle-without-compiling)
