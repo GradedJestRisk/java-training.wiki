@@ -64,7 +64,33 @@ class aClassStartingByLowerCase {//NOPMD
 
 https://pmd.github.io/pmd/pmd_userdocs_suppressing_warnings.html
 
-## Run with Gradle
+## Integrate 
+
+### Maven
+
+Use [maven-pmd-plugin](https://maven.apache.org/plugins/maven-pmd-plugin/)
+
+Add to POM
+```xml
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <version>3.23.0</version>
+                <configuration>
+                    <rulesets>
+                        <ruleset>/rulesets/java/braces.xml</ruleset>
+                        <ruleset>/rulesets/java/naming.xml</ruleset>
+                    </rulesets>
+                </configuration>
+            </plugin>
+```
+
+Run
+```shell
+mvn pmd:check
+```
+
+### Gradle
 
 Use gradle plugin
 
