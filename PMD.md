@@ -11,10 +11,11 @@ https://docs.pmd-code.org/pmd-doc-7.0.0-rc4/pmd_userdocs_installation.html#how-t
 ### Output
 
 Print result to file, in JSON format
-`FORMAT=codeclimate FILE=report.json ; pmd --format $FORMAT --report-file $FILE`
+```
+FORMAT=codeclimate FILE=report.json ; pmd --format $FORMAT --report-file $FILE
+```
 
-Formats
-https://pmd.github.io/pmd/pmd_userdocs_report_formats.html
+[Formats](https://pmd.github.io/pmd/pmd_userdocs_report_formats.html)
 
 ### Run
 
@@ -36,6 +37,10 @@ RULE_FILE=~/my-rules.xmls; pmd check \
     --use-version java-17  \
     --fail-on-violation 
 ```
+
+## Rule
+
+[Java rules](https://pmd.github.io/pmd/pmd_rules_java.html)
 
 ## Rule set 
 
