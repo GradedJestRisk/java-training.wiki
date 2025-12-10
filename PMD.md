@@ -85,9 +85,35 @@ Add to POM
             </plugin>
 ```
 
+Add a rule
+```xml
+                <configuration>
+                    <rulesets>
+                        <ruleset>/rulesets/java/braces.xml</ruleset>
+                    </rulesets>
+                </configuration>
+```
+
 Run
 ```shell
 mvn pmd:check
+```
+
+Add a ruleset
+```xml
+                <configuration>
+                    <rulesets>
+                        <ruleset>/rulesets/java/quickstart.xml</ruleset>
+                    </rulesets>
+                </configuration>
+```
+
+Verify :
+- you've got this message `You have 8759 PMD violations` 
+- the return code is not 0
+
+``
+echo $?
 ```
 
 ### Gradle
