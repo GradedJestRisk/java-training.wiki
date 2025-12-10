@@ -89,6 +89,8 @@ https://github.com/checkstyle/checkstyle
 
 ## PMD
 
+[PMD internal link](https://github.com/GradedJestRisk/java-training/wiki/PMD)
+
 ### CLI
 
 Install
