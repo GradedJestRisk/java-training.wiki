@@ -1,5 +1,7 @@
 # Code quality
 
+To be merged in [Internal link](https://github.com/GradedJestRisk/java-training/wiki/static-analysis)
+
 ## Format
 
 [Overview of all linters]()
