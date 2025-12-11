@@ -69,6 +69,30 @@ https://pmd.github.io/pmd/pmd_userdocs_suppressing_warnings.html
 
 ## Integrate 
 
+### Gradle
+
+Add plugin
+```
+plugins {
+    id 'pmd'
+}
+```
+
+Add configuration
+```
+pmd {
+    consoleOutput = true
+    toolVersion = "7.16.0"
+    rulesMinimumPriority = 5
+    ruleSets = ["category/java/errorprone.xml", "category/java/bestpractices.xml"]
+}
+```
+
+Run a check
+```
+./gradlew --debug pmdMain
+```
+
 ### Maven
 
 Use [maven-pmd-plugin](https://maven.apache.org/plugins/maven-pmd-plugin/)
