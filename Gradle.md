@@ -2,6 +2,14 @@
 
 ## Install
 
+### Windows
+
+Download latest bin and add to path
+```
+gradle --version
+```
+[Source](https://docs.gradle.org/current/userguide/installation.html)
+
 ### Install gradle
 Use SDKman
 https://gradle.org/install/#with-a-package-manager
