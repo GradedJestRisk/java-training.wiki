@@ -42,6 +42,9 @@ RULE_FILE=~/my-rules.xmls; pmd check \
 
 [Java rules](https://pmd.github.io/pmd/pmd_rules_java.html)
 
+Create a rule
+- prevent [class usage](https://stackoverflow.com/questions/35184640/pmd-or-checkstyle-check-to-prohibit-usage-of-certain-classes)
+
 ## Rule set 
 
 ### Java
