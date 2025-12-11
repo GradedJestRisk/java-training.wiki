@@ -1,6 +1,6 @@
 # JPA
 
-JPA = Short for [Jakarta](JakartaEntrepriseEdition.md) Persistence API (J P A)
+JPA = Short for [Jakarta](../ecosystem/JakartaEntrepriseEdition.md) Persistence API (J P A)
 
 JPA is a **specification** 
 

@@ -6,7 +6,7 @@ JDBC = Java Database Connectivity
  
 [WP](https://en.wikipedia.org/wiki/Java_Database_Connectivity)
 
-Part of [JSE](Ecosystem.md#standard-edition---jse)
+Part of [JSE](../ecosystem/Ecosystem.md#standard-edition---jse)
 
 ## What
 

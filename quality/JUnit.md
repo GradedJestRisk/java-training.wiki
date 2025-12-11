@@ -78,7 +78,7 @@ You\'\'l get
 
 ### Gradle
 
-See [Gradle](./Gradle.md#test)
+See [Gradle](../ci-cd/Gradle.md#test)
 
 ## Discovery
 

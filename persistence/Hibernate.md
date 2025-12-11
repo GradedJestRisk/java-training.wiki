@@ -2,7 +2,7 @@
 
 https://hibernate.org/
 
-Hibernate is an [ORM](ORM.md) implementing [JPA](JPA.md), packaged most of the time by [Spring Data JPA](Spring/DataJpa.md)
+Hibernate is an [ORM](ORM.md) implementing [JPA](JPA.md), packaged most of the time by [Spring Data JPA](../spring/DataJpa.md)
 
 ## Concepts
 

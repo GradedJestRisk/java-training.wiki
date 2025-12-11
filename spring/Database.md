@@ -44,7 +44,7 @@ Debug
 
 ### Integrate with Liquibase
 
-See [dedicated section](../Liquibase.md)
+See [dedicated section](../persistence/Liquibase.md)
 
 
 #### Execute SQL script on startup

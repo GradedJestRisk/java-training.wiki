@@ -11,5 +11,5 @@ Formerly :
 
 
 Enterprise specifications
-- [JPA](JPA.md)
+- [JPA](../persistence/JPA.md)
 - JMS
