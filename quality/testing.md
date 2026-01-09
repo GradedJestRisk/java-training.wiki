@@ -68,6 +68,9 @@ Available :
 
 You can't double static method, unless you use [powermock](https://github.com/powermock/powermock/wiki/Mockito#a-full-example-of-spying).
 
+You can't double constructors , unless you use [MockedConstruction](https://www.baeldung.com/java-mockito-mockedconstruction).
+(you may [spy](https://github.com/mockito/mockito/issues/2769) them though).
+
 https://howtodoinjava.com/mockito/junit-mockito-example/
 
 [Sample application](https://github.com/GradedJestRisk/java-training/blob/master/basics/src/test/java/basics/mockito/MockitoTest.java)
