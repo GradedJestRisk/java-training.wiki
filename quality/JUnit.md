@@ -4,14 +4,12 @@
 
 ### Maven
 
-[From
-here](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/)
-(tested with Maven 3.5.2)
+[From here](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-running-unit-tests-with-maven/)
 
 #### Update POM
 
 Add dependencies
-
+```xml
       <dependencies>
           <dependency>
               <groupId>org.junit.jupiter</groupId>
@@ -26,9 +24,10 @@ Add dependencies
               <scope>test</scope>
           </dependency>      
       </dependencies>
+```
 
 And add plugin
-
+```xml
       <build>
         <plugins>
             <plugin>
@@ -38,25 +37,29 @@ And add plugin
             </plugin>
         </plugins>
       </build>
+```
+
 
 #### Write test
 
-    import org.junit.jupiter.api.Test;
-     
-    class JUnit5ExampleTest {
-     
-        @Test
-        void justAnExample() {
-     
-        }
+```java
+import org.junit.jupiter.api.Test;
+ 
+class JUnit5ExampleTest {
+ 
+    @Test
+    void justAnExample() {
+ 
     }
+}
+```
 
 #### Run test
 
 `mvn clean test`
 
-You\'\'l get
-
+You'll get
+```text
     [INFO] -------------------------------------------------------
     [INFO]  T E S T S
     [INFO] -------------------------------------------------------
@@ -75,6 +78,7 @@ You\'\'l get
     [INFO] Finished at: 2019-04-07T19:33:49+02:00
     [INFO] Final Memory: 18M/169M
     [INFO] ------------------------------------------------------------------------
+```
 
 ### Gradle
 
@@ -87,11 +91,45 @@ Conditions for tests to be found:
 -   test class ends by `Test`
 -   test method is `package-private()`
 
+## Parameterized test
+
+https://www.baeldung.com/parameterized-tests-junit-5
+
+### @ValueSource
+Single value, primitive type
+
+```java
+@ParameterizedTest
+@ValueSource(strings = {"Jane", "Mary"})
+void test(String author){}
+```
+
+### Make output readable
+
+Pass name as argument to `@ParameterizedTest`, using `{$POSITION}` as placeholders.
+Prefix by using `@DisplayName`.
+```java
+@ParameterizedTest(name = "{0}, then the book is published")
+@ValueSource(strings = {"Jane", "Mary"})
+@DisplayName("when the author is")
+void test(String author){}
+```
+
+```text
+when the author is 
+ Jane, then the book is published
+ Mary, then the book is published
+```
+
+
 ## Assertions
 
 [Overview JUnit5](https://www.petrikainulainen.net/programming/testing/junit-5-tutorial-writing-assertions-with-junit-5-api/)
 
-## Skip a test 
+
+## Execution
+
+### Skip a test 
 
 `@Disabled`
 
