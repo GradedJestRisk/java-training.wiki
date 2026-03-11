@@ -4,6 +4,20 @@ https://hibernate.org/
 
 Hibernate is an [ORM](ORM.md) implementing [JPA](JPA.md), packaged most of the time by [Spring Data JPA](../spring/DataJpa.md)
 
+## Cache
+
+Several level:
+- HQL or native query cache (off by default, require `org.hibernate.cacheable` hint on query)
+- first level, per session (always active, cannot be disabled - but you can create a stateless session or use `entityManager.clear()`)
+- second level, per session group (off by default, require @Cache annotation)
+
+[Doc](https://www.baeldung.com/hibernate-second-level-cache)
+
+```text
+hibernate.cache.use_second_level_cache=true
+hibernate.cache.use_query_cache=true
+```
+
 ## Concepts
 
 ### Datasource
