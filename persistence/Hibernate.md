@@ -18,6 +18,23 @@ hibernate.cache.use_second_level_cache=true
 hibernate.cache.use_query_cache=true
 ```
 
+### Dirty checking
+
+[Dirty checking](https://www.baeldung.com/java-hibernate-entity-dirty-check)
+
+Apply to entities in a session.
+
+Is done when a transaction commits.
+
+Cannot be disabled
+
+Can be configured to track attribute level (compare whole objects by default).
+> Enhanced dirty tracking is an optimization in which Hibernate uses bytecode enhancement to track entity changes at the attribute level instead of comparing entire objects during flush.
+
+[Doc](https://dzone.com/articles/hibernate-bytecode-enhancement-dirty-tracking)
+
+[Bytecode enhancement plugin](https://docs.hibernate.org/orm/5.4/topical/html_single/bytecode/BytecodeEnhancement.html)
+
 ## Concepts
 
 ### Datasource
