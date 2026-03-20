@@ -41,6 +41,11 @@ spring.jpa.properties.hibernate.generate_statistics=true
 logging.level.org.hibernate.stat=DEBUG
 ```
 
+To empty cache explicitly, use : 
+```
+entityManager.flush();
+entityManager.clear();
+`` 
 
 ## Concepts
 
