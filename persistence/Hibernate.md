@@ -35,6 +35,13 @@ Can be configured to track attribute level (compare whole objects by default).
 
 [Bytecode enhancement plugin](https://docs.hibernate.org/orm/5.4/topical/html_single/bytecode/BytecodeEnhancement.html)
 
+[Statistics](https://stackoverflow.com/questions/70512765/is-there-any-logs-i-can-enable-for-spring-data-jpa-to-see-why-it-is-slow-in-tomc)
+```text
+spring.jpa.properties.hibernate.generate_statistics=true
+logging.level.org.hibernate.stat=DEBUG
+```
+
+
 ## Concepts
 
 ### Datasource
