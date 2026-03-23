@@ -22,6 +22,9 @@ Implements SLF4J
 
 https://logback.qos.ch/
 
+> To ensure that all loggers can eventually inherit a level, the root logger always has an assigned level. By default, this level is DEBUG. 
+
+https://logback.qos.ch/manual/architecture.html#effectiveLevel
 
 ### Filter events
 
