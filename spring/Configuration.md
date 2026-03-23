@@ -1,5 +1,8 @@
 # Configuration
 
+Stored in file, in `properties` or YAML format.
+To switch between formats, [use a tool)(https://www.baeldung.com/spring-boot-convert-application-properties-to-application-yml). 
+
 ## General
 
 In ascending order (the last item, is exists, override all previous):
