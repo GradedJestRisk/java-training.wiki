@@ -432,6 +432,13 @@ mvn --define test=$TEST_CLASS_NAME test
 ```
 https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html
 
+## Disable 
+
+Skip:
+- Jacoco: `mvn $GOAL -Djacoco.skip=true`
+- GitCommitId: `mvn $GOAL -Dmaven.gitcommitid.skip=true`
+- tests (compile test code, but do not run them): `mvn $GOAL -DskipTests`
+
 ## Troubleshooting
 
 ### Compile
@@ -458,10 +465,5 @@ DEBUG] Using compiler 'javac'.
 [INFO] Recompiling the module because of changed source code.
 ````
 
-Here, the stale file is `MapperConfig`
-
-
-
+Here, the stale file is `MapperConfig`, and this file did not have a `package` instruction.
 [Reference](https://stackoverflow.com/questions/16963012/maven-compiler-recompile-all-files-instead-modified)
-
-[Useful ?](https://stackoverflow.com/questions/17944108/maven-compiler-plugin-always-detecting-a-set-of-sources-as-stale)
