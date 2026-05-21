@@ -441,7 +441,7 @@ Check the [compile](maven-compiler-plugin.version) plugin is in the latest versi
 If maven always recompile all files, whereas no file has been modified, ask him to display the files he thought have been modified.
 
 ```shell
-mvn -C compile > compile.log 2>&1
+mvn -X compile > compile.log 2>&1
 ```
 
 Look for this tag in the log
