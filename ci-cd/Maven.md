@@ -431,3 +431,37 @@ mvn --define surefire.printSummary=false test
 mvn --define test=$TEST_CLASS_NAME test
 ```
 https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html
+
+## Troubleshooting
+
+### Compile
+
+Check the [compile](maven-compiler-plugin.version) plugin is in the latest version.
+
+If maven always recompile all files, whereas no file has been modified, ask him to display the files he thought have been modified.
+
+```shell
+mvn -C compile > compile.log 2>&1
+```
+
+Look for this tag in the log
+```
+[INFO] --- compiler:3.15.0:compile (default-compile) 
+```
+
+And after that, look for `Stale source detected` before `Recompiling the module because of changed source code.`
+```
+DEBUG] Using compiler 'javac'.
+[DEBUG] CompilerReuseStrategy: reuseCreated
+[DEBUG] useIncrementalCompilation enabled
+[INFO] 	Stale source detected: config\MapperConfig.java
+[INFO] Recompiling the module because of changed source code.
+````
+
+Here, the stale file is `MapperConfig`
+
+
+
+[Reference](https://stackoverflow.com/questions/16963012/maven-compiler-recompile-all-files-instead-modified)
+
+[Useful ?](https://stackoverflow.com/questions/17944108/maven-compiler-plugin-always-detecting-a-set-of-sources-as-stale)
