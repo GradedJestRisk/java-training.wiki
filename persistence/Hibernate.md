@@ -45,7 +45,7 @@ To empty cache explicitly, use :
 ```
 entityManager.flush();
 entityManager.clear();
-`` 
+``` 
 
 ## Concepts
 
